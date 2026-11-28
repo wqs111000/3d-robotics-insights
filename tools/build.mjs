@@ -1,4 +1,4 @@
-import { shareHead, sharePanel, homeTitle, homeDescription, publicBase } from './share.mjs';
+import { shareHead, actionBar, homeTitle, homeDescription, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { buildReports } from './reports.mjs';
@@ -13,7 +13,7 @@ for(const issue of d.issues){if(issue.snapshots?.some(i=>i.publish_approved!==tr
 const json=JSON.stringify(d).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 const html=read('template.html')
  .replace('<!--__SHARE_HEAD__-->',()=>shareHead({base:d.site.public_url||publicBase,title:homeTitle,description:homeDescription}))
- .replace('<!--__SHARE_PANEL__-->',()=>sharePanel({cover:true}))
+ .replace('<!--__SHARE_PANEL__-->',()=>actionBar())
  .replace('/*__CSS__*/',()=>read('styles.css')).replace('/*__DATA__*/',()=>json).replace('/*__JS__*/',()=>read('app.js'));
 fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');fs.cpSync('share','dist/share',{recursive:true});console.log(`Built ${d.items.length} publication-approved entries`);
 buildReports({siteData:d});

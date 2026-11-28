@@ -53,7 +53,7 @@ for path, dims in ((square,(512,512)),(wide,(1200,630)),('share/apple-touch-icon
     assert len(png) < 250_000, path
 assert b'<svg' in read('share/icon.svg', 'image/svg+xml')
 assert b'navigator.share' in read('share/share.js')
-assert b'.share-panel' in read('share/share.css')
+assert b'.action-bar' in read('share/share.css')
 for path, kind in paths.items():
     html = read(path if live else path+'index.html', 'text/html').decode('utf-8')
     head = Head(html)
@@ -68,5 +68,11 @@ for path, kind in paths.items():
     assert urljoin(url, head.links['icon'][0]) == urljoin(base,'share/icon.svg'), path
     assert urljoin(url, head.links['apple-touch-icon'][0]) == urljoin(base,'share/apple-touch-icon.png'), path
     assert urljoin(url, head.scripts[0]) == urljoin(base,'share/share.js'), path
-    assert html.count('class="share-panel"') == (path != 'reports/'), path
+    assert html.count('<!--actions:start-->') == (path != 'reports/'), path
+    assert 'class="share-panel"' not in html and '在微信里' not in html, path
+    if path.startswith('reports/') and kind == 'article':
+        assert 'href="report.pdf" download' in html and 'href="report.md" download' in html, path
+        if live:
+            pdf = read(path+'report.pdf', 'application/pdf')
+            assert pdf.startswith(b'%PDF-') and len(pdf) >= 9000, path
 print(f'Verified {len(paths)} final share previews, PNG dimensions, assets and canonical URLs ({"public" if live else "local"})')

@@ -23,4 +23,6 @@
 
 ## 分享图与站点图标
 
-首页、技术观察和深度报告在静态 HTML 中提供 canonical、Open Graph 与 X 卡片信息。项目图标是 share/icon.svg，方形 PNG 用于紧凑预览，横版 PNG 可直接下载作为配图。需要修改设计时，可用 Pillow 和 Microsoft YaHei / Segoe UI 字体运行 python tools/make-share-art.py；生产构建直接使用已提交的成品，不要求安装字体或增加联网依赖。微信等客户端是否显示缩略图由其客户端决定，分享菜单也支持直接复制固定链接。
+首页、技术观察和深度报告在静态 HTML 中提供 canonical、Open Graph 与 X 卡片信息。项目图标是 share/icon.svg，方形 PNG 用于紧凑预览，横版 PNG 可直接下载作为配图。需要修改设计时，可用 Pillow 和 Microsoft YaHei / Segoe UI 字体运行 python tools/make-share-art.py；生产构建直接使用已提交的成品，不要求安装字体或增加联网依赖。分享工具调用浏览器原生分享，复制链接使用各页的固定地址。
+
+报告 PDF 在发布时从 HTML 自动生成。PDF 保留原创建图、第三方图注和引用链接，不打包第三方原图。

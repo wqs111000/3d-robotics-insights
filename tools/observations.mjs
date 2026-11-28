@@ -1,4 +1,4 @@
-import { shareHead, sharePanel, publicBase } from './share.mjs';
+import { shareHead, actionBar, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -72,7 +72,7 @@ export function buildObservations({data,outDir='dist'}={}){
    return '<p class="fact">'+escape(f.text)+' '+cites+'</p>';
   }).join('');
   const sources=(i.sources||[]).map(s=>'<li><a href="'+escape(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+escape(s.label)+'</a></li>').join('');
-  const body='<p class="eyebrow">'+escape(topics[i.topic]||'技术观察')+' · 技术观察</p><h1>'+escape(i.title)+'</h1><p class="sub">'+escape(i.summary)+'</p>'+sharePanel()+
+  const body='<p class="eyebrow">'+escape(topics[i.topic]||'技术观察')+' · 技术观察</p><h1>'+escape(i.title)+'</h1><p class="sub">'+escape(i.summary)+'</p>'+actionBar({inline:true})+
    '<div class="metadata"><span>'+escape(i.name)+'</span><span>事件 '+escape(i.event_date||'日期待核')+'</span><span>来源核查 '+escape(i.checked_on||'待核')+'</span><span>公开资料研究，未独立实测</span></div>'+
    '<h2>研究问题与技术机制</h2><p>'+escape(i.summary)+'</p>'+flowSvg(flows[i.id],i.name)+
    '<h2>关键技术进展</h2>'+facts+

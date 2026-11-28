@@ -153,7 +153,7 @@ def build(root=ROOT, downloader=download):
           '<section id="sources"><h2>原始资料</h2><ul class="sources">' + reference_list + '</ul></section>' +
           ('<section><h2>延伸阅读</h2><div class="related-reading">' + related + '</div></section>' if related else '') +
           '<footer class="last"><a href="../../#articles">返回技术观察</a><a href="#main">回到顶部 ↑</a></footer></article></main>')
-        panel = re.search(r'<details class="share-panel">.*?</details>', old, re.S)
+        panel = re.search(r'<!--actions:start-->.*?<!--actions:end-->', old, re.S)
         if panel:
             body = body.replace('<div class="takeaway">', panel.group() + '<div class="takeaway">', 1)
         new, count = re.subn(r'<main>.*?</main>', lambda _: body, old, count=1, flags=re.S)

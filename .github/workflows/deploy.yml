@@ -21,6 +21,14 @@ jobs:
       - name: Test report build and publication boundaries
         run: node tools/test-reports.mjs
       - run: node tools/build.mjs
+      - name: Install CJK fonts and PDF text validator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk poppler-utils
+      - name: Export downloadable report PDFs
+        run: |
+          node tools/export-report-pdfs.mjs
+          python3 tools/verify-report-pdfs.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

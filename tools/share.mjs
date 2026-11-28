@@ -20,6 +20,18 @@ export function shareHead({base=publicBase,canonical=base,title,description,arti
   '<script defer src="'+root+'share/share.js"></script>',
  ].join('\n');
 }
-export function sharePanel({cover=false}={}) {
- return '<details class="share-panel"><summary>分享</summary><div class="share-content"><div class="share-actions"><button type="button" data-system-share hidden>系统分享</button><button type="button" data-copy-share>复制链接</button>'+(cover?'<a href="share/cover-1200.png" download="3D-Robotics-Insights.png">下载分享封面</a>':'')+'</div><input class="share-url" aria-label="可手动复制的分享链接" readonly hidden><p class="share-status" role="status"></p><p class="share-hint">在微信里，也可以从右上角菜单转发。</p></div></details>';
+const icons={
+ md:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 15v-5l3 3 3-3v5m5-5v5m-2-2 2 2 2-2"/>',
+ pdf:'<path d="M13 3H6a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9zM13 3v6h6.5"/><text x="12" y="16.3" fill="currentColor" stroke="none" text-anchor="middle" font-size="6.1" font-family="system-ui,sans-serif" font-weight="750">PDF</text>',
+ share:'<path d="M12 15V3m-4 4 4-4 4 4M7 10H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/>',
+ link:'<path d="M10 13.5a3.6 3.6 0 0 0 5.1 0l3.7-3.7a3.6 3.6 0 0 0-5.1-5.1l-2.1 2.1m2.4 3.7a3.6 3.6 0 0 0-5.1 0l-3.7 3.7a3.6 3.6 0 0 0 5.1 5.1l2.1-2.1"/>'
+};
+const svg=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
+const label=text=>' class="action" title="'+text+'" aria-label="'+text+'"';
+export function actionBar({report=false,inline=false}={}) {
+ const downloads=report?'<a'+label('下载 Markdown')+' href="report.md" download>'+svg('md')+'</a><a'+label('下载 PDF')+' href="report.pdf" download>'+svg('pdf')+'</a><span class="action-split" aria-hidden="true"></span>':'';
+ return '<!--actions:start--><div class="action-bar'+(inline?' action-bar-inline':'')+'" role="group" aria-label="'+(report?'报告工具':'分享工具')+'">'+downloads
+  +'<button'+label('直接分享')+' type="button" data-system-share>'+svg('share')+'</button>'
+  +'<button'+label('复制链接')+' type="button" data-copy-share>'+svg('link')+'</button>'
+  +'<div class="action-feedback"><p role="status"></p><input class="action-url" aria-label="可手动复制的链接" readonly hidden></div></div><!--actions:end-->';
 }
