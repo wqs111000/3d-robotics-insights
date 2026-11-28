@@ -1,28 +1,58 @@
-# 3D & Robotics Insights
+# 3D & Robotics Insights · 三维与机器人技术观察
 
-网站：https://wqs111000.github.io/3d-robotics-insights/
+一个关于三维视觉、机器人导航和移动操作的个人技术笔记站。记录值得读的论文、开源项目和工程资料，重点看方案解决了什么、有哪些限制、怎样验证。
 
-个人三维与机器人技术观察静态网站，使用 GitHub Pages 托管。网页不调用 AI API，不自动生成内容。内容先上线、持续检查，发现问题后修订或撤下。
+**[打开网站](https://wqs111000.github.io/3d-robotics-insights/) · [往期归档](https://wqs111000.github.io/3d-robotics-insights/#archive) · [深度报告](https://wqs111000.github.io/3d-robotics-insights/reports/)**
 
-## 当前状态
+- **技术观察**：按期更新，可按专题筛选和搜索。每篇有独立地址，保留论文、代码或官方文档链接。
+- **深度报告**：围绕一个具体工程问题对照不同路线，标明证据与验证边界。报告提供 PDF 和 Markdown 下载；页面可直接分享或复制链接。
 
-- 第 001 期（2026-10-11）与第 002 期（2026-10-31）已公开；2026-11-02 部署的连续编号已在线核验。
-- 允许公开（`publish_approved`）与本人审阅（`owner_reviewed`）、独立实测（`independently_tested`）是不同状态，必须分别如实记录。
-- 每周六北京时间 10:00 的 ChatGPT 任务负责研究和生成内容。其配置要求具备权限时更新仓库并部署，但自动发布尚未经过成功运行验证。最近一次记录的运行只生成了待发布内容；生成成功不代表网站已发布。
-- 历史部署记录见 `content/articles.json`；站点发布日期沿用已有两期的发布日期，并非已核实的首次部署时间。
+## 从哪篇读起？
 
-## 内容更新与部署
+- [移动操作：从导航到抓放](https://wqs111000.github.io/3d-robotics-insights/reports/mobile-manipulation/)
+- [视觉语言导航（VLN）](https://wqs111000.github.io/3d-robotics-insights/reports/vision-language-navigation/)
+- [动态环境下的机器人空间记忆与自主导航](https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-spatial-memory/)
+- [动态环境检测与地图增量更新](https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-map-updates/)
+- [三维场景表达与语义空间记忆](https://wqs111000.github.io/3d-robotics-insights/reports/scene-representation-semantic-memory/)
+- [主动感知、Frontier 与自主探索](https://wqs111000.github.io/3d-robotics-insights/reports/active-perception-exploration/)
 
-1. 查看任务输出，核对来源、事实边界及是否取得仓库写入权限；缺少权限时，人工整理更新稿并合并至 `content/articles.json`。避免公开私人材料或未准备公开的草稿。
-2. 保留历史期数与稳定 ID，新增条目和归档快照须设置 `publish_approved: true` 并提供 HTTPS 原始来源。本人审阅和实测只在得到本人明确确认后标记。
-3. 本地运行 `node tools/build.mjs`，可用 `python3 -m http.server --directory dist 8000` 预览。
-4. 提交到 `main` 会触发 GitHub Actions 构建并部署；也可在 Actions 的 Build and deploy GitHub Pages 中手动运行，部署已有内容。手动运行工作流不会启动 ChatGPT 研究任务。
-5. 检查对应提交的工作流结果，再访问线上网站核对期数及内容；只有完成这些检查才能报告发布成功。若任务未能提交或部署，保持待发布状态并人工处理。
+## 小站怎么搭的？
 
-不购买额外 API、credits、服务器或域名；沿用现有 ChatGPT 能力与静态托管。
+文章索引和元数据用 JSON，扩展阅读笔记和深度报告用 Markdown。Node.js 脚本将内容、HTML/CSS/JavaScript 模板和素材生成到 `dist/`。GitHub Actions 构建并发布到 GitHub Pages。页面不需要后端、数据库或付费 API。
 
-## 分享图与站点图标
+### 本地预览
 
-首页、技术观察和深度报告在静态 HTML 中提供 canonical、Open Graph 与 X 卡片信息。项目图标是 share/icon.svg，方形 PNG 用于紧凑预览，横版 PNG 可直接下载作为配图。需要修改设计时，可用 Pillow 和 Microsoft YaHei / Segoe UI 字体运行 python tools/make-share-art.py；生产构建直接使用已提交的成品，不要求安装字体或增加联网依赖。分享工具调用浏览器原生分享，复制链接使用各页的固定地址。
+以下命令适用于 macOS、Linux 和 Windows 的 WSL。准备 Git、Node.js 22 和 Python 3，确保 PATH 上有 `python3`；构建时需要联网获取部分原始配图：
 
-报告 PDF 在发布时从 HTML 自动生成。PDF 保留原创建图、第三方图注和引用链接，不打包第三方原图。
+```sh
+git clone https://github.com/wqs111000/3d-robotics-insights.git
+cd 3d-robotics-insights
+node tools/test-reports.mjs
+node tools/build.mjs
+python3 -m http.server 8000 --directory dist
+```
+
+打开 [http://localhost:8000](http://localhost:8000/)。普通预览不要求生成 PDF；若要一并预览下载文件，需要 Chrome、可用的中文字体，以及用于验证的 Poppler（`pdftotext`）：
+
+```sh
+node tools/export-report-pdfs.mjs
+python3 tools/verify-report-pdfs.py
+```
+
+Chrome 不在 PATH 时，先将 `REPORT_CHROME` 设为可执行文件路径。公开版本由 CI 安装 Noto CJK 字体并生成、校验 PDF。
+
+### 内容与发布
+
+| 路径 | 用途 |
+| --- | --- |
+| `content/articles.json` | 技术观察、期号与专题索引 |
+| `content/observations/` | 技术观察的扩展阅读笔记 |
+| `content/reports/` | 报告 Markdown、目录、引文和图示元数据 |
+| `template.html`、`styles.css`、`app.js` | 技术观察首页模板与交互 |
+| `tools/`、`.github/workflows/deploy.yml` | 构建、测试、PDF 导出与 Pages 发布 |
+
+新增内容时保持文章 ID 和报告地址稳定，核对原始出处，并在审阅后设置 `publish_approved: true`。在仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**；推送 `main` 即触发发布，也可手动运行 **Build and deploy GitHub Pages**。用自己的仓库或域名部署时，还需检查 `content/articles.json` 中的 `site.public_url`，以及 `tools/share.mjs`、`tools/reports.mjs` 中的默认公开地址；部署后确认分享卡片和文章链接指向新站。
+
+## 源码与引用
+
+站点源码公开可查阅，仓库目前未附单独的开源许可证。引用论文、代码或第三方配图时，请核对原始出处和各自许可。
