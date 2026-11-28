@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "kind": "report_series_incremental_patch",
+  "base_commit": "5f4ba4399ac1575f5e191502dadf2ca38ea96bb6",
+  "merge_strategy": "upsert_by_report_id_preserve_all_existing_reports_and_observations",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "added_reports": [
+    {
+      "id": "report-dynamic-map-updates",
+      "slug": "dynamic-map-updates",
+      "title": "动态环境检测与地图增量更新",
+      "subtitle": "从动态点分离到可回滚地图：证据、衰减与版本一致性",
+      "summary": "检测到动态点之后，何时允许修改旧地图？比较七类原始方法，拆解可见性与位姿门控、占据和 TSDF 衰减、带版本的增量补丁及派生地图失效，提出能检验误清、更新延迟与回滚一致性的最小实验。",
+      "category": "空间感知与 SLAM",
+      "topics": [
+        "动态检测",
+        "地图增量更新",
+        "Lifelong SLAM",
+        "TSDF / ESDF",
+        "版本化地图",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "dynamic-map-updates.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "page_published_at": null,
+      "figure_count": 3,
+      "reference_count": 13,
+      "evidence": "原始论文与版本化官方文档核对 · 补丁协议与实验均待验证",
+      "provenance_note": "公开技术调研。三幅图为原创编辑示意；未运行算法、仿真或实机，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
+      "sources_file": "dynamic-map-updates.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第四篇深度报告：11 个章节、13 项参考资料、3 幅编辑示意；聚焦几何证据、衰减边界、地图补丁冲突及派生层一致性。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-scene-representation-semantic-memory",
+        "report-active-perception-exploration"
+      ],
+      "series_number": 4,
+      "content_completed_at": "2026-11-28T11:06:17+08:00"
+    },
+    {
+      "id": "report-scene-representation-semantic-memory",
+      "slug": "scene-representation-semantic-memory",
+      "title": "三维场景表达与语义空间记忆",
+      "subtitle": "从几何查询到对象、地点与关系：表示取舍、维护成本和可执行目标",
+      "summary": "如何在点云、占用栅格、距离场、mesh、3DGS 和语义图之间选型？比较六条不同机制，拆解局部特征与对象压缩的取舍、实例身份及版本维护，再给出复现条件和三项尚未执行的最小实验。",
+      "category": "三维场景表达",
+      "topics": [
+        "三维重建",
+        "语义地图",
+        "场景图",
+        "空间记忆",
+        "3DGS",
+        "SLAM",
+        "具身导航"
+      ],
+      "content_file": "scene-representation-semantic-memory.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与官方资料核对 · 表示方案与实验均待验证",
+      "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
+      "sources_file": "scene-representation-semantic-memory.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第 05 篇：10 个章节、16 条原始参考、3 幅原创图；分开表示查询、维护成本、复现条件与未执行实验。"
+        }
+      ],
+      "related_items": [
+        "isaac-ros-nvblox",
+        "gsplat"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-active-perception-exploration"
+      ],
+      "series_number": 5
+    },
+    {
+      "id": "report-active-perception-exploration",
+      "slug": "active-perception-exploration",
+      "title": "主动感知、Frontier 与自主探索",
+      "subtitle": "从边界检测到可执行的观察策略：信息收益、分层规划与停止判据",
+      "summary": "Frontier 如何变成可达且有用的观察姿态？区分未知探索、旧地图复核与目标搜索，比较六类经典与开源方案，检查飞行与地面运动约束、代码接口和停止理由，并提出固定执行器的可证伪对照实验。",
+      "category": "主动感知与自主探索",
+      "topics": [
+        "Frontier",
+        "Next-Best-View",
+        "主动感知",
+        "自主探索",
+        "分层规划",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "active-perception-exploration.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与固定源码核对 · 所提对照实验均未执行",
+      "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
+      "sources_file": "active-perception-exploration.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第六篇深度报告：10 个正文章节、16 组原始资料、3 幅原创编辑图；区分前沿约定、可执行观察姿态、分层规划与停止分母，附未执行 P0/P1 及可选语义消融。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-sim-nav2",
+        "arxiv-2611-26048"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-scene-representation-semantic-memory"
+      ],
+      "series_number": 6
+    }
+  ],
+  "updated_reports": [
+    {
+      "id": "report-dynamic-spatial-memory",
+      "slug": "dynamic-spatial-memory",
+      "title": "动态环境下的机器人空间记忆与自主导航",
+      "subtitle": "从 Lifelong SLAM 到具身空间智能：旧地图冲突、记忆撤权与可验证的行动",
+      "summary": "旧地图显示无路，实际可能已经畅通，机器人应该如何行动？区分物体存在、空间空闲与记忆权限，连接长期建图、三维表达和具身导航，提出可回滚的 Nav2 地图更新与主动观察方案，并给出证据边界及对照实验。",
+      "category": "空间记忆与自主导航",
+      "topics": [
+        "Lifelong SLAM",
+        "动态地图",
+        "三维场景表达",
+        "语义空间记忆",
+        "主动观察",
+        "ROS 2 / Nav2",
+        "Sim-to-Real"
+      ],
+      "content_file": "dynamic-spatial-memory.md",
+      "version": "1.0.1",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 8,
+      "reference_count": 33,
+      "evidence": "原始论文与官方源码核对 · 系统方案与实验均待验证",
+      "provenance_note": "公开资料技术调研。八幅图片为原创编辑示意；未运行机器人、仿真或论文模型，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
+      "sources_file": "dynamic-spatial-memory.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0.1",
+          "note": "补充 Isaac Sim 占据生成的默认 PhysX 碰撞近似与可选 RTX 原始三角网格模式；保留原始报告及 v1.0 历史。"
+        },
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第三篇深度报告：13个章节、33条参考资料、8幅原创图；明确地图与记忆权限边界、Jazzy图层事实、可回滚更新及未执行的P0/P1/P2实验。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "gsplat",
+        "isaac-sim-nav2",
+        "arxiv-2611-34915"
+      ],
+      "related_reports": [
+        "report-vision-language-navigation",
+        "report-mobile-manipulation"
+      ],
+      "last_revision_completed_at": "2026-11-28T11:06:17+08:00"
+    }
+  ],
+  "report_figures": {
+    "dynamic-map-updates": [
+      {
+        "id": "map-updates-time-scales",
+        "section": "decisions",
+        "title": "当前占据与持久地图，采用不同更新门控",
+        "alt": "当前占据与持久地图的双路径示意",
+        "local_file": "content/reports/assets/map-updates-time-scales.png",
+        "vector_file": "content/reports/assets/map-updates-time-scales.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/map-updates-time-scales.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-map-updates/#decisions",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "同一观测进入实时碰撞与持久更新两条路径；动态分离不应抹去当前障碍。门控条件是工程建议，未指定通用频率。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "map-updates-decay-semantics",
+        "section": "decay",
+        "title": "衰减：概率、存储和通行规则各有含义",
+        "alt": "占据概率、TSDF存储与导航策略的三层对照",
+        "local_file": "content/reports/assets/map-updates-decay-semantics.png",
+        "vector_file": "content/reports/assets/map-updates-decay-semantics.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/map-updates-decay-semantics.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-map-updates/#decay",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "依据 Isaac ROS Nvblox release-5.1 文档归纳。概率遗忘、权重处理和可选自由距离赋值需要分别检查，不能当作新的物理自由证据。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "map-updates-transactions",
+        "section": "transactions",
+        "title": "增量提交与撤销，需要版本和证据共同校验",
+        "alt": "地图补丁校验、提交、撤销及派生结果更新",
+        "local_file": "content/reports/assets/map-updates-transactions.png",
+        "vector_file": "content/reports/assets/map-updates-transactions.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/map-updates-transactions.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-map-updates/#transactions",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "本文建议的版本协议。撤销指定补丁仍需更新派生结果；实时避障独立响应，回滚不应抹去期间的新占据。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ],
+    "scene-representation-semantic-memory": [
+      {
+        "id": "scene-queries",
+        "section": "representation-queries",
+        "title": "先定义需要回答的问题，再选择场景表示",
+        "alt": "几何、渲染、语义表示与其查询职责",
+        "local_file": "content/reports/assets/scene-queries.png",
+        "vector_file": "content/reports/assets/scene-queries.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/scene-queries.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/scene-representation-semantic-memory/#representation-queries",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "按查询选择表示；占据状态、表面距离、渲染不透明度和语义相似度具有不同含义。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "scene-compression",
+        "section": "semantic-compression",
+        "title": "从稠密特征到对象图：压缩也会丢失信息",
+        "alt": "稠密特征、对象与关系图的压缩取舍及证据索引",
+        "local_file": "content/reports/assets/scene-compression.png",
+        "vector_file": "content/reports/assets/scene-compression.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/scene-compression.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/scene-representation-semantic-memory/#semantic-compression",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "表达层次示意，可按任务停在任一级。对象聚合可能丢失局部属性，应保留实例片段与原始观测的关联。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "scene-executable-targets",
+        "section": "executable-targets",
+        "title": "语义命中之后，还需要空间与时间验证",
+        "alt": "语义候选经过时空、观察姿态和执行约束的检查",
+        "local_file": "content/reports/assets/scene-executable-targets.png",
+        "vector_file": "content/reports/assets/scene-executable-targets.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/scene-executable-targets.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/scene-representation-semantic-memory/#executable-targets",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "检索产生候选；坐标版本、当前观测、机体与路径约束共同决定可执行目标。这是建议接口，尚未实现或实测。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ],
+    "active-perception-exploration": [
+      {
+        "id": "exploration-frontier-viewpoint",
+        "section": "frontier-geometry",
+        "title": "Frontier 是边界，观察目标应是可达姿态",
+        "alt": "自由未知占据区域、前沿与可执行观察姿态",
+        "local_file": "content/reports/assets/exploration-frontier-viewpoint.png",
+        "vector_file": "content/reports/assets/exploration-frontier-viewpoint.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/exploration-frontier-viewpoint.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/active-perception-exploration/#frontier-geometry",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "采用自由侧前沿约定。前沿格或簇质心不自动成为导航终点；移动止于确认自由区，地面支撑与机体外形另行检查。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "exploration-hierarchical-planning",
+        "section": "hierarchy",
+        "title": "区域顺序、观察姿态与运动轨迹分别决策",
+        "alt": "区域访问、观察姿态与轨迹执行的三级决策",
+        "local_file": "content/reports/assets/exploration-hierarchical-planning.png",
+        "vector_file": "content/reports/assets/exploration-hierarchical-planning.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/exploration-hierarchical-planning.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/active-perception-exploration/#hierarchy",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "借鉴 FUEL/TARE 的分层思想所作的编辑归纳。收益只排序满足硬约束的候选，飞行器轨迹不能直接用于地面底盘。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "exploration-stopping-and-denominators",
+        "section": "stopping",
+        "title": "没有目标可选，不等于整个世界探索完毕",
+        "alt": "探索完成预算受阻异常四种停止原因与评测分母",
+        "local_file": "content/reports/assets/exploration-stopping-and-denominators.png",
+        "vector_file": "content/reports/assets/exploration-stopping-and-denominators.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/exploration-stopping-and-denominators.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/active-perception-exploration/#stopping",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "建议的评测口径。覆盖率与任务成功率分别统计；评估域预先固定，不能事后排除失败区域。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-11-28",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ]
+  },
+  "sources_files": [
+    "content/reports/dynamic-map-updates.sources.json",
+    "content/reports/scene-representation-semantic-memory.sources.json",
+    "content/reports/active-perception-exploration.sources.json",
+    "content/reports/dynamic-spatial-memory.sources.json"
+  ],
+  "merged_index_file": "content/reports/index.json",
+  "history": {
+    "observations_before": 30,
+    "observations_after": 30,
+    "reports_before": 3,
+    "reports_after": 6,
+    "new_weekly_issue": false,
+    "retained_existing_report_ids": [
+      "report-dynamic-spatial-memory",
+      "report-vision-language-navigation",
+      "report-mobile-manipulation"
+    ]
+  },
+  "change_notes": [
+    "新增04/05/06三篇独立深度报告及9幅原创编辑图，不重复计作周刊新消息。",
+    "第三篇v1.0.1补充Isaac Sim默认PhysX与可选RTX占据生成模式；原v1.0和所有历史由Git保留。",
+    "保留主分支新增的直接操作按钮、PDF导出及部署核验。",
+    "所有实验均为建议，未运行算法、仿真或实机；没有修改定时任务。"
+  ]
+}

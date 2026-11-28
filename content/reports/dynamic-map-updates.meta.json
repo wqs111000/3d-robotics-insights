@@ -1,0 +1,49 @@
+{
+  "id": "report-dynamic-map-updates",
+  "slug": "dynamic-map-updates",
+  "title": "动态环境检测与地图增量更新",
+  "subtitle": "从动态点分离到可回滚地图：证据、衰减与版本一致性",
+  "summary": "检测到动态点之后，何时允许修改旧地图？比较七类原始方法，拆解可见性与位姿门控、占据和 TSDF 衰减、带版本的增量补丁及派生地图失效，提出能检验误清、更新延迟与回滚一致性的最小实验。",
+  "category": "空间感知与 SLAM",
+  "topics": [
+    "动态检测",
+    "地图增量更新",
+    "Lifelong SLAM",
+    "TSDF / ESDF",
+    "版本化地图",
+    "ROS 2 / Nav2",
+    "仿真与评测"
+  ],
+  "content_file": "dynamic-map-updates.md",
+  "version": "1.0",
+  "research_as_of": "2026-11-28",
+  "updated_at": "2026-11-28",
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "page_published_at": null,
+  "figure_count": 3,
+  "reference_count": 13,
+  "evidence": "原始论文与版本化官方文档核对 · 补丁协议与实验均待验证",
+  "provenance_note": "公开技术调研。三幅图为原创编辑示意；未运行算法、仿真或实机，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
+  "sources_file": "dynamic-map-updates.sources.json",
+  "changelog": [
+    {
+      "date": "2026-11-28",
+      "version": "1.0",
+      "note": "新增第四篇深度报告：11 个章节、13 项参考资料、3 幅编辑示意；聚焦几何证据、衰减边界、地图补丁冲突及派生层一致性。"
+    }
+  ],
+  "related_items": [
+    "fast-livo2",
+    "isaac-ros-nvblox",
+    "isaac-sim-nav2"
+  ],
+  "related_reports": [
+    "report-dynamic-spatial-memory",
+    "report-scene-representation-semantic-memory",
+    "report-active-perception-exploration"
+  ],
+  "series_number": 4,
+  "content_completed_at": "2026-11-28T11:06:17+08:00"
+}

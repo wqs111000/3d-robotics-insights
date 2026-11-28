@@ -2,6 +2,155 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-dynamic-map-updates",
+      "slug": "dynamic-map-updates",
+      "title": "动态环境检测与地图增量更新",
+      "subtitle": "从动态点分离到可回滚地图：证据、衰减与版本一致性",
+      "summary": "检测到动态点之后，何时允许修改旧地图？比较七类原始方法，拆解可见性与位姿门控、占据和 TSDF 衰减、带版本的增量补丁及派生地图失效，提出能检验误清、更新延迟与回滚一致性的最小实验。",
+      "category": "空间感知与 SLAM",
+      "topics": [
+        "动态检测",
+        "地图增量更新",
+        "Lifelong SLAM",
+        "TSDF / ESDF",
+        "版本化地图",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "dynamic-map-updates.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "page_published_at": null,
+      "figure_count": 3,
+      "reference_count": 13,
+      "evidence": "原始论文与版本化官方文档核对 · 补丁协议与实验均待验证",
+      "provenance_note": "公开技术调研。三幅图为原创编辑示意；未运行算法、仿真或实机，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
+      "sources_file": "dynamic-map-updates.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第四篇深度报告：11 个章节、13 项参考资料、3 幅编辑示意；聚焦几何证据、衰减边界、地图补丁冲突及派生层一致性。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-scene-representation-semantic-memory",
+        "report-active-perception-exploration"
+      ],
+      "series_number": 4,
+      "content_completed_at": "2026-11-28T11:06:17+08:00"
+    },
+    {
+      "id": "report-scene-representation-semantic-memory",
+      "slug": "scene-representation-semantic-memory",
+      "title": "三维场景表达与语义空间记忆",
+      "subtitle": "从几何查询到对象、地点与关系：表示取舍、维护成本和可执行目标",
+      "summary": "如何在点云、占用栅格、距离场、mesh、3DGS 和语义图之间选型？比较六条不同机制，拆解局部特征与对象压缩的取舍、实例身份及版本维护，再给出复现条件和三项尚未执行的最小实验。",
+      "category": "三维场景表达",
+      "topics": [
+        "三维重建",
+        "语义地图",
+        "场景图",
+        "空间记忆",
+        "3DGS",
+        "SLAM",
+        "具身导航"
+      ],
+      "content_file": "scene-representation-semantic-memory.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与官方资料核对 · 表示方案与实验均待验证",
+      "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
+      "sources_file": "scene-representation-semantic-memory.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第 05 篇：10 个章节、16 条原始参考、3 幅原创图；分开表示查询、维护成本、复现条件与未执行实验。"
+        }
+      ],
+      "related_items": [
+        "isaac-ros-nvblox",
+        "gsplat"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-active-perception-exploration"
+      ],
+      "series_number": 5
+    },
+    {
+      "id": "report-active-perception-exploration",
+      "slug": "active-perception-exploration",
+      "title": "主动感知、Frontier 与自主探索",
+      "subtitle": "从边界检测到可执行的观察策略：信息收益、分层规划与停止判据",
+      "summary": "Frontier 如何变成可达且有用的观察姿态？区分未知探索、旧地图复核与目标搜索，比较六类经典与开源方案，检查飞行与地面运动约束、代码接口和停止理由，并提出固定执行器的可证伪对照实验。",
+      "category": "主动感知与自主探索",
+      "topics": [
+        "Frontier",
+        "Next-Best-View",
+        "主动感知",
+        "自主探索",
+        "分层规划",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "active-perception-exploration.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与固定源码核对 · 所提对照实验均未执行",
+      "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
+      "sources_file": "active-perception-exploration.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第六篇深度报告：10 个正文章节、16 组原始资料、3 幅原创编辑图；区分前沿约定、可执行观察姿态、分层规划与停止分母，附未执行 P0/P1 及可选语义消融。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-sim-nav2",
+        "arxiv-2611-26048"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-scene-representation-semantic-memory"
+      ],
+      "series_number": 6
+    },
+    {
       "id": "report-dynamic-spatial-memory",
       "slug": "dynamic-spatial-memory",
       "title": "动态环境下的机器人空间记忆与自主导航",
@@ -18,7 +167,7 @@
         "Sim-to-Real"
       ],
       "content_file": "dynamic-spatial-memory.md",
-      "version": "1.0",
+      "version": "1.0.1",
       "research_as_of": "2026-11-28",
       "updated_at": "2026-11-28",
       "publish_approved": true,
@@ -30,6 +179,11 @@
       "provenance_note": "公开资料技术调研。八幅图片为原创编辑示意；未运行机器人、仿真或论文模型，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
       "sources_file": "dynamic-spatial-memory.sources.json",
       "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0.1",
+          "note": "补充 Isaac Sim 占据生成的默认 PhysX 碰撞近似与可选 RTX 原始三角网格模式；保留原始报告及 v1.0 历史。"
+        },
         {
           "date": "2026-11-28",
           "version": "1.0",
@@ -46,7 +200,8 @@
       "related_reports": [
         "report-vision-language-navigation",
         "report-mobile-manipulation"
-      ]
+      ],
+      "last_revision_completed_at": "2026-11-28T11:06:17+08:00"
     },
     {
       "id": "report-vision-language-navigation",

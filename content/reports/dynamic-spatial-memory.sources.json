@@ -601,7 +601,7 @@
       "source_updated_at": "2026-06-22",
       "events": [],
       "last_checked_on": "2026-11-28",
-      "date_note": "NVIDIA，[Isaac Sim 6.0.1 Mapping](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html)，页面最后更新 2026-06-22；核对占据图与碰撞几何的关系。",
+      "date_note": "页面最后更新 2026-06-22；2026-11-28 再核查默认 PhysX 碰撞近似与可选 RTX 原始三角网格生成模式。",
       "evidence_status": "public_source_checked_author_claims_not_independently_tested",
       "installed_version_verified": false,
       "source_date_timezone": "as_displayed_by_source"
@@ -771,14 +771,14 @@
     },
     {
       "id": "simulation-collision",
-      "statement": "占据生成和NavMesh依赖碰撞几何及实际启用参数。",
+      "statement": "Isaac Sim 6.0.1 占据生成默认使用 PhysX 碰撞近似，也可使用 RTX LiDAR 与原始三角网格；Habitat NavMesh 受机器人尺寸和静态物体等配置影响。",
       "reference_numbers": [
         28,
         29,
         30
       ],
       "evidence_status": "public_sources_checked",
-      "limits": "视觉、可走网格和整机可执行性分别验收。",
+      "limits": "需记录占据生成模式并分别检查视觉、导航网格与实际碰撞模型；没有运行仿真。",
       "owner_reviewed": false,
       "independently_tested": false
     },
@@ -826,8 +826,10 @@
   "change_notes": [
     "新增独立深度报告，旧论文作为研究基线，不重复计作周刊新消息。",
     "保留两篇既有深度报告和30条技术观察。",
-    "加入8幅原创概念图；所有用户审阅与独立实测状态保持false。"
+    "加入8幅原创概念图；所有用户审阅与独立实测状态保持false。",
+    "v1.0.1：补充 Isaac Sim 占据生成的默认 PhysX 与可选 RTX 模式，收紧原有表述；历史版本由 Git 保留。"
   ],
   "integration_base_commit": "934d4a5156868fe4d1fc7ec223196a3c66674d1e",
-  "concurrent_changes_preserved": "分享封面、图标、分享功能及其构建与核验步骤"
+  "concurrent_changes_preserved": "分享封面、图标、分享功能及其构建与核验步骤",
+  "last_revision_completed_at": "2026-11-28T11:06:17+08:00"
 }

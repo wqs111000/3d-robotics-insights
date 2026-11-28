@@ -229,7 +229,7 @@ Nav2 Collision Monitor 可以独立于规划器和代价地图检查传感器与
 
 Isaac Sim 6.0.1 的 ROS 2 Navigation 教程给出占据图、TF、里程计、传感器与 Nav2 的闭环入口。教程中的占据图高度范围针对示例机器人设置，不能直接当作任意整机的碰撞高度配置。[27]
 
-其 Mapping 文档明确说明，占据图取决于场景的碰撞几何，物体需要启用碰撞才会被考虑。由此可以推得：视觉上存在桌面而碰撞体缺失，可能让仿真产生虚假的可通行区域。视觉重建质量、尺度、碰撞几何、导航连通性和任务可执行性需要分别验收。[28]
+其 Mapping 文档说明，默认启用的 PhysX 模式使用碰撞近似生成占据图；关闭该选项后，RTX LiDAR 可使用原始三角网格。默认模式下缺失碰撞体，或两种模式所用几何不一致，都可能使地图与实际碰撞检查不一致。视觉重建质量、尺度、占据生成模式、碰撞几何、导航连通性和任务可执行性需要分别验收。[28]
 
 Habitat 的 NavMesh 同样有 agent_radius、agent_height 和是否纳入静态物体等设置；它也支持动态刚体，不能笼统说它“没有物理”。报告实验时需要写清使用的控制、碰撞和导航网格配置，而不是只写平台名字。[29][30]
 
@@ -322,7 +322,7 @@ GOAT-Bench 每个 episode 含连续目标，论文中的子任务成功条件是
 25. Nav2 Jazzy，[Voxel Layer 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/voxel/)。核对三维观测向二维代价投影；页面发布日期未知。
 26. Nav2 Jazzy，[Collision Monitor 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)。核对监控职责、超时与非硬实时安全认证边界；页面发布日期未知。
 27. NVIDIA，[Isaac Sim 6.0.1 ROS 2 Navigation](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/ros2_tutorials/tutorial_ros2_navigation.html)，页面最后更新 2026-06-22；作为存量仿真闭环入口。
-28. NVIDIA，[Isaac Sim 6.0.1 Mapping](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html)，页面最后更新 2026-06-22；核对占据图与碰撞几何的关系。
+28. NVIDIA，[Isaac Sim 6.0.1 Mapping](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html)，页面最后更新 2026-06-22；核对默认 PhysX 碰撞近似与可选 RTX 原始三角网格生成模式。
 29. Habitat-Sim，[NavMeshSettings](https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.NavMeshSettings.html)，当前在线文档，发布日期未显示；核对半径、高度与静态物体参数。
 30. Habitat-Sim，[Rigid Object Tutorial](https://aihabitat.org/docs/habitat-sim/rigid-object-tutorial.html)，当前在线文档，发布日期未显示；核对动态刚体与控制模式。
 31. MIT-SPARK，[Khronos 作者仓库](https://github.com/MIT-SPARK/Khronos)，README 记录 2025-10 的 ROS 2 代码更新；当前平台与实验输入边界在本轮读取，未安装验证。

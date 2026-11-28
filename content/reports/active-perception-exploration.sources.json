@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "report_id": "report-active-perception-exploration",
+  "stable_id": "report-active-perception-exploration",
+  "research_checked_on": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_note": "发布授权已给出；实际部署时间与成功状态以该提交的 GitHub Actions 和公开 build-info.json 核验为准。内容核查不代表用户审阅或算法实测。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "commit": "3d3fedac73fc482f201516628bd6e2a64b4cba49",
+    "observations": 30,
+    "reports_before": 3,
+    "history_preserved": true,
+    "new_weekly_issue": false,
+    "dedup_note": "已读第三篇 dynamic-spatial-memory 及既有索引；本篇集中未知探索，不重发旧地图冲突主动确认总论。"
+  },
+  "evidence_status": {
+    "public_sources_checked": true,
+    "author_experiments": "attributed_to_authors_only",
+    "owner_reviewed": false,
+    "independently_tested": false,
+    "simulation_run": false,
+    "robot_run": false,
+    "paper_models_run": false
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与SLAM",
+      "scope": "前沿地图状态、坐标连续性与定位/回环对候选有效性的影响；选定原始论文、REP 105 与源码。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "占据自由未知、可见覆盖、前沿信息结构与稠密/稀疏分层表示；不比较重建渲染质量。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "具身导航",
+      "scope": "未知探索、地图复核、目标搜索的目标差异；Frontier/NBV/FUEL/TARE/RACER/Active Neural SLAM 的机制与执行边界。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "仿真与Sim-to-Real",
+      "scope": "作者地面实机/空中仿真/Locobot 迁移证据边界；提出共同执行器的未运行 P0/P1 评测。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    }
+  ],
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "doi:10.1109/CIRA.1997.613851",
+      "stable_id": "doi:10.1109/CIRA.1997.613851",
+      "title": "A frontier-based approach for autonomous exploration",
+      "url": "https://doi.org/10.1109/CIRA.1997.613851",
+      "additional_links": [
+        {
+          "title": "论文原文",
+          "url": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated2/yamauchi_frontier_explor.pdf"
+        },
+        {
+          "title": "IEEE 原始书目信息",
+          "url": "https://ieeexplore.ieee.org/abstract/document/613851/authors"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [
+        {
+          "type": "conference",
+          "name": "CIRA 1997",
+          "start_date": "1997-07-10",
+          "end_date": "1997-07-11"
+        },
+        {
+          "type": "date_added_to_ieee_xplore",
+          "date": "2002-08-06",
+          "note": "不是论文首次发生时间。"
+        }
+      ],
+      "last_checked_on": "2026-11-28",
+      "date_note": "研究发表于 CIRA 1997；会议日期可核对，具体首次在线公开日未确认。IEEE 入库日 2002-08-06 不充当研究首发日。",
+      "checked_scope": "原始论文入口及摘要、IEEE 会议与入库元数据；仅用于前沿定义和历史基线。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "publication_year": 1997,
+      "urls": [
+        "https://doi.org/10.1109/CIRA.1997.613851",
+        "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated2/yamauchi_frontier_explor.pdf",
+        "https://ieeexplore.ieee.org/abstract/document/613851/authors"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 2,
+      "id": "github:hrnr/m-explore",
+      "stable_id": "github:hrnr/m-explore",
+      "title": "m-explore: ROS packages for multi robot exploration",
+      "url": "https://github.com/hrnr/m-explore/tree/712bdd41027b645c9c876a4c0071478f090825ea",
+      "additional_links": [],
+      "source_type": "author_repository",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "首次公开时间未确认；代码日期来自固定分支头，不替代首次发布日期。",
+      "checked_scope": "仓库说明、默认分支头提交及版本消息。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "hrnr/m-explore",
+        "ref": "712bdd41027b645c9c876a4c0071478f090825ea",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2021-01-07T20:52:23Z",
+        "committed_at_beijing": "2021-01-08T04:52:23+08:00",
+        "commit_message_summary": "2.1.4",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/hrnr/m-explore/commit/712bdd41027b645c9c876a4c0071478f090825ea",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "tracked_entity_id": "github:hrnr/m-explore",
+      "urls": [
+        "https://github.com/hrnr/m-explore/tree/712bdd41027b645c9c876a4c0071478f090825ea"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 3,
+      "id": "github:robo-friends/m-explore-ros2:README.md",
+      "stable_id": "github:robo-friends/m-explore-ros2:README.md",
+      "title": "m-explore ROS2 port",
+      "url": "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/README.md",
+      "additional_links": [
+        {
+          "title": "固定提交",
+          "url": "https://github.com/robo-friends/m-explore-ros2/commit/326cf8a0b487c34246bb8f3326afbcd69576dc60"
+        }
+      ],
+      "source_type": "author_repository_documentation",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "2026-06-01 UTC 是所核查代码提交事件，README 首次公开和最后独立修订日期未单独确认。",
+      "checked_scope": "固定提交 README；单机探索、Humble 及更新版本目标、多机地图合并的另行依赖条件。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "robo-friends/m-explore-ros2",
+        "ref": "326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2026-06-01T22:03:47Z",
+        "committed_at_beijing": "2026-06-02T06:03:47+08:00",
+        "commit_message_summary": "Do not blacklist for preempted goal (#51)",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/robo-friends/m-explore-ros2/commit/326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "tracked_entity_id": "github:robo-friends/m-explore-ros2",
+      "urls": [
+        "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/README.md",
+        "https://github.com/robo-friends/m-explore-ros2/commit/326cf8a0b487c34246bb8f3326afbcd69576dc60"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 4,
+      "id": "github:robo-friends/m-explore-ros2:explore/src/frontier_search.cpp",
+      "stable_id": "github:robo-friends/m-explore-ros2:explore/src/frontier_search.cpp",
+      "title": "FrontierSearch / frontier_search.cpp",
+      "url": "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/explore/src/frontier_search.cpp",
+      "additional_links": [],
+      "source_type": "official_source_code",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "快照固定于 326cf8a；不将仓库头时间声称为此文件最后修改日。",
+      "checked_scope": "isNewFrontierCell、四邻域自由格判定、八邻域聚类、搜索与尺寸过滤。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "robo-friends/m-explore-ros2",
+        "ref": "326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2026-06-01T22:03:47Z",
+        "committed_at_beijing": "2026-06-02T06:03:47+08:00",
+        "commit_message_summary": "Do not blacklist for preempted goal (#51)",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/robo-friends/m-explore-ros2/commit/326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "tracked_entity_id": "github:robo-friends/m-explore-ros2",
+      "urls": [
+        "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/explore/src/frontier_search.cpp"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 5,
+      "id": "github:robo-friends/m-explore-ros2:explore/src/explore.cpp",
+      "stable_id": "github:robo-friends/m-explore-ros2:explore/src/explore.cpp",
+      "title": "Explore / explore.cpp",
+      "url": "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/explore/src/explore.cpp",
+      "additional_links": [],
+      "source_type": "official_source_code",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "快照固定于 326cf8a；不将仓库头时间声称为此文件最后修改日。",
+      "checked_scope": "质心目标、单位四元数朝向、空候选/全拉黑停止、action ID 检查及带/不带结果错误码的分支。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "robo-friends/m-explore-ros2",
+        "ref": "326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2026-06-01T22:03:47Z",
+        "committed_at_beijing": "2026-06-02T06:03:47+08:00",
+        "commit_message_summary": "Do not blacklist for preempted goal (#51)",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/robo-friends/m-explore-ros2/commit/326cf8a0b487c34246bb8f3326afbcd69576dc60",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "tracked_entity_id": "github:robo-friends/m-explore-ros2",
+      "urls": [
+        "https://github.com/robo-friends/m-explore-ros2/blob/326cf8a0b487c34246bb8f3326afbcd69576dc60/explore/src/explore.cpp"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 6,
+      "id": "arxiv:2010.11561",
+      "stable_id": "arxiv:2010.11561",
+      "title": "FUEL: Fast UAV Exploration using Incremental Frontier Structure and Hierarchical Planning",
+      "url": "https://arxiv.org/abs/2010.11561",
+      "additional_links": [
+        {
+          "title": "v2 全文",
+          "url": "https://arxiv.org/html/2010.11561v2"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2020-10-22",
+      "source_updated_at": "2020-12-26",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "预印本日期为 UTC；论文与后续代码提交分别记录。",
+      "checked_scope": "v2 的 IV—V：自由侧前沿、增量 FIS、候选位置与朝向、覆盖近似、分层规划及四旋翼轨迹。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC",
+      "first_submitted_at_utc": "2020-10-22T09:36:29Z",
+      "version_checked": "v2",
+      "version_submitted_at_utc": "2020-12-26T09:36:09Z",
+      "urls": [
+        "https://arxiv.org/abs/2010.11561",
+        "https://arxiv.org/html/2010.11561v2"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": "2020-10-22",
+      "revision_date": "2020-12-26",
+      "event_date": null
+    },
+    {
+      "reference_number": 7,
+      "id": "rss:2021:XVII.018",
+      "stable_id": "rss:2021:XVII.018",
+      "title": "TARE: A Hierarchical Framework for Efficiently Exploring Complex 3D Environments",
+      "url": "https://roboticsproceedings.org/rss17/p018.html",
+      "additional_links": [
+        {
+          "title": "全文",
+          "url": "https://roboticsproceedings.org/rss17/p018.pdf"
+        },
+        {
+          "title": "作者项目",
+          "url": "https://www.cmu-exploration.com/tare-planner"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [
+        {
+          "type": "conference",
+          "name": "Robotics: Science and Systems 2021",
+          "start_date": "2021-07-12",
+          "end_date": "2021-07-16"
+        }
+      ],
+      "last_checked_on": "2026-11-28",
+      "date_note": "RSS 2021；会议发生日期可确认，论文首次上线具体日期未确认。",
+      "checked_scope": "论文的近处密集/远处稀疏层级表示、地面实机与空中仿真的实验类型；项目实现定位。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "publication_year": 2021,
+      "urls": [
+        "https://roboticsproceedings.org/rss17/p018.html",
+        "https://roboticsproceedings.org/rss17/p018.pdf",
+        "https://www.cmu-exploration.com/tare-planner"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 8,
+      "id": "arxiv:2209.08533",
+      "stable_id": "arxiv:2209.08533",
+      "title": "RACER: Rapid Collaborative Exploration with a Decentralized Multi-UAV System",
+      "url": "https://arxiv.org/abs/2209.08533",
+      "additional_links": [],
+      "source_type": "author_paper",
+      "source_published_at": "2022-09-18",
+      "source_updated_at": "2022-09-18",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "v1 首发为 UTC；后发表于 IEEE Transactions on Robotics 2023，未核对正式期刊上线具体日。",
+      "checked_scope": "原始摘要、论文元数据与作者实现说明中的多 UAV、去中心化协调、空间分解和工作量分配。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC",
+      "first_submitted_at_utc": "2022-09-18T10:55:47Z",
+      "version_checked": "v1",
+      "journal_publication_year": 2023,
+      "urls": [
+        "https://arxiv.org/abs/2209.08533"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": "2022-09-18",
+      "revision_date": "2022-09-18",
+      "event_date": null
+    },
+    {
+      "reference_number": 9,
+      "id": "doi:10.1109/ICRA.2016.7487281",
+      "stable_id": "doi:10.1109/ICRA.2016.7487281",
+      "title": "Receding Horizon “Next-Best-View” Planner for 3D Exploration",
+      "url": "https://doi.org/10.1109/ICRA.2016.7487281",
+      "additional_links": [
+        {
+          "title": "作者 nbvplanner 仓库",
+          "url": "https://github.com/ethz-asl/nbvplanner/tree/5c07657af18f967d7049d187db0607024746a42c"
+        },
+        {
+          "title": "ETH 论文目录",
+          "url": "https://www.research-collection.ethz.ch/entities/publication/ae2aefd8-1e86-4601-bb36-fa175be18481"
+        }
+      ],
+      "source_type": "author_paper_and_repository",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "ICRA 2016，首次上线具体日未确认；代码提交 2017-07-26 单独记录。",
+      "checked_scope": "论文书目信息与固定提交作者 README；论文全文入口受限。机制说明仅依赖已读 README，没有补写论文定量结果。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "ethz-asl/nbvplanner",
+        "ref": "5c07657af18f967d7049d187db0607024746a42c",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2017-07-26T14:23:19Z",
+        "committed_at_beijing": "2017-07-26T22:23:19+08:00",
+        "commit_message_summary": "Update volumetric mapping submodule",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/ethz-asl/nbvplanner/commit/5c07657af18f967d7049d187db0607024746a42c",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "publication_year": 2016,
+      "access_limitation": "paper_full_text_not_read; author_repository_read",
+      "urls": [
+        "https://doi.org/10.1109/ICRA.2016.7487281",
+        "https://github.com/ethz-asl/nbvplanner/tree/5c07657af18f967d7049d187db0607024746a42c",
+        "https://www.research-collection.ethz.ch/entities/publication/ae2aefd8-1e86-4601-bb36-fa175be18481"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 10,
+      "id": "arxiv:2004.05155",
+      "stable_id": "arxiv:2004.05155",
+      "title": "Learning to Explore using Active Neural SLAM",
+      "url": "https://arxiv.org/abs/2004.05155",
+      "additional_links": [
+        {
+          "title": "v1 全文",
+          "url": "https://arxiv.org/html/2004.05155v1"
+        },
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/devendrachaplot/Neural-SLAM/tree/8876e1eafff5414e92d72347d89488d970a4f6b2"
+        }
+      ],
+      "source_type": "author_paper_and_repository",
+      "source_published_at": "2020-04-10",
+      "source_updated_at": "2020-04-10",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "预印本 UTC 日期；ICLR 2020。仓库 2021-07-19 链接更新不等于新模型发布。",
+      "checked_scope": "论文模块架构、主要 Habitat 实验及 6.2 的 Locobot 迁移示例；README 固定 Habitat 提交与 PyTorch 1.2.0。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC",
+      "code_snapshot": {
+        "repository": "devendrachaplot/Neural-SLAM",
+        "ref": "8876e1eafff5414e92d72347d89488d970a4f6b2",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2021-07-19T16:50:49Z",
+        "committed_at_beijing": "2021-07-20T00:50:49+08:00",
+        "commit_message_summary": "Update pretrained model download links",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/devendrachaplot/Neural-SLAM/commit/8876e1eafff5414e92d72347d89488d970a4f6b2",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "first_submitted_at_utc": "2020-04-10T17:57:29Z",
+      "version_checked": "v1",
+      "urls": [
+        "https://arxiv.org/abs/2004.05155",
+        "https://arxiv.org/html/2004.05155v1",
+        "https://github.com/devendrachaplot/Neural-SLAM/tree/8876e1eafff5414e92d72347d89488d970a4f6b2"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": "2020-04-10",
+      "revision_date": "2020-04-10",
+      "event_date": null
+    },
+    {
+      "reference_number": 11,
+      "id": "github:HKUST-Aerial-Robotics/FUEL",
+      "stable_id": "github:HKUST-Aerial-Robotics/FUEL",
+      "title": "FUEL: An Efficient Framework for Fast UAV Exploration",
+      "url": "https://github.com/HKUST-Aerial-Robotics/FUEL/tree/662dd23c7b52b258d3c4a0155ff6632118e8984f",
+      "additional_links": [],
+      "source_type": "author_repository",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "代码快照事件为 2024-11-19 UTC；首次公开日及 README 独立修订日未知，不称作近期算法。",
+      "checked_scope": "默认分支头、代价矩阵修复记录、README 的 Ubuntu 18.04/Melodic 与 20.04/Noetic 测试环境。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "HKUST-Aerial-Robotics/FUEL",
+        "ref": "662dd23c7b52b258d3c4a0155ff6632118e8984f",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2024-11-19T06:06:55Z",
+        "committed_at_beijing": "2024-11-19T14:06:55+08:00",
+        "commit_message_summary": "Merge fix for cost matrix when only one frontier remains",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/HKUST-Aerial-Robotics/FUEL/commit/662dd23c7b52b258d3c4a0155ff6632118e8984f",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "urls": [
+        "https://github.com/HKUST-Aerial-Robotics/FUEL/tree/662dd23c7b52b258d3c4a0155ff6632118e8984f"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 12,
+      "id": "github:caochao39/tare_planner",
+      "stable_id": "github:caochao39/tare_planner",
+      "title": "TARE Exploration Planner for Ground Vehicles",
+      "url": "https://github.com/caochao39/tare_planner/tree/44500592b86138257273e0cab264e6a847ccefc7",
+      "additional_links": [
+        {
+          "title": "固定 README",
+          "url": "https://github.com/caochao39/tare_planner/blob/44500592b86138257273e0cab264e6a847ccefc7/README.md"
+        }
+      ],
+      "source_type": "author_repository",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "代码快照事件为 2024-06-01 UTC；README 的 ARM/OR-Tools 文字未单独给出日期，不当作 2026 新增。",
+      "checked_scope": "固定 README、默认分支头、waypoint 重置提交、Melodic/Noetic 与有条件的 ARM OR-Tools 替换说明。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "caochao39/tare_planner",
+        "ref": "44500592b86138257273e0cab264e6a847ccefc7",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2024-06-01T14:13:54Z",
+        "committed_at_beijing": "2024-06-01T22:13:54+08:00",
+        "commit_message_summary": "Use joystick follow-waypoint-axis to reset waypoint",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/caochao39/tare_planner/commit/44500592b86138257273e0cab264e6a847ccefc7",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "urls": [
+        "https://github.com/caochao39/tare_planner/tree/44500592b86138257273e0cab264e6a847ccefc7",
+        "https://github.com/caochao39/tare_planner/blob/44500592b86138257273e0cab264e6a847ccefc7/README.md"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 13,
+      "id": "github:Robotics-STAR-Lab/RACER",
+      "stable_id": "github:Robotics-STAR-Lab/RACER",
+      "title": "RACER",
+      "url": "https://github.com/Robotics-STAR-Lab/RACER/tree/049c332e3634ef72d8beb155b4c13dc91ca52916",
+      "additional_links": [],
+      "source_type": "author_repository",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "代码快照事件为 2024-11-19 UTC；首次公开和 README 单独修订日未知。",
+      "checked_scope": "固定 README、默认分支头、catkin_make 修复记录及 Ubuntu/ROS 测试环境；多无人机研究范围。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "code_snapshot": {
+        "repository": "Robotics-STAR-Lab/RACER",
+        "ref": "049c332e3634ef72d8beb155b4c13dc91ca52916",
+        "observed_as": "default_branch_head_at_check",
+        "committed_at_utc": "2024-11-19T06:07:39Z",
+        "committed_at_beijing": "2024-11-19T14:07:39+08:00",
+        "commit_message_summary": "Merge catkin_make build fix",
+        "last_checked_on": "2026-11-28",
+        "commit_url": "https://github.com/Robotics-STAR-Lab/RACER/commit/049c332e3634ef72d8beb155b4c13dc91ca52916",
+        "scope_note": "仅核对所查询分支头与固定快照；不是所有分支、发布或文件修订历史的穷尽审计。"
+      },
+      "urls": [
+        "https://github.com/Robotics-STAR-Lab/RACER/tree/049c332e3634ef72d8beb155b4c13dc91ca52916"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 14,
+      "id": "rep:105",
+      "stable_id": "rep:105",
+      "title": "REP 105: Coordinate Frames for Mobile Platforms",
+      "url": "https://reps.openrobotics.org/rep-0105/",
+      "additional_links": [],
+      "source_type": "official_documentation",
+      "source_published_at": "2010-10-27",
+      "source_updated_at": "2025-10-18",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "创建及当前网页标记的更新日期；不将最后更新日当作坐标约定首次提出日期。",
+      "checked_scope": "odom 的连续性与漂移；map 的长期参考及离散定位跳变。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "urls": [
+        "https://reps.openrobotics.org/rep-0105/"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": "2010-10-27",
+      "revision_date": "2025-10-18",
+      "event_date": null
+    },
+    {
+      "reference_number": 15,
+      "id": "docs:nav2:jazzy:smac-hybrid",
+      "stable_id": "docs:nav2:jazzy:smac-hybrid",
+      "title": "Smac Hybrid-A* Planner — Jazzy",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/planners_plugins/smac/smac_hybrid/configuring_smac_hybrid/",
+      "additional_links": [],
+      "source_type": "official_documentation",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "在线页面未显示可确认的首次发布日期；Jazzy 文档不是用户本机安装版本验证。",
+      "checked_scope": "motion_model_for_search、minimum_turning_radius、allow_unknown；只作为搜索约束及参数语义证据。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "version_checked": "Jazzy online documentation",
+      "urls": [
+        "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/planners_plugins/smac/smac_hybrid/configuring_smac_hybrid/"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    },
+    {
+      "reference_number": 16,
+      "id": "docs:nav2:jazzy:costmap-2d",
+      "stable_id": "docs:nav2:jazzy:costmap-2d",
+      "title": "Costmap 2D — Jazzy",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/",
+      "additional_links": [],
+      "source_type": "official_documentation",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "在线页面未显示可确认的首次发布日期；不推断已安装的发行版或插件行为。",
+      "checked_scope": "track_unknown_space 与代价图未知处理；不将配置变更解释为真实观测。",
+      "evidence_status": "public_source_checked_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source",
+      "version_checked": "Jazzy online documentation",
+      "urls": [
+        "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/"
+      ],
+      "checked_on": "2026-11-28",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "frontier-definition-and-side",
+      "references": [
+        1,
+        4,
+        6
+      ],
+      "facts": [
+        "Frontier 表示已知开放空间与未知空间的边界。",
+        "所读 FUEL 论文采用邻接未知的自由体素。",
+        "固定 m-explore-ros2 源码采用四邻域中存在自由格的未知格，并以八邻域扩展聚类。"
+      ],
+      "evidence_status": "original_paper_and_pinned_source_checked",
+      "boundary": "两种落格约定不自动共享阈值和导航目标语义；没有运行实现。",
+      "statement": "Frontier 表示已知开放空间与未知空间的边界。 所读 FUEL 论文采用邻接未知的自由体素。 固定 m-explore-ros2 源码采用四邻域中存在自由格的未知格，并以八邻域扩展聚类。",
+      "limits": "两种落格约定不自动共享阈值和导航目标语义；没有运行实现。",
+      "reference_numbers": [
+        1,
+        4,
+        6
+      ],
+      "source_ids": [
+        "doi:10.1109/CIRA.1997.613851",
+        "github:robo-friends/m-explore-ros2:explore/src/frontier_search.cpp",
+        "arxiv:2010.11561"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "goal-pose-is-not-frontier-centroid",
+      "references": [
+        5
+      ],
+      "facts": [
+        "固定 explore.cpp 选取 frontier->centroid 作为目标位置，设置 orientation.w=1。"
+      ],
+      "evidence_status": "pinned_source_checked",
+      "boundary": "这不是对相机视场的优化证明；本文的可达姿态筛选是建议，尚未实现。",
+      "statement": "固定 explore.cpp 选取 frontier->centroid 作为目标位置，设置 orientation.w=1。",
+      "limits": "这不是对相机视场的优化证明；本文的可达姿态筛选是建议，尚未实现。",
+      "reference_numbers": [
+        5
+      ],
+      "source_ids": [
+        "github:robo-friends/m-explore-ros2:explore/src/explore.cpp"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "nbv-receding-tree",
+      "references": [
+        9
+      ],
+      "facts": [
+        "作者 README 描述从当前位姿扩展树寻找高探索收益的下一位姿，并在运行中以新观测重算。"
+      ],
+      "evidence_status": "author_repository_checked",
+      "boundary": "论文全文未读；不报告未核实的定量性能、完整性保证或现代平台兼容性。",
+      "statement": "作者 README 描述从当前位姿扩展树寻找高探索收益的下一位姿，并在运行中以新观测重算。",
+      "limits": "论文全文未读；不报告未核实的定量性能、完整性保证或现代平台兼容性。",
+      "reference_numbers": [
+        9
+      ],
+      "source_ids": [
+        "doi:10.1109/ICRA.2016.7487281"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "fuel-hierarchy-and-coverage",
+      "references": [
+        6,
+        11
+      ],
+      "facts": [
+        "FUEL 使用增量前沿信息结构、全局顺序、局部视点和四旋翼轨迹规划。",
+        "候选视点在自由区域内生成并计算前沿可见覆盖；论文没有对所有候选精算完整信息收益。"
+      ],
+      "evidence_status": "author_paper_checked_not_reproduced",
+      "boundary": "不将覆盖近似称为精确全图熵下降；不把飞行轨迹直接迁移到轮式底盘。",
+      "statement": "FUEL 使用增量前沿信息结构、全局顺序、局部视点和四旋翼轨迹规划。 候选视点在自由区域内生成并计算前沿可见覆盖；论文没有对所有候选精算完整信息收益。",
+      "limits": "不将覆盖近似称为精确全图熵下降；不把飞行轨迹直接迁移到轮式底盘。",
+      "reference_numbers": [
+        6,
+        11
+      ],
+      "source_ids": [
+        "arxiv:2010.11561",
+        "github:HKUST-Aerial-Robotics/FUEL"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "tare-granularity-and-platforms",
+      "references": [
+        7,
+        12
+      ],
+      "facts": [
+        "TARE 在局部密集表示、全局稀疏表示间分工。",
+        "RSS 论文所述实验包括地面机器人实机与空中机器人仿真。"
+      ],
+      "evidence_status": "author_paper_checked_not_reproduced",
+      "boundary": "不能将空中仿真表述为空中实机验证；不从地面实现推出任意地形均可通行。",
+      "statement": "TARE 在局部密集表示、全局稀疏表示间分工。 RSS 论文所述实验包括地面机器人实机与空中机器人仿真。",
+      "limits": "不能将空中仿真表述为空中实机验证；不从地面实现推出任意地形均可通行。",
+      "reference_numbers": [
+        7,
+        12
+      ],
+      "source_ids": [
+        "rss:2021:XVII.018",
+        "github:caochao39/tare_planner"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "racer-multi-uav-boundary",
+      "references": [
+        8,
+        13
+      ],
+      "facts": [
+        "RACER 面向去中心化多 UAV 探索，使用空间分解和任务分配以平衡负载。"
+      ],
+      "evidence_status": "author_sources_checked_not_reproduced",
+      "boundary": "不同于现成地面车队调度；狭窄通道会车与地面运动学需另行验证。",
+      "statement": "RACER 面向去中心化多 UAV 探索，使用空间分解和任务分配以平衡负载。",
+      "limits": "不同于现成地面车队调度；狭窄通道会车与地面运动学需另行验证。",
+      "reference_numbers": [
+        8,
+        13
+      ],
+      "source_ids": [
+        "arxiv:2209.08533",
+        "github:Robotics-STAR-Lab/RACER"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "ans-modular-and-transfer",
+      "references": [
+        10
+      ],
+      "facts": [
+        "Active Neural SLAM 包含学习地图与位姿、全局策略、解析路径规划和局部策略。",
+        "论文主要量化比较在仿真，同时包含 Locobot 真实环境迁移示例。"
+      ],
+      "evidence_status": "author_paper_and_repository_checked_not_reproduced",
+      "boundary": "不能说它完全没有实机示例，也不能说长期实机可靠性已获本站验证。",
+      "statement": "Active Neural SLAM 包含学习地图与位姿、全局策略、解析路径规划和局部策略。 论文主要量化比较在仿真，同时包含 Locobot 真实环境迁移示例。",
+      "limits": "不能说它完全没有实机示例，也不能说长期实机可靠性已获本站验证。",
+      "reference_numbers": [
+        10
+      ],
+      "source_ids": [
+        "arxiv:2004.05155"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "frames-and-map-updates",
+      "references": [
+        14
+      ],
+      "facts": [
+        "REP 105 区分连续但可漂移的 odom 与可能离散跳变的 map。"
+      ],
+      "evidence_status": "official_document_checked",
+      "boundary": "回环/定位校正后的候选失效与重验证是本文工程建议，不是 REP 105 已提供的探索功能。",
+      "statement": "REP 105 区分连续但可漂移的 odom 与可能离散跳变的 map。",
+      "limits": "回环/定位校正后的候选失效与重验证是本文工程建议，不是 REP 105 已提供的探索功能。",
+      "reference_numbers": [
+        14
+      ],
+      "source_ids": [
+        "rep:105"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "unknown-is-not-observed-free",
+      "references": [
+        15,
+        16
+      ],
+      "facts": [
+        "Nav2 的 allow_unknown 配置控制规划搜索是否允许未知空间。",
+        "track_unknown_space 控制代价图对未知状态的处理。"
+      ],
+      "evidence_status": "official_document_checked",
+      "boundary": "配置允许规划或改变编码不等于传感器证实可通行；用户安装版本未验证。",
+      "statement": "Nav2 的 allow_unknown 配置控制规划搜索是否允许未知空间。 track_unknown_space 控制代价图对未知状态的处理。",
+      "limits": "配置允许规划或改变编码不等于传感器证实可通行；用户安装版本未验证。",
+      "reference_numbers": [
+        15,
+        16
+      ],
+      "source_ids": [
+        "docs:nav2:jazzy:smac-hybrid",
+        "docs:nav2:jazzy:costmap-2d"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "ros2-port-result-and-stop",
+      "references": [
+        3,
+        5
+      ],
+      "facts": [
+        "固定版本显式处理旧目标回调，带结果错误码的分支区分部分抢占情况；Humble 无错误码分支仍有不同处理。",
+        "空前沿与所有目标被拉黑均会导致探索结束。"
+      ],
+      "evidence_status": "pinned_source_checked",
+      "boundary": "不声称一次更新让所有发行版上的抢占问题完全解决；空候选不构成全环境完成的证明。",
+      "statement": "固定版本显式处理旧目标回调，带结果错误码的分支区分部分抢占情况；Humble 无错误码分支仍有不同处理。 空前沿与所有目标被拉黑均会导致探索结束。",
+      "limits": "不声称一次更新让所有发行版上的抢占问题完全解决；空候选不构成全环境完成的证明。",
+      "reference_numbers": [
+        3,
+        5
+      ],
+      "source_ids": [
+        "github:robo-friends/m-explore-ros2:README.md",
+        "github:robo-friends/m-explore-ros2:explore/src/explore.cpp"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "compatibility-and-maintenance",
+      "references": [
+        2,
+        3,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "facts": [
+        "原始 m-explore 与独立 ROS 2 移植是不同仓库。",
+        "FUEL、TARE、RACER README 记录 Melodic/Noetic；TARE 还说明替换 OR-Tools 库以使用 ARM。",
+        "nbvplanner README 记录 Indigo/Jade；ANS README 固定早期 Habitat 提交并列 PyTorch 1.2.0。"
+      ],
+      "evidence_status": "public_repository_documentation_and_commit_metadata_checked",
+      "boundary": "作者测试环境不是完整支持矩阵；未知现代兼容性不等于不支持。所查代码日期不是本周消息，也不是所有分支维护历史。",
+      "statement": "原始 m-explore 与独立 ROS 2 移植是不同仓库。 FUEL、TARE、RACER README 记录 Melodic/Noetic；TARE 还说明替换 OR-Tools 库以使用 ARM。 nbvplanner README 记录 Indigo/Jade；ANS README 固定早期 Habitat 提交并列 PyTorch 1.2.0。",
+      "limits": "作者测试环境不是完整支持矩阵；未知现代兼容性不等于不支持。所查代码日期不是本周消息，也不是所有分支维护历史。",
+      "reference_numbers": [
+        2,
+        3,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "source_ids": [
+        "github:hrnr/m-explore",
+        "github:robo-friends/m-explore-ros2:README.md",
+        "doi:10.1109/ICRA.2016.7487281",
+        "arxiv:2004.05155",
+        "github:HKUST-Aerial-Robotics/FUEL",
+        "github:caochao39/tare_planner",
+        "github:Robotics-STAR-Lab/RACER"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "draft_completed_at": "2026-11-28T11:03:47+08:00",
+  "integration_base_commit": "5f4ba4399ac1575f5e191502dadf2ca38ea96bb6",
+  "series_number": 6,
+  "publication_status": "approved_for_publication",
+  "editorial_recommendations": [
+    {
+      "id": "reachable-observation-poses",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "边界检测保留未知语义，在当前确认可行区域生成观察姿态，先筛查路径、底盘朝向、外形、地面支撑与视场，再比较收益。"
+    },
+    {
+      "id": "coverage-accounting",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "收益考虑量程、视场、遮挡与跨视点去重；实际有效观测另行验收，深度空洞和无回波不自动记为自由。"
+    },
+    {
+      "id": "layered-replanning",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "分开全局区域访问、局部观察姿态与可执行轨迹，并定义局部更新、定位跳变和路径失效的重算条件。"
+    },
+    {
+      "id": "ground-prefix-execution",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "地面原型只执行确认可行的轨迹前缀；随新观测扩展路径，保留制动、返程及传感器覆盖条件。"
+    },
+    {
+      "id": "explain-stopping",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "分开域内完成、预算停止、受阻和传感器/定位异常；提前固定可观测评估域，不事后删除难区域。"
+    },
+    {
+      "id": "controlled-comparison",
+      "status": "editorial_proposal_not_implemented",
+      "recommendation": "首先固定感知、地图和执行器只替换探索决策；语义引导作为后续独立消融，不混用覆盖率与目标任务成功率。"
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "P0-candidate-validity",
+      "status": "not_executed",
+      "purpose": "证伪前沿落格、目标姿态与失败理由处理。",
+      "setup": "小型占据图和确定性传感器；窄门、凹形前沿、隔墙未知、相机背向、被滤掉的小入口、传感器断流六种情形；固定原点并变化分辨率重检。",
+      "metrics": [
+        "前沿/簇与单位一致性",
+        "合法路径比例",
+        "有效观察方向比例",
+        "正确拒绝与故障原因"
+      ],
+      "falsification": "不可达或无有效观察的候选被当作合法目标，或数据失效被记为已完成。",
+      "requires_training": false,
+      "requires_paid_service": false
+    },
+    {
+      "id": "P1-exploration-policy",
+      "status": "not_executed",
+      "purpose": "在相同执行约束和预算下比较探索决策。",
+      "setup": "A 最近可达前沿、B 可见覆盖/行驶时间、C 区域访问顺序加局部视点；建议六布局×五种子×三方法共九十次，仅为调试起点。",
+      "controls": [
+        "相同定位、地图、传感器、执行器和可达性筛选",
+        "规划计算时间计入总预算",
+        "真值图仅供评估，不提供给策略",
+        "相同布局和种子配对比较"
+      ],
+      "metrics": [
+        "有效覆盖随时间曲线",
+        "路程/转向/重复观测/规划延迟",
+        "碰撞/近碰/非法未知区进入/拒绝目标",
+        "过早结束/无效重试/正确受阻/预算退出"
+      ],
+      "falsification": "收益改善在共同执行约束或计入计算成本后消失，或伴随不合规进入未知区与假完成增加。",
+      "statistical_note": "九十次不是统计充分性或泛化保证；报告配对差异，按方差决定是否增加样本。"
+    },
+    {
+      "id": "P2-semantic-guidance-followup",
+      "status": "not_executed_optional_followup",
+      "purpose": "隔离语义先验对目标搜索的影响。",
+      "setup": "在相同探索执行器上增加目标先验，保持几何可行性门控不变。",
+      "metrics": [
+        "目标发现率",
+        "正确确认率",
+        "错误停止率",
+        "几何覆盖独立报告"
+      ],
+      "falsification": "覆盖增长但目标发现或确认下降，或先验导致错误停止。"
+    }
+  ],
+  "change_notes": [
+    {
+      "change_type": "new_deep_report",
+      "date": "2026-11-28",
+      "title": "主动感知、Frontier 与自主探索",
+      "body_sections": 10,
+      "reference_section": 1,
+      "reference_count": 16,
+      "figure_count": 3,
+      "figures": "原创编辑示意，非实验结果；由主任务生成。",
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation"
+      ],
+      "history_effect": "新增独立深度报告，保留现有报告与观察条目；本子任务不改共享索引、不提交、不部署。",
+      "not_claimed": [
+        "本周新算法清单",
+        "完备算法检索",
+        "用户审阅或实测",
+        "未知兼容性等于不支持",
+        "已经部署成功"
+      ]
+    }
+  ]
+}

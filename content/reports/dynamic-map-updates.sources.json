@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "report_id": "report-dynamic-map-updates",
+  "research_checked_on": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_status": "approved_for_publication",
+  "publication_note": "发布授权已给出；实际部署时间与成功状态以该提交的 GitHub Actions 和公开 build-info.json 核验为准。内容核查不代表用户审阅或算法实测。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "commit": "3d3fedac73fc482f201516628bd6e2a64b4cba49",
+    "prior_report_id": "report-dynamic-spatial-memory",
+    "prior_content_read": "content/reports/dynamic-spatial-memory.md",
+    "prior_sources_read": "content/reports/dynamic-spatial-memory.sources.json",
+    "comparison_key": "stable paper DOI/arXiv ID or versioned official-document URL",
+    "history_preserved": true,
+    "new_weekly_issue": false,
+    "deduplication_note": "沿用已公开研究作为深度分析基线，新增输出契约、参数边界、补丁冲突与派生层一致性分析；不将同一旧论文重新记作当周新闻。"
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与 SLAM",
+      "scope": "七类动态分离或长期更新机制；重点复核可见性、位姿门控、方法与公开实现差异。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "TSDF/占据衰减、自由距离赋值、体素释放与 ESDF 派生依赖；不覆盖神经或 Gaussian 场景表达综述。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "具身导航（VLN/ObjectNav/语义地图）",
+      "scope": "只核对几何地图到 Nav2 Jazzy 的消费接口与版本边界；不重复 03 的语义对象记忆和 VLN 结论。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "仿真与 Sim-to-Real",
+      "scope": "Isaac Sim 6.0.1 占据生成模式与几何真值，提出受控回放和仿真实验；本轮未运行仿真或实机。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    }
+  ],
+  "sources": [
+    {
+      "reference_number": 1,
+      "stable_id": "arxiv:2304.10049",
+      "title": "Dynablox: Real-time Detection of Diverse Dynamic Objects in Complex Environments",
+      "urls": [
+        "https://arxiv.org/abs/2304.10049",
+        "https://arxiv.org/html/2304.10049v3",
+        "https://github.com/ethz-asl/dynablox"
+      ],
+      "publication_date": "2023-04-20",
+      "revision_date": "2023-09-26",
+      "event_date": "2023-04-20",
+      "date_note": "arXiv v1 首次公开日期；修订日期对应 v3。RA-L 2023 论文与作者仓库属于已有研究基线，本轮未建立代码提交历史。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper_and_repository",
+      "version_checked": "arXiv v3",
+      "source_date_timezone": "UTC",
+      "id": "arxiv:2304.10049",
+      "url": "https://arxiv.org/abs/2304.10049",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 2,
+      "stable_id": "arxiv:2103.04316",
+      "title": "ERASOR: Egocentric Ratio of Pseudo Occupancy-based Dynamic Object Removal for Static 3D Point Cloud Map Building",
+      "urls": [
+        "https://arxiv.org/abs/2103.04316",
+        "https://github.com/LimHyungTae/ERASOR"
+      ],
+      "publication_date": "2021-03-07",
+      "revision_date": null,
+      "event_date": "2021-03-07",
+      "date_note": "arXiv v1 首次公开日期；所读记录未列后续论文修订，revision_date 留空。仓库核查不等于确认本周代码更新。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper_and_repository",
+      "version_checked": "arXiv v1",
+      "source_date_timezone": "UTC",
+      "id": "arxiv:2103.04316",
+      "url": "https://arxiv.org/abs/2103.04316",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 3,
+      "stable_id": "doi:10.1109/IROS45743.2020.9340856",
+      "title": "Remove, then Revert: Static Point Cloud Map Construction using Multiresolution Range Images",
+      "urls": [
+        "https://gisbi-kim.github.io/publication/kim2020remove/",
+        "https://gisbi-kim.github.io/uploads/gkim-2020-iros.pdf"
+      ],
+      "publication_date": "2020-10",
+      "revision_date": null,
+      "event_date": "2020-10",
+      "date_note": "作者论文页记录 2020 年 10 月、IROS 2020；仅确认到月，具体首次上线日与修订日未确认。作者 PDF 为 /uploads/ 路径。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper",
+      "date_precision": "month",
+      "id": "doi:10.1109/IROS45743.2020.9340856",
+      "url": "https://gisbi-kim.github.io/publication/kim2020remove/",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 4,
+      "stable_id": "github:gisbi-kim/removert",
+      "title": "Removert — 作者仓库 README",
+      "urls": [
+        "https://github.com/gisbi-kim/removert"
+      ],
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null,
+      "date_note": "本轮读取默认分支 README 的离线输入说明和 revert TODO；未固定历史提交或确认说明的首次/最后修改日期，不将本次核查写成代码发布事件。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_repository_readme",
+      "version_checked": "default-branch README as publicly displayed on 2026-11-28",
+      "code_audit_completed": false,
+      "id": "github:gisbi-kim/removert",
+      "url": "https://github.com/gisbi-kim/removert",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 5,
+      "stable_id": "arxiv:2107.07712",
+      "title": "LT-mapper: A Modular Framework for LiDAR-based Lifelong Mapping",
+      "urls": [
+        "https://arxiv.org/abs/2107.07712",
+        "https://github.com/gisbi-kim/lt-mapper"
+      ],
+      "publication_date": "2021-07-16",
+      "revision_date": null,
+      "event_date": "2021-07-16",
+      "date_note": "arXiv v1 首次公开日期；后发表于 ICRA 2022。未把会议年份当作预印本首发年份；代码更新日期本轮未固定。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper_and_repository",
+      "version_checked": "arXiv v1",
+      "source_date_timezone": "UTC",
+      "id": "arxiv:2107.07712",
+      "url": "https://arxiv.org/abs/2107.07712",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 6,
+      "stable_id": "arxiv:2402.13817",
+      "title": "Khronos: A Unified Approach for Spatio-Temporal Metric-Semantic SLAM in Dynamic Environments",
+      "urls": [
+        "https://arxiv.org/abs/2402.13817",
+        "https://arxiv.org/html/2402.13817v2"
+      ],
+      "publication_date": "2024-02-21",
+      "revision_date": "2024-05-20",
+      "event_date": "2024-02-21",
+      "date_note": "arXiv v1 与 v2 日期分开记录；RSS 2024 研究基线，本文重点核对 V-C 与 VII，不作为 2026 年新增算法报道。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper",
+      "version_checked": "arXiv v2",
+      "source_date_timezone": "UTC",
+      "id": "arxiv:2402.13817",
+      "url": "https://arxiv.org/abs/2402.13817",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 7,
+      "stable_id": "doi:10.3390/s23136066",
+      "title": "Safe and Robust Map Updating for Long-Term Operations in Dynamic Environments",
+      "urls": [
+        "https://www.mdpi.com/1424-8220/23/13/6066",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10346461/"
+      ],
+      "publication_date": "2023-06-30",
+      "revision_date": null,
+      "event_date": "2023-06-30",
+      "date_note": "出版社显示 Sensors 23(13), 6066 于 2023-06-30 发表；未确认独立修订事件。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper",
+      "id": "doi:10.3390/s23136066",
+      "url": "https://www.mdpi.com/1424-8220/23/13/6066",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 8,
+      "stable_id": "docs:nvidia-isaac-ros:release-5.1:nvblox-technical-details",
+      "title": "Nvblox Technical Details — release-5.1",
+      "urls": [
+        "https://nvidia-isaac-ros.github.io/v/release-5.1/concepts/scene_reconstruction/nvblox/technical_details.html"
+      ],
+      "publication_date": null,
+      "revision_date": "2026-11-17",
+      "event_date": null,
+      "date_note": "release-5.1 版本化页面最后更新日期。首次发布日期未显示；文档更新时间不是 Dynablox 或 Nvblox 动态建图算法首发日期，也不单独证明代码更改范围。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "official_documentation_checked_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "official_versioned_documentation",
+      "version_checked": "Isaac ROS release-5.1",
+      "installed_version_verified": false,
+      "id": "docs:nvidia-isaac-ros:release-5.1:nvblox-technical-details",
+      "url": "https://nvidia-isaac-ros.github.io/v/release-5.1/concepts/scene_reconstruction/nvblox/technical_details.html",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 9,
+      "stable_id": "docs:nvidia-isaac-ros:release-5.1:nvblox-parameters",
+      "title": "ROS Parameters — Isaac ROS Nvblox release-5.1",
+      "urls": [
+        "https://nvidia-isaac-ros.github.io/v/release-5.1/repositories_and_packages/isaac_ros_nvblox/isaac_ros_nvblox/api/parameters.html"
+      ],
+      "publication_date": null,
+      "revision_date": "2026-11-17",
+      "event_date": null,
+      "date_note": "release-5.1 文档页脚标注最后更新 2026-11-17；默认值为所读文档值，实际示例 YAML 可覆盖，本轮未构建或核对运行实例。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "official_documentation_checked_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "official_versioned_documentation",
+      "version_checked": "Isaac ROS release-5.1",
+      "installed_version_verified": false,
+      "id": "docs:nvidia-isaac-ros:release-5.1:nvblox-parameters",
+      "url": "https://nvidia-isaac-ros.github.io/v/release-5.1/repositories_and_packages/isaac_ros_nvblox/isaac_ros_nvblox/api/parameters.html",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 10,
+      "stable_id": "arxiv:1611.03631",
+      "title": "Voxblox: Incremental 3D Euclidean Signed Distance Fields for On-Board MAV Planning",
+      "urls": [
+        "https://arxiv.org/abs/1611.03631",
+        "https://helenol.github.io/publications/iros_2017_voxblox.pdf"
+      ],
+      "publication_date": "2016-11-11",
+      "revision_date": "2017-04-21",
+      "event_date": "2016-11-11",
+      "date_note": "arXiv v1 与 v2 日期；IROS 2017 作者全文用于核对 TSDF 融合及 ESDF raise/lower 波前更新。作为距离场基础资料，不计入七项动态方法比较。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "author_paper",
+      "version_checked": "arXiv v2 and author IROS 2017 PDF",
+      "source_date_timezone": "UTC",
+      "id": "arxiv:1611.03631",
+      "url": "https://arxiv.org/abs/1611.03631",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 11,
+      "stable_id": "rep:105",
+      "title": "REP 105: Coordinate Frames for Mobile Platforms",
+      "urls": [
+        "https://reps.openrobotics.org/rep-0105/"
+      ],
+      "publication_date": "2010-10-27",
+      "revision_date": "2025-10-18",
+      "event_date": null,
+      "date_note": "规范页面列出创建日和当前更新日；未据此推断 map/odom 约定在 2025 年新增。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "official_documentation_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "official_standard_document",
+      "id": "rep:105",
+      "url": "https://reps.openrobotics.org/rep-0105/",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 12,
+      "stable_id": "docs:nav2:jazzy:static-layer",
+      "title": "Static Layer Parameters — Nav2 Jazzy",
+      "urls": [
+        "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/static/"
+      ],
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null,
+      "date_note": "版本化 Jazzy 页面未显示明确发布日期/最后更新时间；本轮只核对地图输入和 subscribe_to_updates 配置，不代表已验证本机 Nav2 兼容性。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "official_documentation_checked_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "official_versioned_documentation",
+      "version_checked": "Nav2 Jazzy",
+      "installed_version_verified": false,
+      "id": "docs:nav2:jazzy:static-layer",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/static/",
+      "last_checked_on": "2026-11-28"
+    },
+    {
+      "reference_number": 13,
+      "stable_id": "docs:isaac-sim:6.0.1:mapping",
+      "title": "Mapping — Isaac Sim 6.0.1",
+      "urls": [
+        "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html"
+      ],
+      "publication_date": null,
+      "revision_date": "2026-06-22",
+      "event_date": null,
+      "date_note": "官方版本化页面最后更新 2026-06-22；文档更新时间不被解释为占据生成新功能发布。该页区分默认 PhysX 碰撞近似和关闭该选项后的 RTX 原始三角网格路径。",
+      "checked_on": "2026-11-28",
+      "evidence_status": "official_documentation_checked_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_type": "official_versioned_documentation",
+      "version_checked": "Isaac Sim 6.0.1",
+      "installed_version_verified": false,
+      "id": "docs:isaac-sim:6.0.1:mapping",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html",
+      "last_checked_on": "2026-11-28"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dynamic-detection-output",
+      "statement": "Dynablox 通过可信自由空间识别运动对象；ERASOR 通过伪占据差异和地面拟合处理累积静态点云中的动态残影。",
+      "reference_numbers": [
+        1,
+        2
+      ],
+      "source_ids": [
+        "arxiv:2304.10049",
+        "arxiv:2103.04316"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "作者算法机制的公开资料核对。没有独立验证其精度、实时性或对当前设备的可用性；动态点去除不自动证明持久结构已变化。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "ray-visibility",
+      "statement": "Khronos 使用几何射线比较区分存在、遮挡与消失证据，并在论文讨论部分列出稀疏表面、遮挡及部分视角的限制。",
+      "reference_numbers": [
+        6
+      ],
+      "source_ids": [
+        "arxiv:2402.13817"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "不是任意像素无返回就构成自由证据；包围盒完整为空的判断需要与可见区域匹配。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "pose-gate",
+      "statement": "Safe and Robust Map Updating 使用定位一致性检查和有限证据缓冲维护二维地图；大范围真实变化也可能触发保护停更。",
+      "reference_numbers": [
+        7
+      ],
+      "source_ids": [
+        "doi:10.3390/s23136066"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "其实机定位分析没有外部位姿真值；所述机制不证明能普遍区分定位误差与结构变化。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "frame-contract",
+      "statement": "REP 105 将 odom 定义为连续但会漂移的参考，map 下位姿允许因校正发生跳变。",
+      "reference_numbers": [
+        11
+      ],
+      "source_ids": [
+        "rep:105"
+      ],
+      "evidence_status": "official_documentation_checked",
+      "limits": "规范语义不保证任何具体定位器实现符合约定；候选证据重投影/失效规则是本文设计建议。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "removert-paper-readme-gap",
+      "statement": "Removert 论文描述多分辨率 remove/revert；所读作者 README 将加入 revert 步骤列为 TODO，并说明当前方式离线处理预存扫描与位姿。",
+      "reference_numbers": [
+        3,
+        4
+      ],
+      "source_ids": [
+        "doi:10.1109/IROS45743.2020.9340856",
+        "github:gisbi-kim/removert"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "断言限定为论文与 README 的文字差异；未完成整仓代码审计，不把 README 当作每个源文件都无恢复功能的证明。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "lt-mapper-modules",
+      "statement": "LT-mapper 将多会话对齐、不同时间尺度动态分离和正负变化管理组织为模块。",
+      "reference_numbers": [
+        5
+      ],
+      "source_ids": [
+        "arxiv:2107.07712"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "公开资料未在本文中建立从地图模块到任务内闭环导航的完整验证；不声称与某一 Nav2 版本直接兼容。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "khronos-limits",
+      "statement": "Khronos 将活动窗口、全局优化与时空状态协调结合；论文指出仅按几何关联片段时，搬走后再出现的物体身份关联及持续存储增长仍有限制。",
+      "reference_numbers": [
+        6
+      ],
+      "source_ids": [
+        "arxiv:2402.13817"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "作者所述系统边界，不证明所有后续代码版本都未改善；本轮未运行代码。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "occupancy-decay",
+      "statement": "Nvblox release-5.1 技术文档将动态占据衰减描述为向 0.5 未知收敛。",
+      "reference_numbers": [
+        8
+      ],
+      "source_ids": [
+        "docs:nvidia-isaac-ros:release-5.1:nvblox-technical-details"
+      ],
+      "evidence_status": "official_documentation_checked_not_executed",
+      "limits": "此句只对应占据层，不能推广为库内所有衰减均只产生未知；不代表新观测确认区域为空。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "tsdf-decay-options",
+      "statement": "Nvblox 参数页区分 TSDF 权重衰减、低权重块释放、可选全衰减自由距离赋值，并提供无效深度像素投影体素的权重衰减参数。所读文档 tsdf_set_free_distance_on_decayed 默认为 false。",
+      "reference_numbers": [
+        9
+      ],
+      "source_ids": [
+        "docs:nvidia-isaac-ros:release-5.1:nvblox-parameters"
+      ],
+      "evidence_status": "official_documentation_checked_not_executed",
+      "limits": "文档参数值可被 YAML 覆盖；未确认任何部署实例的取值。无效深度衰减是算法/存储策略，不能当作有效自由射线。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "esdf-update-dependencies",
+      "statement": "Voxblox 增量 ESDF 从 TSDF 构建，raise/lower 波前分别处理距离增大时的依赖失效和距离降低传播。",
+      "reference_numbers": [
+        10
+      ],
+      "source_ids": [
+        "arxiv:1611.03631"
+      ],
+      "evidence_status": "public_source_checked",
+      "limits": "只支持需要维护派生依赖这一工程判断；本文事务、补丁回滚及消费者确认协议是建议，不是声称 Voxblox 已提供完整地图版本系统。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "nav2-static-input",
+      "statement": "Nav2 Jazzy StaticLayer 支持地图输入，并通过 subscribe_to_updates 配置订阅首图之后的更新。",
+      "reference_numbers": [
+        12
+      ],
+      "source_ids": [
+        "docs:nav2:jazzy:static-layer"
+      ],
+      "evidence_status": "official_documentation_checked_not_executed",
+      "limits": "只核对接口文档；没有运行 Nav2，不证明发布更新后所有规划和执行消费者已同时使用新版本。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "simulation-map-geometry",
+      "statement": "Isaac Sim 6.0.1 Mapping 的 Use PhysX Collision Geometry 默认使用碰撞近似；关闭时文档描述由 RTX LiDAR 使用原始三角网格生成占据图。",
+      "reference_numbers": [
+        13
+      ],
+      "source_ids": [
+        "docs:isaac-sim:6.0.1:mapping"
+      ],
+      "evidence_status": "official_documentation_checked_not_executed",
+      "limits": "两种模式都不能单凭可视化外观证明导航碰撞真值正确；本文未运行该扩展。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "observation-output-contract",
+      "status": "proposed_not_implemented",
+      "summary": "分别输出当前占据、动态候选、变化候选和已确认补丁；携带来源、时间、可见范围与位姿版本。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "visibility-accounting",
+      "status": "proposed_not_implemented",
+      "summary": "占据支持、自由穿越、遮挡、无效分别记录；遮挡和无效不充当清空证据。几何分组减少重复计数但不保证统计独立。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "versioned-patch-transactions",
+      "status": "proposed_not_implemented",
+      "summary": "保留基线；校验父地图、位姿、标定与证据版本；重叠冲突重新评估；选择性回滚生成新版本，重算派生层并等待消费者确认。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "decay-to-navigation-audit",
+      "status": "proposed_not_implemented",
+      "summary": "分别审计旧知识遗忘、派生层无效单元处理及导航未知区策略，避免把存储规则视为物理自由证据。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "code-paper-verification",
+      "status": "proposed_not_implemented",
+      "summary": "选型时固定具体提交和输入格式，核对论文流程是否在代码中实现；未知兼容性保持未知。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "controlled-dynamic-map-replay",
+      "status": "proposed_not_executed",
+      "objective": "比较动态更新的误清与滞后，而非只看净化后的地图外观。",
+      "design": "固定相同观测与位姿，比较不更新、单帧差分、纯衰减、证据门控补丁；真值只供评估器使用。",
+      "conditions": [
+        "箱子移走后重新放回",
+        "行人反复遮挡固定桌腿",
+        "无效深度或传感器中断",
+        "位姿偏移与时间错位"
+      ],
+      "metrics": [
+        "真实仍占据候选单元中的误清比例及分母",
+        "关键细结构保留",
+        "从真实变化及首次有效可见两种起点计时的延迟",
+        "派生距离误差",
+        "错误放行和碰撞"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "map-transaction-replay",
+      "status": "proposed_not_executed",
+      "objective": "检验消息乱序、重叠补丁及选择性回滚后的一致性。",
+      "design": "构造旧自由晚到、新占据先到及两个不相干补丁；撤销指定补丁后确认后续合法修改保留，ESDF/投影重算，消费者版本对齐。",
+      "metrics": [
+        "冲突拒绝与重评估记录",
+        "最终地图状态",
+        "派生层有效版本",
+        "观测至规划消费分段延迟"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "simulation-geometry-cross-check",
+      "status": "proposed_not_executed",
+      "objective": "防止占据生成模式与实际碰撞几何不一致制造虚假导航真值。",
+      "design": "记录 Isaac Sim 占据生成的 PhysX/RTX 模式，检查细结构、传感器响应和运动碰撞模型，再做受控回放。",
+      "metrics": [
+        "几何配置差异",
+        "细结构占据差异",
+        "碰撞事件",
+        "不由仿真结果推出的实机结论"
+      ],
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "change_notes": [
+    "新增 04 深度报告；保留 03 及所有既有站点内容，本文件仅描述本篇来源与建议。",
+    "从总论收束到动态检测的输出契约、位姿/可见性写图门控、衰减语义、补丁冲突、选择性回滚和派生层一致性。",
+    "七项机制比较不使用 GitHub 星数和跨硬件性能排行；旧论文不冒充当周新消息。",
+    "明确 Removert 论文/README 差异，Nvblox 占据与 TSDF 多种衰减语义，以及 Isaac Sim 默认/替代占据生成模式。",
+    "3 幅图由编辑原创，为机制示意；不是论文原图、测试数据或已部署系统截图。",
+    "所有算法、仿真、实机及建议实验均未独立执行；publish_approved=true 只表示获准发布，不表示 owner_reviewed 或 independently_tested。",
+    "此稿不修改定时任务，不调用额外模型 API，不购买第三方服务。"
+  ],
+  "draft_completed_at": "2026-11-28T11:01:51+08:00",
+  "integration_base_commit": "5f4ba4399ac1575f5e191502dadf2ca38ea96bb6",
+  "series_number": 4
+}

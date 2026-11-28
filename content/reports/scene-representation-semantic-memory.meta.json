@@ -1,0 +1,50 @@
+{
+  "id": "report-scene-representation-semantic-memory",
+  "slug": "scene-representation-semantic-memory",
+  "title": "三维场景表达与语义空间记忆",
+  "subtitle": "从几何查询到对象、地点与关系：表示取舍、维护成本和可执行目标",
+  "summary": "如何在点云、占用栅格、距离场、mesh、3DGS 和语义图之间选型？比较六条不同机制，拆解局部特征与对象压缩的取舍、实例身份及版本维护，再给出复现条件和三项尚未执行的最小实验。",
+  "category": "三维场景表达",
+  "topics": [
+    "三维重建",
+    "语义地图",
+    "场景图",
+    "空间记忆",
+    "3DGS",
+    "SLAM",
+    "具身导航"
+  ],
+  "content_file": "scene-representation-semantic-memory.md",
+  "version": "1.0",
+  "research_as_of": "2026-11-28",
+  "updated_at": "2026-11-28",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "timezone": "Asia/Shanghai",
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "figure_count": 3,
+  "reference_count": 16,
+  "evidence": "原始论文与官方资料核对 · 表示方案与实验均待验证",
+  "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
+  "sources_file": "scene-representation-semantic-memory.sources.json",
+  "changelog": [
+    {
+      "date": "2026-11-28",
+      "version": "1.0",
+      "note": "新增第 05 篇：10 个章节、16 条原始参考、3 幅原创图；分开表示查询、维护成本、复现条件与未执行实验。"
+    }
+  ],
+  "related_items": [
+    "isaac-ros-nvblox",
+    "gsplat"
+  ],
+  "related_reports": [
+    "report-dynamic-spatial-memory",
+    "report-vision-language-navigation",
+    "report-dynamic-map-updates",
+    "report-active-perception-exploration"
+  ],
+  "series_number": 5
+}

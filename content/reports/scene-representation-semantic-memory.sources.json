@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "report_id": "report-scene-representation-semantic-memory",
+  "title": "三维场景表达与语义空间记忆",
+  "research_checked_on": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "evidence_status": "public_primary_sources_checked_editorial_analysis_not_independently_tested",
+  "publication_note": "发布授权已给出；实际部署时间与成功状态以该提交的 GitHub Actions 和公开 build-info.json 核验为准。内容核查不代表用户审阅或算法实测。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "commit": "3d3fedac73fc482f201516628bd6e2a64b4cba49",
+    "reports_read": [
+      "dynamic-spatial-memory.md",
+      "vision-language-navigation.md"
+    ],
+    "history_accessible": true,
+    "history_preserved": true,
+    "new_weekly_issue": false,
+    "deduplication": "按 arXiv ID、官方仓库和文档稳定 URL 识别存量基线；本篇新增的是机制比较与编辑实验设计，不重复作为当周新闻。"
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与 SLAM",
+      "scope": "Voxblox、Hydra、Khronos 的几何层、闭环更正与当前代码输入条件；不是动态检测综述。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "点云、occupancy、TSDF、ESDF、mesh、3DGS 的查询与维护取舍；选定六条语义表示路线和 gsplat 文档。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "具身导航（VLN/ObjectNav/语义地图）",
+      "scope": "VLMaps、ConceptGraphs 与 DynaMem 的检索到目标接口；实例身份、证据与版本属于本文方案。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "仿真与 Sim-to-Real",
+      "scope": "仅讨论渲染、几何、碰撞查询的评测边界和未执行实验；未运行仿真，未新增仿真器兼容性结论。",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    }
+  ],
+  "sources": [
+    {
+      "reference_number": 1,
+      "stable_id": "arxiv:1611.03631",
+      "id": "arxiv:1611.03631",
+      "title": "Voxblox: Incremental 3D Euclidean Signed Distance Fields for On-Board MAV Planning",
+      "urls": [
+        "https://arxiv.org/abs/1611.03631"
+      ],
+      "url": "https://arxiv.org/abs/1611.03631",
+      "publication_date": "2016-11-11",
+      "revision_date": "2017-04-21",
+      "event_date": "2016-11-11",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 初次提交；v2 2017-04-21；IROS 2017。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 2,
+      "stable_id": "docs:nvidia-isaac-ros:nvblox-technical-details",
+      "id": "docs:nvidia-isaac-ros:nvblox-technical-details",
+      "title": "Technical Details — Isaac ROS",
+      "urls": [
+        "https://nvidia-isaac-ros.github.io/concepts/scene_reconstruction/nvblox/technical_details.html"
+      ],
+      "url": "https://nvidia-isaac-ros.github.io/concepts/scene_reconstruction/nvblox/technical_details.html",
+      "publication_date": null,
+      "revision_date": "2026-11-17",
+      "event_date": null,
+      "publication_date_type": "unknown",
+      "event_date_precision": null,
+      "date_note": "2026-11-17 是页面 Last updated，不是新算法发布；首次发布日期未知。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "official_documentation",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 3,
+      "stable_id": "arxiv:2302.07241",
+      "id": "arxiv:2302.07241",
+      "title": "ConceptFusion: Open-set Multimodal 3D Mapping",
+      "urls": [
+        "https://arxiv.org/abs/2302.07241",
+        "https://concept-fusion.github.io/"
+      ],
+      "url": "https://arxiv.org/abs/2302.07241",
+      "publication_date": "2023-02-14",
+      "revision_date": "2023-10-23",
+      "event_date": "2023-02-14",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 初次提交；当前 v3；RSS 2023。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 4,
+      "stable_id": "arxiv:2310.03923",
+      "id": "arxiv:2310.03923",
+      "title": "Open-Fusion: Real-time Open-Vocabulary 3D Mapping and Queryable Scene Representation",
+      "urls": [
+        "https://arxiv.org/abs/2310.03923",
+        "https://uark-aicv.github.io/OpenFusion/",
+        "https://github.com/UARK-AICV/OpenFusion"
+      ],
+      "url": "https://arxiv.org/abs/2310.03923",
+      "publication_date": "2023-10-05",
+      "revision_date": "2023-10-05",
+      "event_date": "2023-10-05",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv v1；不将本次代码入口核查当作新代码发布日期。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 5,
+      "stable_id": "arxiv:2309.16650",
+      "id": "arxiv:2309.16650",
+      "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+      "urls": [
+        "https://arxiv.org/abs/2309.16650",
+        "https://concept-graphs.github.io/"
+      ],
+      "url": "https://arxiv.org/abs/2309.16650",
+      "publication_date": "2023-09-28",
+      "revision_date": "2023-09-28",
+      "event_date": "2023-09-28",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv v1。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 6,
+      "stable_id": "github:concept-graphs/concept-graphs",
+      "id": "github:concept-graphs/concept-graphs",
+      "title": "concept-graphs/concept-graphs — Official code release for ConceptGraphs",
+      "urls": [
+        "https://github.com/concept-graphs/concept-graphs"
+      ],
+      "url": "https://github.com/concept-graphs/concept-graphs",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null,
+      "publication_date_type": "unknown",
+      "event_date_precision": null,
+      "date_note": "读取当前 README 的对象映射、CLIP 查询与 Extract object captions and build scene graphs；首次发布与当前 README 精确修订日未确认。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_repository",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 7,
+      "stable_id": "arxiv:2201.13360",
+      "id": "arxiv:2201.13360",
+      "title": "Hydra: A Real-time Spatial Perception System for 3D Scene Graph Construction and Optimization",
+      "urls": [
+        "https://arxiv.org/abs/2201.13360"
+      ],
+      "url": "https://arxiv.org/abs/2201.13360",
+      "publication_date": "2022-01-31",
+      "revision_date": "2022-06-20",
+      "event_date": "2022-01-31",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 首次提交；v2 2022-06-20；RSS 2022。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 8,
+      "stable_id": "github:MIT-SPARK/Hydra",
+      "id": "github:MIT-SPARK/Hydra",
+      "title": "Hydra",
+      "urls": [
+        "https://github.com/MIT-SPARK/Hydra"
+      ],
+      "url": "https://github.com/MIT-SPARK/Hydra",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": "2025-07-09",
+      "publication_date_type": "unknown",
+      "event_date_precision": "day",
+      "date_note": "README News 的 07/09/25 记录默认切换 ROS 2 并归档 ROS 1；这是代码维护事件；当前 README 最后修订日未知。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_repository",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 9,
+      "stable_id": "arxiv:2402.13817",
+      "id": "arxiv:2402.13817",
+      "title": "Khronos: A Unified Approach for Spatio-Temporal Metric-Semantic SLAM in Dynamic Environments",
+      "urls": [
+        "https://arxiv.org/abs/2402.13817",
+        "https://arxiv.org/html/2402.13817v2"
+      ],
+      "url": "https://arxiv.org/abs/2402.13817",
+      "publication_date": "2024-02-21",
+      "revision_date": "2024-05-20",
+      "event_date": "2024-02-21",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 首次提交；v2 2024-05-20；RSS 2024。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 10,
+      "stable_id": "github:MIT-SPARK/Khronos",
+      "id": "github:MIT-SPARK/Khronos",
+      "title": "Khronos",
+      "urls": [
+        "https://github.com/MIT-SPARK/Khronos"
+      ],
+      "url": "https://github.com/MIT-SPARK/Khronos",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": "2025-10",
+      "publication_date_type": "unknown",
+      "event_date_precision": "month",
+      "date_note": "README 只提供 ROS 2 发布月份 10/2025；不补造具体日。当前页面最后修订日未知。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_repository",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 11,
+      "stable_id": "arxiv:2411.04999",
+      "id": "arxiv:2411.04999",
+      "title": "DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation",
+      "urls": [
+        "https://arxiv.org/abs/2411.04999",
+        "https://arxiv.org/html/2411.04999v2",
+        "https://dynamem.github.io/"
+      ],
+      "url": "https://arxiv.org/abs/2411.04999",
+      "publication_date": "2024-11-07",
+      "revision_date": "2025-05-29",
+      "event_date": "2024-11-07",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 首次提交；v2 2025-05-29。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 12,
+      "stable_id": "github:hello-robot/stretch_ai:docs/dynamem.md",
+      "id": "github:hello-robot/stretch_ai:docs/dynamem.md",
+      "title": "Dynamem",
+      "urls": [
+        "https://github.com/hello-robot/stretch_ai/blob/main/docs/dynamem.md"
+      ],
+      "url": "https://github.com/hello-robot/stretch_ai/blob/main/docs/dynamem.md",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": "2026-11-13",
+      "publication_date_type": "unknown",
+      "event_date_precision": "day",
+      "date_note": "仓库顶部显示 2026-11-13 被归档；这不是算法或文档首次发布日期，文件最后修改日未确认。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_documentation",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 13,
+      "stable_id": "arxiv:2210.05714",
+      "id": "arxiv:2210.05714",
+      "title": "Visual Language Maps for Robot Navigation",
+      "urls": [
+        "https://arxiv.org/abs/2210.05714",
+        "https://vlmaps.github.io/"
+      ],
+      "url": "https://arxiv.org/abs/2210.05714",
+      "publication_date": "2022-10-11",
+      "revision_date": "2023-03-08",
+      "event_date": "2022-10-11",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv 首次提交；v4 2023-03-08；ICRA 2023。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 14,
+      "stable_id": "arxiv:2308.04079",
+      "id": "arxiv:2308.04079",
+      "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+      "urls": [
+        "https://arxiv.org/abs/2308.04079"
+      ],
+      "url": "https://arxiv.org/abs/2308.04079",
+      "publication_date": "2023-08-08",
+      "revision_date": "2023-08-08",
+      "event_date": "2023-08-08",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "此记录的 publication_date 指 arXiv v1 提交；页面另列期刊版 ACM TOG 42(4), 2023-07，不能把 8 月称为研究首次公开。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 15,
+      "stable_id": "arxiv:2409.06765",
+      "id": "arxiv:2409.06765",
+      "title": "gsplat: An Open-Source Library for Gaussian Splatting",
+      "urls": [
+        "https://arxiv.org/abs/2409.06765"
+      ],
+      "url": "https://arxiv.org/abs/2409.06765",
+      "publication_date": "2024-09-10",
+      "revision_date": "2024-09-10",
+      "event_date": "2024-09-10",
+      "publication_date_type": "arxiv_initial_submission",
+      "event_date_precision": "day",
+      "date_note": "arXiv v1；本篇作为论文基线，不按当周新消息处理。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "author_paper",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 16,
+      "stable_id": "docs:gsplat:main",
+      "id": "docs:gsplat:main",
+      "title": "gsplat documentation",
+      "urls": [
+        "https://docs.gsplat.studio/main/index.html"
+      ],
+      "url": "https://docs.gsplat.studio/main/index.html",
+      "publication_date": null,
+      "revision_date": null,
+      "event_date": null,
+      "publication_date_type": "unknown",
+      "event_date_precision": null,
+      "date_note": "页面标为 Version: main；首次及最后修改日期未确认；main 不视为固定安装版本。",
+      "checked_on": "2026-11-28",
+      "last_checked_on": "2026-11-28",
+      "source_type": "official_documentation",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "source_date_timezone": "as_displayed_by_source"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-05-geometry-layers",
+      "fact": "Voxblox 以 TSDF 增量构建 ESDF；Nvblox 文档将 TSDF、颜色、mesh 与 ESDF 作为对齐的不同层。",
+      "source_ids": [
+        "arxiv:1611.03631",
+        "docs:nvidia-isaac-ros:nvblox-technical-details"
+      ],
+      "evidence_status": "public_primary_sources_checked",
+      "limitations": "不能推出任意地图域的距离都有效；机器人形体、未知区域、误差与安全余量仍须定义。查询与更新代价表含编辑分析，非跨实现性能测量。",
+      "statement": "Voxblox 以 TSDF 增量构建 ESDF；Nvblox 文档将 TSDF、颜色、mesh 与 ESDF 作为对齐的不同层。",
+      "limits": "不能推出任意地图域的距离都有效；机器人形体、未知区域、误差与安全余量仍须定义。查询与更新代价表含编辑分析，非跨实现性能测量。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "claim-05-conceptfusion",
+      "fact": "ConceptFusion 将像素对齐的开放集特征融合到三维地图，并研究语言、图像、音频和几何等查询。",
+      "source_ids": [
+        "arxiv:2302.07241"
+      ],
+      "evidence_status": "author_reported_public_source_checked",
+      "limitations": "不额外训练指论文方法设置，不代表无需基础模型、无需计算或已验证长期身份维护。",
+      "statement": "ConceptFusion 将像素对齐的开放集特征融合到三维地图，并研究语言、图像、音频和几何等查询。",
+      "limits": "不额外训练指论文方法设置，不代表无需基础模型、无需计算或已验证长期身份维护。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        3
+      ]
+    },
+    {
+      "id": "claim-05-openfusion",
+      "fact": "Open-Fusion 结合区域嵌入、置信图、TSDF 与基于 Hungarian 的匹配。",
+      "source_ids": [
+        "arxiv:2310.03923"
+      ],
+      "evidence_status": "author_reported_public_source_checked",
+      "limitations": "开放词汇分割和在线地图结果不等于完整 ObjectNav 或碰撞安全验证。",
+      "statement": "Open-Fusion 结合区域嵌入、置信图、TSDF 与基于 Hungarian 的匹配。",
+      "limits": "开放词汇分割和在线地图结果不等于完整 ObjectNav 或碰撞安全验证。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        4
+      ]
+    },
+    {
+      "id": "claim-05-conceptgraphs",
+      "fact": "ConceptGraphs 经多视角关联形成对象化三维表示，并使用描述和关系组织场景图。",
+      "source_ids": [
+        "arxiv:2309.16650"
+      ],
+      "evidence_status": "author_reported_public_source_checked",
+      "limitations": "对象压缩的局部属性损失与身份误合并是本文建议验证的风险，没有引用虚构量化结果。",
+      "statement": "ConceptGraphs 经多视角关联形成对象化三维表示，并使用描述和关系组织场景图。",
+      "limits": "对象压缩的局部属性损失与身份误合并是本文建议验证的风险，没有引用虚构量化结果。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        5
+      ]
+    },
+    {
+      "id": "claim-05-conceptgraphs-dependencies",
+      "fact": "官方 README 的 Extract object captions and build scene graphs 流程要求 OpenAI API key，并另行提供对象映射和 CLIP 查询步骤。",
+      "source_ids": [
+        "github:concept-graphs/concept-graphs"
+      ],
+      "evidence_status": "public_documentation_checked",
+      "limitations": "API 依赖只归于文档所示关系生成分支，不扩大到所有映射和检索流程；本轮未调用该 API 或验证本地安装。",
+      "statement": "官方 README 的 Extract object captions and build scene graphs 流程要求 OpenAI API key，并另行提供对象映射和 CLIP 查询步骤。",
+      "limits": "API 依赖只归于文档所示关系生成分支，不扩大到所有映射和检索流程；本轮未调用该 API 或验证本地安装。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        6
+      ]
+    },
+    {
+      "id": "claim-05-hydra",
+      "fact": "Hydra 原始论文从局部 ESDF 提取地点拓扑和房间层级，并在闭环后联合更正场景图；当前仓库记录 2025-07-09 默认转为 ROS 2。",
+      "source_ids": [
+        "arxiv:2201.13360",
+        "github:MIT-SPARK/Hydra"
+      ],
+      "evidence_status": "author_reported_and_repository_documentation_checked",
+      "limitations": "2022 论文机制与当前代码环境分开；地方节点连接不自动保证任意机器人构型可通行。",
+      "statement": "Hydra 原始论文从局部 ESDF 提取地点拓扑和房间层级，并在闭环后联合更正场景图；当前仓库记录 2025-07-09 默认转为 ROS 2。",
+      "limits": "2022 论文机制与当前代码环境分开；地方节点连接不自动保证任意机器人构型可通行。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "claim-05-khronos",
+      "fact": "Khronos 以快速时间窗口和长期因子图组织短时动态与长期变化；当前 ROS 2 README 提醒不稳定，并提供真值或预录语义以及记录里程计的示例。",
+      "source_ids": [
+        "arxiv:2402.13817",
+        "github:MIT-SPARK/Khronos"
+      ],
+      "evidence_status": "author_reported_and_repository_documentation_checked",
+      "limitations": "回放输入条件与完整在线感知分开；物体变化片段不直接等于经过验证的持续实例身份。ROS 2 发布仅确认至 2025-10 月。",
+      "statement": "Khronos 以快速时间窗口和长期因子图组织短时动态与长期变化；当前 ROS 2 README 提醒不稳定，并提供真值或预录语义以及记录里程计的示例。",
+      "limits": "回放输入条件与完整在线感知分开；物体变化片段不直接等于经过验证的持续实例身份。ROS 2 发布仅确认至 2025-10 月。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "claim-05-dynamem",
+      "fact": "DynaMem 研究动态三维点云记忆和开放词汇查询；官方文档区分默认特征相似度、混合模型查询、AnyGrasp 与视觉伺服分支。",
+      "source_ids": [
+        "arxiv:2411.04999",
+        "github:hello-robot/stretch_ai:docs/dynamem.md"
+      ],
+      "evidence_status": "author_reported_and_public_documentation_checked",
+      "limitations": "闭源许可限制属于 AnyGrasp 路径；不声称全流程只能依赖付费 API。作者移动操作结果未独立复现，本文不做跨论文成功率排行。",
+      "statement": "DynaMem 研究动态三维点云记忆和开放词汇查询；官方文档区分默认特征相似度、混合模型查询、AnyGrasp 与视觉伺服分支。",
+      "limits": "闭源许可限制属于 AnyGrasp 路径；不声称全流程只能依赖付费 API。作者移动操作结果未独立复现，本文不做跨论文成功率排行。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "claim-05-vlmaps",
+      "fact": "VLMaps 将视觉语言特征融合到三维重建，使语言可以索引空间目标。",
+      "source_ids": [
+        "arxiv:2210.05714"
+      ],
+      "evidence_status": "author_reported_public_source_checked",
+      "limitations": "本文提出的带版本候选观察姿态接口是编辑建议，不冒充 VLMaps 原始实现或本站实验。",
+      "statement": "VLMaps 将视觉语言特征融合到三维重建，使语言可以索引空间目标。",
+      "limits": "本文提出的带版本候选观察姿态接口是编辑建议，不冒充 VLMaps 原始实现或本站实验。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        13
+      ]
+    },
+    {
+      "id": "claim-05-rendering",
+      "fact": "原始 3DGS 主要研究新视角合成；gsplat 提供 CUDA 可微光栅化，并支持深度和多维特征渲染。",
+      "source_ids": [
+        "arxiv:2308.04079",
+        "arxiv:2409.06765",
+        "docs:gsplat:main"
+      ],
+      "evidence_status": "public_primary_sources_checked",
+      "limitations": "渲染能力不能单独证明碰撞几何有效；碰撞体提取和验收是本文推导的独立工作，不声称所有 3DGS 系统都无法支持几何任务。",
+      "statement": "原始 3DGS 主要研究新视角合成；gsplat 提供 CUDA 可微光栅化，并支持深度和多维特征渲染。",
+      "limits": "渲染能力不能单独证明碰撞几何有效；碰撞体提取和验收是本文推导的独立工作，不声称所有 3DGS 系统都无法支持几何任务。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "claim-05-maintenance-events",
+      "fact": "Hydra 默认 ROS 2 切换为 2025-07-09；Khronos ROS 2 更新记录为 2025-10；stretch_ai 仓库 2026-11-13 归档；Nvblox 文档最后更新 2026-11-17。",
+      "source_ids": [
+        "github:MIT-SPARK/Hydra",
+        "github:MIT-SPARK/Khronos",
+        "github:hello-robot/stretch_ai:docs/dynamem.md",
+        "docs:nvidia-isaac-ros:nvblox-technical-details"
+      ],
+      "evidence_status": "public_documentation_checked",
+      "limitations": "分别为代码维护或文档事件，不作为四篇研究在当周首次发布的证据；未声明当前仓库安装兼容性已实测。",
+      "statement": "Hydra 默认 ROS 2 切换为 2025-07-09；Khronos ROS 2 更新记录为 2025-10；stretch_ai 仓库 2026-11-13 归档；Nvblox 文档最后更新 2026-11-17。",
+      "limits": "分别为代码维护或文档事件，不作为四篇研究在当周首次发布的证据；未声明当前仓库安装兼容性已实测。",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "reference_numbers": [
+        2,
+        8,
+        10,
+        12
+      ]
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "editorial-05-query-contract",
+      "recommendation": "按查询、更新频率与错误后果选择几何、语义和渲染层，分别保存观测域与有效条件。",
+      "status": "editorial_proposal_not_implemented_or_tested",
+      "related_claim_ids": [
+        "claim-05-geometry-layers",
+        "claim-05-rendering"
+      ]
+    },
+    {
+      "id": "editorial-05-provenance",
+      "recommendation": "紧凑对象或关系节点保留到实例片段、原始观察和位姿版本的证据索引。",
+      "status": "editorial_proposal_not_implemented_or_tested",
+      "related_claim_ids": [
+        "claim-05-conceptfusion",
+        "claim-05-conceptgraphs",
+        "claim-05-hydra"
+      ]
+    },
+    {
+      "id": "editorial-05-executable-targets",
+      "recommendation": "检索返回候选、证据、时间和地图版本；观察姿态通过身份、可见性、机器人形体和路径验证后才形成导航子目标。",
+      "status": "editorial_proposal_not_implemented_or_tested",
+      "related_claim_ids": [
+        "claim-05-vlmaps",
+        "claim-05-dynamem"
+      ]
+    },
+    {
+      "id": "editorial-05-cost-accounting",
+      "recommendation": "同时计入特征提取、地图更新、检索、闭环更正与版本一致性时延；理论容量算例不是任何硬件实测。",
+      "status": "editorial_analysis_not_benchmark_result",
+      "calculation": {
+        "N": 1000000,
+        "D": 512,
+        "bytes_per_element": 2,
+        "feature_array_bytes": 1024000000,
+        "decimal_GB": 1.024,
+        "GiB_approx": 0.954,
+        "excludes": [
+          "geometry",
+          "indices",
+          "history",
+          "image_cache",
+          "model_parameters",
+          "inference_intermediates"
+        ]
+      }
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "experiment-05-query-cost",
+      "title": "同输入下比较稠密、对象聚合与带证据索引的混合表示",
+      "execution_status": "not_executed",
+      "inputs": [
+        "公开 RGB-D 序列",
+        "固定相机内外参及位姿",
+        "有效深度掩码",
+        "同一语义模型输出",
+        "预先固定的类别、局部属性、相似实例、关系和不存在目标查询"
+      ],
+      "outputs": [
+        "带来源与版本的候选列表",
+        "查询正确性和拒绝记录",
+        "峰值内存",
+        "p50/p95/max 查询延迟"
+      ],
+      "controls": [
+        "固定输入顺序",
+        "固定几何尺度与任务细节要求",
+        "预计算特征和在线特征两组分开计时"
+      ],
+      "falsification": "若对象压缩不能满足预先确定的关键局部属性查询要求，即否定它单独承接该类任务的选型。",
+      "external_paid_services_required": false
+    },
+    {
+      "id": "experiment-05-update-consistency",
+      "title": "换位、遮挡与位姿更正后的多层一致性",
+      "execution_status": "not_executed",
+      "inputs": [
+        "具有明确变化标注的公开回放",
+        "相同观测顺序",
+        "受控位姿更正",
+        "预注册的错误及延迟上限"
+      ],
+      "outputs": [
+        "身份误合并",
+        "旧关系残留",
+        "有效域更新延迟",
+        "候选姿态引用旧地图版本次数"
+      ],
+      "controls": [
+        "对照变化类型",
+        "局部与全图更正分别记录",
+        "中间状态而非只看最终截图"
+      ],
+      "falsification": "超过任务预定错误或时延上限即否定该更新策略。",
+      "external_paid_services_required": false
+    },
+    {
+      "id": "experiment-05-rendering-geometry",
+      "title": "独立验证渲染、几何及碰撞查询",
+      "execution_status": "not_executed",
+      "inputs": [
+        "带几何参考的公开场景",
+        "固定相机与观测域",
+        "明确机器人形体",
+        "薄障碍及遮挡区样本"
+      ],
+      "outputs": [
+        "保留视角图像质量",
+        "表面与深度误差",
+        "碰撞查询错误",
+        "渲染体和碰撞体版本"
+      ],
+      "controls": [
+        "只在参考几何有效区域计算几何误差",
+        "薄障碍单独计数",
+        "保留未知区域标识"
+      ],
+      "falsification": "视觉指标改善而几何或碰撞查询不达预定要求时，仅保留渲染用途，不能授权替代几何层。",
+      "external_paid_services_required": false
+    }
+  ],
+  "change_notes": [
+    "新增第 05 篇完整机制分析；保留现有报告与观察历史。",
+    "与第 03 篇的记忆撤权总论分工，本篇增加表示成本、身份版本契约、输入条件和三项可证伪实验。",
+    "16 条原始参考分别记录论文提交、代码事件、文档更新和来源核查日期；未知日期留空。",
+    "三幅图片为原创编辑示意，不含本站测量结果。",
+    "未执行训练、模拟或实机实验；未调用付费模型 API、购买额度或读取私人资料。"
+  ],
+  "integration_base_commit": "5f4ba4399ac1575f5e191502dadf2ca38ea96bb6",
+  "draft_completed_at": "2026-11-28T11:02:43+08:00",
+  "publication_status": "approved_for_publication",
+  "series_number": 5
+}

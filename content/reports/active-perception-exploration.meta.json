@@ -1,0 +1,50 @@
+{
+  "id": "report-active-perception-exploration",
+  "slug": "active-perception-exploration",
+  "title": "主动感知、Frontier 与自主探索",
+  "subtitle": "从边界检测到可执行的观察策略：信息收益、分层规划与停止判据",
+  "summary": "Frontier 如何变成可达且有用的观察姿态？区分未知探索、旧地图复核与目标搜索，比较六类经典与开源方案，检查飞行与地面运动约束、代码接口和停止理由，并提出固定执行器的可证伪对照实验。",
+  "category": "主动感知与自主探索",
+  "topics": [
+    "Frontier",
+    "Next-Best-View",
+    "主动感知",
+    "自主探索",
+    "分层规划",
+    "ROS 2 / Nav2",
+    "仿真与评测"
+  ],
+  "content_file": "active-perception-exploration.md",
+  "version": "1.0",
+  "research_as_of": "2026-11-28",
+  "updated_at": "2026-11-28",
+  "content_completed_at": "2026-11-28T11:06:17+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "figure_count": 3,
+  "reference_count": 16,
+  "evidence": "原始论文与固定源码核对 · 所提对照实验均未执行",
+  "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
+  "sources_file": "active-perception-exploration.sources.json",
+  "changelog": [
+    {
+      "date": "2026-11-28",
+      "version": "1.0",
+      "note": "新增第六篇深度报告：10 个正文章节、16 组原始资料、3 幅原创编辑图；区分前沿约定、可执行观察姿态、分层规划与停止分母，附未执行 P0/P1 及可选语义消融。"
+    }
+  ],
+  "related_items": [
+    "fast-livo2",
+    "isaac-sim-nav2",
+    "arxiv-2611-26048"
+  ],
+  "related_reports": [
+    "report-dynamic-spatial-memory",
+    "report-vision-language-navigation",
+    "report-dynamic-map-updates",
+    "report-scene-representation-semantic-memory"
+  ],
+  "series_number": 6
+}
