@@ -46,3 +46,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: python3 tools/source-titles.py --verify-public
+
+      - name: Verify social previews and public image assets
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 tools/verify-share.py

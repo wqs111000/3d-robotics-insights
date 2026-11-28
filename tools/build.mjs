@@ -1,3 +1,4 @@
+import { shareHead, sharePanel, homeTitle, homeDescription, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { buildReports } from './reports.mjs';
@@ -10,11 +11,14 @@ for (const i of d.items) {
 }
 for(const issue of d.issues){if(issue.snapshots?.some(i=>i.publish_approved!==true))throw Error('Archive snapshot requires publication approval');}
 const json=JSON.stringify(d).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-const html=read('template.html').replace('/*__CSS__*/',()=>read('styles.css')).replace('/*__DATA__*/',()=>json).replace('/*__JS__*/',()=>read('app.js'));
-fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');console.log(`Built ${d.items.length} publication-approved entries`);
+const html=read('template.html')
+ .replace('<!--__SHARE_HEAD__-->',()=>shareHead({base:d.site.public_url||publicBase,title:homeTitle,description:homeDescription}))
+ .replace('<!--__SHARE_PANEL__-->',()=>sharePanel({cover:true}))
+ .replace('/*__CSS__*/',()=>read('styles.css')).replace('/*__DATA__*/',()=>json).replace('/*__JS__*/',()=>read('app.js'));
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');fs.cpSync('share','dist/share',{recursive:true});console.log(`Built ${d.items.length} publication-approved entries`);
 buildReports({siteData:d});
 buildObservations({data:d});
-for (const script of ['tools/test-figures.py','tools/illustrate.py','tools/expand-observations.py','tools/source-titles.py','tools/presentation_checks.py','tools/test-observations.py']) {
+for (const script of ['tools/test-figures.py','tools/illustrate.py','tools/expand-observations.py','tools/source-titles.py','tools/presentation_checks.py','tools/test-observations.py','tools/verify-share.py']) {
  const result=spawnSync('python3',[script],{stdio:'inherit'});
  if(result.error || result.status!==0) throw new Error(`Site build stage failed: ${script}`);
 }

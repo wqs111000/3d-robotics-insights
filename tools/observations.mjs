@@ -1,3 +1,4 @@
+import { shareHead, sharePanel, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -71,7 +72,7 @@ export function buildObservations({data,outDir='dist'}={}){
    return '<p class="fact">'+escape(f.text)+' '+cites+'</p>';
   }).join('');
   const sources=(i.sources||[]).map(s=>'<li><a href="'+escape(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+escape(s.label)+'</a></li>').join('');
-  const body='<p class="eyebrow">'+escape(topics[i.topic]||'技术观察')+' · 技术观察</p><h1>'+escape(i.title)+'</h1><p class="sub">'+escape(i.summary)+'</p>'+
+  const body='<p class="eyebrow">'+escape(topics[i.topic]||'技术观察')+' · 技术观察</p><h1>'+escape(i.title)+'</h1><p class="sub">'+escape(i.summary)+'</p>'+sharePanel()+
    '<div class="metadata"><span>'+escape(i.name)+'</span><span>事件 '+escape(i.event_date||'日期待核')+'</span><span>来源核查 '+escape(i.checked_on||'待核')+'</span><span>公开资料研究，未独立实测</span></div>'+
    '<h2>研究问题与技术机制</h2><p>'+escape(i.summary)+'</p>'+flowSvg(flows[i.id],i.name)+
    '<h2>关键技术进展</h2>'+facts+
@@ -79,8 +80,9 @@ export function buildObservations({data,outDir='dist'}={}){
    '<h2>如何做最小验证</h2><p>'+escape(i.experiment||'')+'</p>'+
    (i.watch?'<h2>继续跟踪什么</h2><p>'+escape(i.watch)+'</p>':'')+
    '<h2>原始资料</h2><ul class="sources">'+sources+'</ul><div class="last"><a href="../../#articles">返回技术观察</a><a href="../../reports/">深度报告</a></div>';
-  const canon='https://wqs111000.github.io/3d-robotics-insights/observations/'+i.id+'/';
-  const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+escape(i.summary)+'"><title>'+escape(i.title)+' · 技术观察</title><link rel="canonical" href="'+canon+'"><style>'+css+'</style></head><body><header class="site-header"><div class="header-inner"><a href="../../" class="brand">3D &amp; Robotics<small>Insights</small></a><nav><a href="../../#articles">技术观察</a><a href="../../reports/">深度报告</a></nav></div></header><main><article>'+body+'</article></main></body></html>';
+  const base=data.site?.public_url||publicBase;
+  const canon=new URL('observations/'+i.id+'/',base).href;
+  const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+escape(i.summary)+'"><title>'+escape(i.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:i.title,description:i.summary,article:true,root:'../../'})+'<style>'+css+'</style></head><body><header class="site-header"><div class="header-inner"><a href="../../" class="brand"><img class="obs-logo" src="../../share/icon.svg" width="28" height="28" alt=""><span>3D &amp; Robotics<small>Insights</small></span></a><nav><a href="../../#articles">技术观察</a><a href="../../reports/">深度报告</a></nav></div></header><main><article>'+body+'</article></main></body></html>';
   const target=path.join(dir,i.id);fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,'index.html'),html);
  }
  console.log('Built '+ids.size+' static observation articles with original technical mechanism diagrams');
