@@ -43,6 +43,7 @@ try {
  test('home navigation integrated',()=>assert.match(read('index.html'),/href="reports\/"/));
  for(const r of index.reports.filter(r=>r.publish_approved)){
   const page=read(`reports/${r.slug}/index.html`);
+  test(`${r.slug}: share is in compact toolbar`,()=>assert.match(page,/<div class="tools">[^]*?<\/button><details class="share-panel"><summary>/));
   test(`${r.slug}: static article`,()=>assert.ok(page.includes(r.title)));
   test(`${r.slug}: Markdown exported`,()=>assert.ok(read(`reports/${r.slug}/report.md`).startsWith('# '+r.title)));
   test(`${r.slug}: canonical`,()=>assert.ok(page.includes(`https://wqs111000.github.io/3d-robotics-insights/reports/${r.slug}/`)));
