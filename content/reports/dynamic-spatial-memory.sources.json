@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "report_id": "report-dynamic-spatial-memory",
+  "research_checked_on": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-11-28T10:42:14+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_note": "内容完成时间与网页发布时间分开记录；仓库内容本身不声称部署成功，部署以对应GitHub Actions及公开网址核验为准。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "commit": "f84a338d10e36a31415de84d6e91c2a67634d62f",
+    "observations": 30,
+    "reports_before": 2,
+    "history_preserved": true,
+    "new_weekly_issue": false
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与SLAM",
+      "scope": "选定长期建图、动态分离、定位门控论文与官方源码",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "TSDF/ESDF、3DGS职责与对象场景图的选定原始来源",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "具身导航",
+      "scope": "DynaMem、GOAT/GOAT-Bench与Memory Is Not Ground Truth的记忆/评测边界",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    },
+    {
+      "topic": "仿真与Sim-to-Real",
+      "scope": "Isaac Sim 6.0.1、Habitat官方导航/碰撞文档与建议实验协议",
+      "checked_on": "2026-11-28",
+      "exhaustive": false
+    }
+  ],
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "arxiv:2611.34915",
+      "title": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+      "url": "https://arxiv.org/abs/2611.34915",
+      "additional_links": [
+        {
+          "title": "全文",
+          "url": "https://arxiv.org/html/2611.34915v1"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2026-11-25",
+      "source_updated_at": "2026-11-25",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Shrote 等，[Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation](https://arxiv.org/abs/2611.34915)，arXiv:2611.34915；首次 2026-11-25，v1。[全文](https://arxiv.org/html/2611.34915v1)。重点核对 IV-D、V-A、V-E 与 VI；代码可用性本轮未确认。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC",
+      "first_submitted_at_utc": "2026-11-25T18:57:52Z",
+      "first_submitted_at_beijing": "2026-11-26T02:57:52+08:00"
+    },
+    {
+      "reference_number": 2,
+      "id": "arxiv:2408.14035",
+      "title": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
+      "url": "https://arxiv.org/abs/2408.14035",
+      "additional_links": [
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/hku-mars/FAST-LIVO2"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2024-08-26",
+      "source_updated_at": "2024-08-28",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Zheng 等，[FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry](https://arxiv.org/abs/2408.14035)，arXiv:2408.14035；首次 2024-08-26，v2 2024-08-28。[作者仓库](https://github.com/hku-mars/FAST-LIVO2)。作为存量定位基线。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 3,
+      "id": "rep:105",
+      "title": "REP 105: Coordinate Frames for Mobile Platforms",
+      "url": "https://reps.openrobotics.org/rep-0105/",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": "2010-10-27",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Open Robotics，[REP 105: Coordinate Frames for Mobile Platforms](https://reps.openrobotics.org/rep-0105/)，创建于 2010-10-27；当前文档最后修订日未确认。核对 map、odom 与坐标关系。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 4,
+      "id": "docs:nvidia-isaac-ros:nvblox-technical-details",
+      "title": "Nvblox Technical Details",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/scene_reconstruction/nvblox/technical_details.html",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": "2026-11-17",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "NVIDIA，[Nvblox Technical Details](https://nvidia-isaac-ros.github.io/concepts/scene_reconstruction/nvblox/technical_details.html)，页面最后更新 2026-11-17；这是文档更新时间，不等于新算法发布日期。核对 TSDF/ESDF、动态层与衰减。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 5,
+      "id": "arxiv:2409.06765",
+      "title": "gsplat: An Open-Source Library for Gaussian Splatting",
+      "url": "https://arxiv.org/abs/2409.06765",
+      "additional_links": [
+        {
+          "title": "JMLR 正式论文",
+          "url": "https://www.jmlr.org/papers/v26/24-1476.html"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2024-09-10",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Ye 等，[gsplat: An Open-Source Library for Gaussian Splatting](https://arxiv.org/abs/2409.06765)，首次 2024-09-10；[JMLR 正式论文](https://www.jmlr.org/papers/v26/24-1476.html)发表于 2025 年。作为渲染基础设施基线。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 6,
+      "id": "arxiv:2309.16650",
+      "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+      "url": "https://arxiv.org/abs/2309.16650",
+      "additional_links": [
+        {
+          "title": "作者项目",
+          "url": "https://concept-graphs.github.io/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2023-09-28",
+      "source_updated_at": "2023-09-28",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Gu 等，[ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning](https://arxiv.org/abs/2309.16650)，首次 2023-09-28，v1；[作者项目](https://concept-graphs.github.io/)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 7,
+      "id": "arxiv:2302.07241",
+      "title": "ConceptFusion: Open-set Multimodal 3D Mapping",
+      "url": "https://arxiv.org/abs/2302.07241",
+      "additional_links": [
+        {
+          "title": "作者项目",
+          "url": "https://concept-fusion.github.io/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2023-02-14",
+      "source_updated_at": "2023-10-23",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Jatavallabhula 等，[ConceptFusion: Open-set Multimodal 3D Mapping](https://arxiv.org/abs/2302.07241)，首次 2023-02-14，v3 2023-10-23；[作者项目](https://concept-fusion.github.io/)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 8,
+      "id": "arxiv:2310.03923",
+      "title": "Open-Fusion: Real-time Open-Vocabulary 3D Mapping and Queryable Scene Representation",
+      "url": "https://arxiv.org/abs/2310.03923",
+      "additional_links": [
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/UARK-AICV/OpenFusion"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2023-10-05",
+      "source_updated_at": "2023-10-05",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Yamazaki 等，[Open-Fusion: Real-time Open-Vocabulary 3D Mapping and Queryable Scene Representation](https://arxiv.org/abs/2310.03923)，首次 2023-10-05，v1；[作者仓库](https://github.com/UARK-AICV/OpenFusion)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 9,
+      "id": "arxiv:2201.13360",
+      "title": "Hydra: A Real-time Spatial Perception System for 3D Scene Graph Construction and Optimization",
+      "url": "https://arxiv.org/abs/2201.13360",
+      "additional_links": [],
+      "source_type": "author_paper",
+      "source_published_at": "2022-01-31",
+      "source_updated_at": "2022-06-20",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Hughes、Chang、Carlone，[Hydra: A Real-time Spatial Perception System for 3D Scene Graph Construction and Optimization](https://arxiv.org/abs/2201.13360)，首次 2022-01-31，v2 2022-06-20。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 10,
+      "id": "arxiv:2402.13817",
+      "title": "Khronos: A Unified Approach for Spatio-Temporal Metric-Semantic SLAM in Dynamic Environments",
+      "url": "https://arxiv.org/abs/2402.13817",
+      "additional_links": [
+        {
+          "title": "全文",
+          "url": "https://arxiv.org/html/2402.13817v2"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2024-02-21",
+      "source_updated_at": "2024-05-20",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Schmid 等，[Khronos: A Unified Approach for Spatio-Temporal Metric-Semantic SLAM in Dynamic Environments](https://arxiv.org/abs/2402.13817)，首次 2024-02-21，v2 2024-05-20；[全文](https://arxiv.org/html/2402.13817v2)，重点核对 VII 的限制。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 11,
+      "id": "arxiv:2304.10049",
+      "title": "Dynablox: Real-time Detection of Diverse Dynamic Objects in Complex Environments",
+      "url": "https://arxiv.org/abs/2304.10049",
+      "additional_links": [],
+      "source_type": "author_paper",
+      "source_published_at": "2023-04-20",
+      "source_updated_at": "2023-09-26",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Schmid 等，[Dynablox: Real-time Detection of Diverse Dynamic Objects in Complex Environments](https://arxiv.org/abs/2304.10049)，首次 2023-04-20，v3 2023-09-26。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 12,
+      "id": "arxiv:2103.04316",
+      "title": "ERASOR: Egocentric Ratio of Pseudo Occupancy-based Dynamic Object Removal for Static 3D Point Cloud Map Building",
+      "url": "https://arxiv.org/abs/2103.04316",
+      "additional_links": [
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/LimHyungTae/ERASOR"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2021-03-07",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Lim、Hwang、Myung，[ERASOR: Egocentric Ratio of Pseudo Occupancy-based Dynamic Object Removal for Static 3D Point Cloud Map Building](https://arxiv.org/abs/2103.04316)，首次 2021-03-07；[作者仓库](https://github.com/LimHyungTae/ERASOR)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 13,
+      "id": "arxiv:2107.07712",
+      "title": "LT-mapper: A Modular Framework for LiDAR-based Lifelong Mapping",
+      "url": "https://arxiv.org/abs/2107.07712",
+      "additional_links": [
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/gisbi-kim/lt-mapper"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2021-07-16",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Kim、Kim，[LT-mapper: A Modular Framework for LiDAR-based Lifelong Mapping](https://arxiv.org/abs/2107.07712)，首次 2021-07-16，ICRA 2022；[作者仓库](https://github.com/gisbi-kim/lt-mapper)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 14,
+      "id": "doi:10.3390/s23136066",
+      "title": "Safe and Robust Map Updating for Long-Term Operations in Dynamic Environments",
+      "url": "https://www.mdpi.com/1424-8220/23/13/6066",
+      "additional_links": [
+        {
+          "title": "开放全文",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10346461/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2023-06-30",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Stefanini 等，[Safe and Robust Map Updating for Long-Term Operations in Dynamic Environments](https://www.mdpi.com/1424-8220/23/13/6066)，DOI:10.3390/s23136066，2023-06-30；[开放全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10346461/)。论文所列代码入口本轮未成功读取。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 15,
+      "id": "doi:10.1109/TRO.2017.2665664",
+      "title": "FreMEn: Frequency Map Enhancement for Long-Term Mobile Robot Autonomy in Changing Environments",
+      "url": "https://doi.org/10.1109/TRO.2017.2665664",
+      "additional_links": [
+        {
+          "title": "作者项目",
+          "url": "https://chronorobotics.fel.cvut.cz/open-science/fremen"
+        },
+        {
+          "title": "仓库",
+          "url": "https://github.com/strands-project/fremen"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2017-03-14",
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Krajník 等，[FreMEn: Frequency Map Enhancement for Long-Term Mobile Robot Autonomy in Changing Environments](https://doi.org/10.1109/TRO.2017.2665664)，期刊在线 2017-03-14；[作者项目](https://chronorobotics.fel.cvut.cz/open-science/fremen)、[仓库](https://github.com/strands-project/fremen)。正文仅采用可核查的机制，不转述未读全文的定量细节。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 16,
+      "id": "arxiv:2411.04999",
+      "title": "DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation",
+      "url": "https://arxiv.org/abs/2411.04999",
+      "additional_links": [
+        {
+          "title": "全文",
+          "url": "https://arxiv.org/html/2411.04999v2"
+        },
+        {
+          "title": "作者项目",
+          "url": "https://dynamem.github.io/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2024-11-07",
+      "source_updated_at": "2025-05-29",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Liu 等，[DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation](https://arxiv.org/abs/2411.04999)，首次 2024-11-07，v2 2025-05-29；[全文](https://arxiv.org/html/2411.04999v2)、[作者项目](https://dynamem.github.io/)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 17,
+      "id": "github:hello-robot/stretch_ai:docs/dynamem.md",
+      "title": "DynaMem deployment documentation / stretch_ai",
+      "url": "https://github.com/hello-robot/stretch_ai/blob/main/docs/dynamem.md",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [
+        {
+          "type": "repository_archived",
+          "date": "2026-11-13",
+          "date_precision": "day"
+        }
+      ],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Hello Robot，[DynaMem deployment documentation / stretch_ai](https://github.com/hello-robot/stretch_ai/blob/main/docs/dynamem.md)，文件发布日期未确认；仓库页面标记 2026-11-13 归档。核对开环抓取、校准与闭源依赖。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 18,
+      "id": "arxiv:2404.06609",
+      "title": "GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation",
+      "url": "https://arxiv.org/abs/2404.06609",
+      "additional_links": [
+        {
+          "title": "全文",
+          "url": "https://arxiv.org/html/2404.06609v1"
+        },
+        {
+          "title": "项目",
+          "url": "https://mukulkhanna.github.io/goat-bench/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2024-04-09",
+      "source_updated_at": "2024-04-09",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Khanna 等，[GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation](https://arxiv.org/abs/2404.06609)，首次 2024-04-09，v1；[全文](https://arxiv.org/html/2404.06609v1)、[项目](https://mukulkhanna.github.io/goat-bench/)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 19,
+      "id": "arxiv:2311.06430",
+      "title": "GOAT: GO to Any Thing",
+      "url": "https://arxiv.org/abs/2311.06430",
+      "additional_links": [
+        {
+          "title": "作者项目",
+          "url": "https://theophilegervet.github.io/projects/goat/"
+        }
+      ],
+      "source_type": "author_paper",
+      "source_published_at": "2023-11-10",
+      "source_updated_at": "2023-11-10",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Chang 等，[GOAT: GO to Any Thing](https://arxiv.org/abs/2311.06430)，首次 2023-11-10，v1；[作者项目](https://theophilegervet.github.io/projects/goat/)。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "UTC"
+    },
+    {
+      "reference_number": 20,
+      "id": "nav2:jazzy:static-layer",
+      "title": "StaticLayer 源码",
+      "url": "https://api.nav2.org/nav2-jazzy/html/static__layer_8cpp_source.html",
+      "additional_links": [
+        {
+          "title": "头文件",
+          "url": "https://api.nav2.org/nav2-jazzy/html/static__layer_8hpp_source.html"
+        },
+        {
+          "title": "Static Layer 配置",
+          "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/static/"
+        }
+      ],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[StaticLayer 源码](https://api.nav2.org/nav2-jazzy/html/static__layer_8cpp_source.html)、[头文件](https://api.nav2.org/nav2-jazzy/html/static__layer_8hpp_source.html)、[Static Layer 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/static/)。核对 reset、isClearable 与地图更新订阅；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 21,
+      "id": "nav2:jazzy:clear-costmap-service",
+      "title": "ClearCostmapService 源码",
+      "url": "https://api.nav2.org/nav2-jazzy/html/nav2__costmap__2d_2src_2clear__costmap__service_8cpp_source.html",
+      "additional_links": [
+        {
+          "title": "Costmap2DROS 源码",
+          "url": "https://api.nav2.org/nav2-jazzy/html/costmap__2d__ros_8cpp_source.html"
+        }
+      ],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[ClearCostmapService 源码](https://api.nav2.org/nav2-jazzy/html/nav2__costmap__2d_2src_2clear__costmap__service_8cpp_source.html)、[Costmap2DROS 源码](https://api.nav2.org/nav2-jazzy/html/costmap__2d__ros_8cpp_source.html)。核对区域清除与 resetLayers；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 22,
+      "id": "nav2:jazzy:obstacle-layer",
+      "title": "Obstacle Layer 配置",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/obstacle/",
+      "additional_links": [
+        {
+          "title": "CostmapLayer 源码",
+          "url": "https://api.nav2.org/nav2-jazzy/html/costmap__layer_8cpp_source.html"
+        }
+      ],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[Obstacle Layer 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/obstacle/)、[CostmapLayer 源码](https://api.nav2.org/nav2-jazzy/html/costmap__layer_8cpp_source.html)。核对 Max/Overwrite、clearing、观测缓冲；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 23,
+      "id": "nav2:jazzy:costmap-2d",
+      "title": "Costmap 2D 配置",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/",
+      "additional_links": [
+        {
+          "title": "Keepout Filter 配置",
+          "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_filters/keepout_filter/"
+        }
+      ],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[Costmap 2D 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/)、[Keepout Filter 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_filters/keepout_filter/)。核对未知空间、滚动窗口、footprint、filter 与禁行边界；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 24,
+      "id": "nav2:jazzy:nav-to-pose-recovery",
+      "title": "Navigate To Pose Recovery 行为树",
+      "url": "https://docs.nav2.org/jazzy/getting_started/nav2_behavior_trees/trees/nav_to_pose_recovery/",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[Navigate To Pose Recovery 行为树](https://docs.nav2.org/jazzy/getting_started/nav2_behavior_trees/trees/nav_to_pose_recovery/)。核对所示默认恢复流程；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 25,
+      "id": "nav2:jazzy:voxel-layer",
+      "title": "Voxel Layer 配置",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/voxel/",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[Voxel Layer 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/voxel/)。核对三维观测向二维代价投影；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 26,
+      "id": "nav2:jazzy:collision-monitor",
+      "title": "Collision Monitor 配置",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Nav2 Jazzy，[Collision Monitor 配置](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)。核对监控职责、超时与非硬实时安全认证边界；页面发布日期未知。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 27,
+      "id": "isaac-sim:6.0.1:ros2-navigation",
+      "title": "Isaac Sim 6.0.1 ROS 2 Navigation",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/ros2_tutorials/tutorial_ros2_navigation.html",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": "2026-06-22",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "NVIDIA，[Isaac Sim 6.0.1 ROS 2 Navigation](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/ros2_tutorials/tutorial_ros2_navigation.html)，页面最后更新 2026-06-22；作为存量仿真闭环入口。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 28,
+      "id": "isaac-sim:6.0.1:mapping",
+      "title": "Isaac Sim 6.0.1 Mapping",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": "2026-06-22",
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "NVIDIA，[Isaac Sim 6.0.1 Mapping](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html)，页面最后更新 2026-06-22；核对占据图与碰撞几何的关系。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 29,
+      "id": "habitat-sim:navmesh-settings",
+      "title": "NavMeshSettings",
+      "url": "https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.NavMeshSettings.html",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Habitat-Sim，[NavMeshSettings](https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.NavMeshSettings.html)，当前在线文档，发布日期未显示；核对半径、高度与静态物体参数。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 30,
+      "id": "habitat-sim:rigid-object-tutorial",
+      "title": "Rigid Object Tutorial",
+      "url": "https://aihabitat.org/docs/habitat-sim/rigid-object-tutorial.html",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "Habitat-Sim，[Rigid Object Tutorial](https://aihabitat.org/docs/habitat-sim/rigid-object-tutorial.html)，当前在线文档，发布日期未显示；核对动态刚体与控制模式。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 31,
+      "id": "github:MIT-SPARK/Khronos",
+      "title": "Khronos 作者仓库",
+      "url": "https://github.com/MIT-SPARK/Khronos",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [
+        {
+          "type": "ros2_code_update_not_new_paper",
+          "date": "2025-10",
+          "date_precision": "month"
+        }
+      ],
+      "last_checked_on": "2026-11-28",
+      "date_note": "MIT-SPARK，[Khronos 作者仓库](https://github.com/MIT-SPARK/Khronos)，README 记录 2025-10 的 ROS 2 代码更新；当前平台与实验输入边界在本轮读取，未安装验证。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 32,
+      "id": "github:MIT-SPARK/Hydra",
+      "title": "Hydra 作者仓库",
+      "url": "https://github.com/MIT-SPARK/Hydra",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [
+        {
+          "type": "ros2_code_migration_not_new_paper",
+          "date": "2025-07-09",
+          "date_precision": "day"
+        }
+      ],
+      "last_checked_on": "2026-11-28",
+      "date_note": "MIT-SPARK，[Hydra 作者仓库](https://github.com/MIT-SPARK/Hydra)，README 记录 2025-07-09 的 ROS 2 迁移；当前支持说明在本轮读取，未安装验证。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    },
+    {
+      "reference_number": 33,
+      "id": "github:ethz-asl/dynablox",
+      "title": "Dynablox 作者仓库",
+      "url": "https://github.com/ethz-asl/dynablox",
+      "additional_links": [],
+      "source_type": "official_documentation_or_source",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "events": [],
+      "last_checked_on": "2026-11-28",
+      "date_note": "ETH ASL，[Dynablox 作者仓库](https://github.com/ethz-asl/dynablox)，发布日期未单独确认；开发平台与支持边界在本轮读取，未安装验证。",
+      "evidence_status": "public_source_checked_author_claims_not_independently_tested",
+      "installed_version_verified": false,
+      "source_date_timezone": "as_displayed_by_source"
+    }
+  ],
+  "facts": [
+    {
+      "id": "static-map-reset",
+      "statement": "所核对 Jazzy StaticLayer 不把全量清图解释为永久删除其保存的静态地图。",
+      "reference_numbers": [
+        20,
+        21
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "以安装版本和实际图层配置复核；没有运行Nav2。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "max-layer-merge",
+      "statement": "静态层在前且障碍层用Max时，自由值不能降低已有致命代价。",
+      "reference_numbers": [
+        22
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "不是所有层顺序或自定义插件的统一结论。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "memory-authority",
+      "statement": "论文区分记忆导航权限与物体物理存在，SUSPECT已撤销正常直接目标权限。",
+      "reference_numbers": [
+        1
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "三起点共享历史，高层发布后结束；远距遥控，不是端到端自主导航验证。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "khronos-limitations",
+      "statement": "时空建图具有短长时间过程；论文说明对象跨位置关联与存储增长限制。",
+      "reference_numbers": [
+        10,
+        31
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "作者报告；ROS2代码更新为2025-10，未安装测试。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "geometric-vs-semantic-evidence",
+      "statement": "几何射线反证与语义漏检撤权处理不同层级的证据。",
+      "reference_numbers": [
+        1,
+        16
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "系统整合是编辑建议；未证明深度失效处理在所有实现中完备。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "occupancy-decay",
+      "statement": "所读文档中的动态占据衰减向未知状态收敛。",
+      "reference_numbers": [
+        4
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "失去知识不自动产生自由通行证明。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "simulation-collision",
+      "statement": "占据生成和NavMesh依赖碰撞几何及实际启用参数。",
+      "reference_numbers": [
+        28,
+        29,
+        30
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "视觉、可走网格和整机可执行性分别验收。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "benchmark-boundary",
+      "statement": "GOAT-Bench成功协议不能直接充当精确停靠和全身避碰验收。",
+      "reference_numbers": [
+        18
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "本报告未运行基准。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "monitor-boundary",
+      "statement": "VoxelLayer二维投影和Collision Monitor各有职责，不能替代完整三维碰撞及安全认证。",
+      "reference_numbers": [
+        25,
+        26
+      ],
+      "evidence_status": "public_sources_checked",
+      "limits": "官方文档核对，不是实机安全证明。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "map-composer",
+      "status": "proposed_not_implemented",
+      "summary": "只读基线、证据门控的局部导航地图补丁、独立实时障碍与禁行约束、版本化回滚。"
+    },
+    {
+      "id": "active-confirmation",
+      "status": "proposed_not_implemented",
+      "summary": "在已确认可执行的自由连通区选择观察位姿，分段采证；没有证据时明确退出。"
+    },
+    {
+      "id": "p0-p1-p2",
+      "status": "not_executed",
+      "summary": "图层事实回放、四组恢复策略、记忆与几何分组指标；120次为初始建议数量，非已执行。"
+    }
+  ],
+  "change_notes": [
+    "新增独立深度报告，旧论文作为研究基线，不重复计作周刊新消息。",
+    "保留两篇既有深度报告和30条技术观察。",
+    "加入8幅原创概念图；所有用户审阅与独立实测状态保持false。"
+  ],
+  "integration_base_commit": "934d4a5156868fe4d1fc7ec223196a3c66674d1e",
+  "concurrent_changes_preserved": "分享封面、图标、分享功能及其构建与核验步骤"
+}

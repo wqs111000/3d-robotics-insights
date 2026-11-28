@@ -2,13 +2,67 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-dynamic-spatial-memory",
+      "slug": "dynamic-spatial-memory",
+      "title": "动态环境下的机器人空间记忆与自主导航",
+      "subtitle": "从 Lifelong SLAM 到具身空间智能：旧地图冲突、记忆撤权与可验证的行动",
+      "summary": "旧地图显示无路，实际可能已经畅通，机器人应该如何行动？区分物体存在、空间空闲与记忆权限，连接长期建图、三维表达和具身导航，提出可回滚的 Nav2 地图更新与主动观察方案，并给出证据边界及对照实验。",
+      "category": "空间记忆与自主导航",
+      "topics": [
+        "Lifelong SLAM",
+        "动态地图",
+        "三维场景表达",
+        "语义空间记忆",
+        "主动观察",
+        "ROS 2 / Nav2",
+        "Sim-to-Real"
+      ],
+      "content_file": "dynamic-spatial-memory.md",
+      "version": "1.0",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-11-28",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 8,
+      "reference_count": 33,
+      "evidence": "原始论文与官方源码核对 · 系统方案与实验均待验证",
+      "provenance_note": "公开资料技术调研。八幅图片为原创编辑示意；未运行机器人、仿真或论文模型，未读取公司代码或私人文档。网页构建与发布验证不等于算法实测。",
+      "sources_file": "dynamic-spatial-memory.sources.json",
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第三篇深度报告：13个章节、33条参考资料、8幅原创图；明确地图与记忆权限边界、Jazzy图层事实、可回滚更新及未执行的P0/P1/P2实验。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "gsplat",
+        "isaac-sim-nav2",
+        "arxiv-2611-34915"
+      ],
+      "related_reports": [
+        "report-vision-language-navigation",
+        "report-mobile-manipulation"
+      ]
+    },
+    {
       "id": "report-vision-language-navigation",
       "slug": "vision-language-navigation",
       "title": "视觉语言导航（VLN）技术深度调研",
       "subtitle": "从语言与空间对齐，到可验证的机器人导航闭环",
       "summary": "区分路线指令、目标导航与物理执行，比较拓扑图、语义地图、视频 VLA 和异步双系统；从评测口径、空间记忆到 ROS 2 / Nav2 接入，给出可验证的工程路线。",
       "category": "具身导航",
-      "topics": ["VLN", "语义地图", "视频 VLA", "空间记忆", "ROS 2 / Nav2", "Sim-to-Real"],
+      "topics": [
+        "VLN",
+        "语义地图",
+        "视频 VLA",
+        "空间记忆",
+        "ROS 2 / Nav2",
+        "Sim-to-Real"
+      ],
       "content_file": "vision-language-navigation.md",
       "version": "1.0",
       "research_as_of": "2026-11-11",
@@ -19,8 +73,20 @@
       "figure_count": 4,
       "evidence": "原始论文与官方资料调研 · 未独立训练或实机验证",
       "provenance_note": "公开技术研究长文。方法图来自署名的作者项目，中文图解为编辑分析；设计接口、实验路线与资源建议不代表已完成部署。",
-      "changelog": [{"date": "2026-11-11", "version": "1.0", "note": "首版：14个章节、24条参考资料、4幅研究配图；区分任务、感知与控制条件，补充评测、时序、恢复和部署建议。"}],
-      "related_items": ["internnav", "fast-livo2", "isaac-ros-nvblox", "isaac-sim-nav2", "arxiv-2611-05129"]
+      "changelog": [
+        {
+          "date": "2026-11-11",
+          "version": "1.0",
+          "note": "首版：14个章节、24条参考资料、4幅研究配图；区分任务、感知与控制条件，补充评测、时序、恢复和部署建议。"
+        }
+      ],
+      "related_items": [
+        "internnav",
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "isaac-sim-nav2",
+        "arxiv-2611-05129"
+      ]
     },
     {
       "id": "report-mobile-manipulation",
@@ -29,7 +95,13 @@
       "subtitle": "从空间感知到物理交互：技术路线、证据边界与原型建议",
       "summary": "导航到达之后，机器人怎样选择停靠位置、协调底盘与机械臂、处理接触和失败？从分层架构、VLA 与三维表示出发，给出可验证的移动操作路线。",
       "category": "机器人系统",
-      "topics": ["移动操作", "三维感知", "全身控制", "VLA", "仿真与评测"],
+      "topics": [
+        "移动操作",
+        "三维感知",
+        "全身控制",
+        "VLA",
+        "仿真与评测"
+      ],
       "content_file": "mobile-manipulation.md",
       "version": "1.1",
       "research_as_of": "2026-11-11",
@@ -41,10 +113,23 @@
       "evidence": "公开资料调研 · 关键来源复核 · 未独立实测",
       "provenance_note": "由既有调研稿重编为公开长文；去除私人对话与设备归属信息，保留原始来源和技术边界。配图为署名的作者研究材料，中文图解为编辑说明，不是本站实验。",
       "changelog": [
-        {"date": "2026-11-11", "version": "1.1", "note": "加入4幅科研配图：任务流程、三维场景图、全身控制硬件配置与失败归因；附中文图解、署名、来源和证据边界，支持点击大图与同站静态资源。"},
-        {"date": "2026-11-11", "version": "1.0", "note": "首个公开网页版：重排为13个章节，复核关键论据，区分作者结果与工程建议；保留32条参考资料并标注补充入口的核查限制。"}
+        {
+          "date": "2026-11-11",
+          "version": "1.1",
+          "note": "加入4幅科研配图：任务流程、三维场景图、全身控制硬件配置与失败归因；附中文图解、署名、来源和证据边界，支持点击大图与同站静态资源。"
+        },
+        {
+          "date": "2026-11-11",
+          "version": "1.0",
+          "note": "首个公开网页版：重排为13个章节，复核关键论据，区分作者结果与工程建议；保留32条参考资料并标注补充入口的核查限制。"
+        }
       ],
-      "related_items": ["fast-livo2", "isaac-ros-nvblox", "isaac-sim-nav2", "arxiv-2611-07417"]
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "isaac-sim-nav2",
+        "arxiv-2611-07417"
+      ]
     }
   ]
 }

@@ -168,9 +168,22 @@ def build_figures(root=ROOT, downloader=fetch_image):
             for key in ('alt', 'title', 'caption', 'credit', 'rights_note', 'checked_on'):
                 if not fig.get(key):
                     raise ValueError('Missing figure field: ' + key)
-            https_url(fig['source_url'], HOSTS)
             https_url(fig['source_page'])
-            data = downloader(fig['source_url'])
+            if fig.get('local_file'):
+                # Original editorial figures are versioned with the report.
+                # Keep the curated remote-host rule intact for external assets.
+                asset_root = (root / 'content/reports/assets').resolve()
+                local = (root / fig['local_file']).resolve()
+                if not local.is_relative_to(asset_root) or local.suffix not in ('.png', '.jpg', '.gif'):
+                    raise ValueError('Local figure must be a report raster asset')
+                https_url(fig['source_url'])
+                data = local.read_bytes()
+                if not data or len(data) > LIMIT:
+                    raise ValueError('Local figure is empty or exceeds the size limit')
+                image_info(data)
+            else:
+                https_url(fig['source_url'], HOSTS)
+                data = downloader(fig['source_url'])
             if fig.get('asset_git_blob'):
                 blob = b'blob ' + str(len(data)).encode('ascii') + b'\x00' + data
                 if hashlib.sha1(blob).hexdigest() != fig['asset_git_blob']:
