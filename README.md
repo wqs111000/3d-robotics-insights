@@ -1,6 +1,6 @@
 # 3D & Robotics Insights · 三维与机器人技术观察
 
-一个关于三维视觉、机器人导航和移动操作的个人技术笔记站。记录值得读的论文、开源项目和工程资料，重点看方案解决了什么、有哪些限制、怎样验证。
+一个关于 3D 和机器人的个人技术笔记站，记录值得读的论文、开源项目与工程案例。 目前涵盖三维重建、空间感知、机器人仿真、导航与操作，也会继续纳入其他 3D 和机器人方向。重点看方案解决了什么、有哪些限制、怎样验证。
 
 **[打开网站](https://wqs111000.github.io/3d-robotics-insights/) · [往期归档](https://wqs111000.github.io/3d-robotics-insights/#archive) · [深度报告](https://wqs111000.github.io/3d-robotics-insights/reports/)**
 
@@ -19,6 +19,8 @@
 ## 小站怎么搭的？
 
 文章索引和元数据用 JSON，扩展阅读笔记和深度报告用 Markdown。Node.js 脚本将内容、HTML/CSS/JavaScript 模板和素材生成到 `dist/`。GitHub Actions 构建并发布到 GitHub Pages。页面不需要后端、数据库或付费 API。
+
+本站另用 AI 定期从 arXiv、GitHub 等公开来源搜集新进展，供选题和撰写参考。这个步骤与静态部署分开；复用仓库搭站不需要运行 AI 任务。
 
 ### 本地预览
 

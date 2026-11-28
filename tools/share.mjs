@@ -1,6 +1,6 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const homeTitle='三维与机器人技术观察';
-export const homeDescription='读懂三维视觉、机器人导航与具身智能：每周技术观察、原始研究链接与可落地的工程分析。';
+export const homeDescription='3D 和机器人的个人技术笔记站。每周跟进值得读的论文、开源项目与工程案例，附原始链接与工程分析。';
 const siteName='3D & Robotics Insights';
 export const publicBase='https://wqs111000.github.io/3d-robotics-insights/';
 export function shareHead({base=publicBase,canonical=base,title,description,article=false,root=''}) {
