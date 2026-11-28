@@ -17,7 +17,7 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 HOSTS = {'ovmm.github.io', 'concept-graphs.github.io', 'umi-on-legs.github.io',
          'ok-robot.github.io', 'vlmaps.github.io', 'pku-epic.github.io',
-         'streamvln.github.io', 'internrobotics.github.io'}
+         'streamvln.github.io', 'internrobotics.github.io', 'raw.githubusercontent.com'}
 LIMIT = 16 * 1024 * 1024
 CSS = '''
 .research-figure{margin:30px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0;break-inside:avoid}
@@ -171,6 +171,10 @@ def build_figures(root=ROOT, downloader=fetch_image):
             https_url(fig['source_url'], HOSTS)
             https_url(fig['source_page'])
             data = downloader(fig['source_url'])
+            if fig.get('asset_git_blob'):
+                blob = b'blob ' + str(len(data)).encode('ascii') + b'\x00' + data
+                if hashlib.sha1(blob).hexdigest() != fig['asset_git_blob']:
+                    raise ValueError('Pinned source Git blob mismatch: ' + fid)
             kind, width, height = image_info(data)
             filename = fid + '.' + kind
             (assets / filename).write_bytes(data)

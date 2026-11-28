@@ -98,13 +98,18 @@
         "section": "dual-system",
         "title": "异步双系统：语义计划与短程轨迹分工",
         "alt": "InternVLA-N1 的 System 2 语义规划与 System 1 短程执行接口示意",
-        "source_url": "https://internrobotics.github.io/internvla-n1.github.io/static/images/s1s2_overview.png",
-        "source_page": "https://internrobotics.github.io/internvla-n1.github.io/",
+        "source_url": "https://raw.githubusercontent.com/Sage-PhysicalAI/internvla-n1.github.io/15d48d69b1fc4985b1bb516ad2e91b229b361a83/static/images/s1s2_overview.png",
+        "source_page": "https://github.com/Sage-PhysicalAI/internvla-n1.github.io",
         "credit": "Intern Robotics · Shanghai AI Laboratory · InternVLA-N1",
         "caption": "高层从图像和语言形成像素目标或潜在计划，低层根据当前观测产生短程轨迹。异步并不意味着可以忽略时间：工程接入仍应记录观测时间、计划有效期、坐标系和撤销条件。此图解释原作者架构，不是已完成的 Nav2 适配包。",
         "rights_note": "作者项目网站声明 CC BY-SA 4.0。",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "checked_on": "2026-11-11"
+        "checked_on": "2026-11-11",
+        "previous_source_url": "https://internrobotics.github.io/internvla-n1.github.io/static/images/s1s2_overview.png",
+        "previous_source_page": "https://internrobotics.github.io/internvla-n1.github.io/",
+        "asset_source_checked_on": "2026-11-28",
+        "asset_git_blob": "3a75691d3dd33c1ffe9c78bddbd4f79cc9e2b1a4",
+        "asset_source_note": "旧项目图片地址构建返回 404；作者项目仓库现位于 Sage-PhysicalAI，按公开 Git tree 核对同名原始方法图，固定提交；原图版权与历史许可记录保留。"
       }
     ]
   }

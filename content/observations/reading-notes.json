@@ -156,7 +156,7 @@
       ],
       "figure": {
         "copy_from": "reports/assets/internvla-dual.png",
-        "source": "https://internrobotics.github.io/internvla-n1.github.io/",
+        "source": "https://github.com/Sage-PhysicalAI/internvla-n1.github.io",
         "credit": "InternVLA-N1",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
