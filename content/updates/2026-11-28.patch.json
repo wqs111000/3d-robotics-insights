@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "issue_id": "issue-2026-11-28",
+  "issue_number": "007",
+  "content_completed_on": "2026-11-28",
+  "research_window": {
+    "from": "2026-11-21",
+    "to": "2026-11-28",
+    "checked_on": "2026-11-28",
+    "exhaustive": false
+  },
+  "evidence_policy": {
+    "public_material_checked": true,
+    "owner_reviewed": false,
+    "independently_tested": false,
+    "publish_approved": true
+  },
+  "history": {
+    "preserved_issues": 6,
+    "preserved_items": 26,
+    "original_head": "b67d14dcc9b2b0bb60f1ba45e7d857f0304147b1"
+  },
+  "topic_sync": {
+    "slam": {
+      "checked_on": "2026-11-28",
+      "coverage": "selected_sources_only",
+      "scope": "arXiv cs.RO 选定新论文；FAST-LIVO2 与 Isaac ROS Nvblox 仓库 11月21日以来提交查询未返回新增；Nvblox 5.1 官方文档更新日期 11月16日，非本周新变化。",
+      "new_ids": [
+        "arxiv-2611-34932"
+      ]
+    },
+    "reconstruction": {
+      "checked_on": "2026-11-28",
+      "coverage": "selected_sources_only",
+      "scope": "arXiv 选定新论文及 gsplat 仓库 11月21日以来提交查询（未返回新增）；未穷尽其他分支。",
+      "new_ids": [
+        "arxiv-2611-31918"
+      ]
+    },
+    "navigation": {
+      "checked_on": "2026-11-28",
+      "coverage": "selected_sources_only",
+      "scope": "arXiv cs.RO 选定新论文；InternNav 提交查询未能读取，未确认版本变化。",
+      "new_ids": [
+        "arxiv-2611-34915"
+      ]
+    },
+    "simulation": {
+      "checked_on": "2026-11-28",
+      "coverage": "selected_sources_only",
+      "scope": "arXiv cs.RO 选定新论文、Real2SimLab 公开项目及仓库；Isaac Sim 6.0.1 教程仅为存量基线，本轮未重新核定文档变更。",
+      "new_ids": [
+        "arxiv-2611-34849"
+      ]
+    }
+  },
+  "selected": [
+    {
+      "id": "arxiv-2611-34932",
+      "topic": "slam",
+      "name": "MERLoc",
+      "title": "场景变了，定位还可以用旧地图：从外观检索到位姿检索",
+      "event_date": "2026-11-25",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 1,
+      "summary": "从度量尺度的 3DGS 场景离线合成参考视图，利用位姿先验筛选邻近且朝向一致的参考，再用现有定位后端估计绝对位姿。",
+      "tags": [
+        "3DGS",
+        "视觉重定位",
+        "动态环境",
+        "位姿先验"
+      ],
+      "facts": [
+        {
+          "text": "作者在可通行空间按机器人相机配置采样参考位姿，渲染并预编码参考视图；在线按位姿邻域与视线方向选择参考，而不是优先按外观相似性排序。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "论文比较一个传统和四个学习式定位后端。真实数据的十组后端/数据划分组合中，九组位置 RMSE 降低 15%–60%；作者另报告 Jetson Orin NX 上约 5 Hz 的动态走廊导航演示。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "方法在初始化、连续五次定位失败或候选不足时回退到外观检索。原实验未设置位姿跳变一致性门控，因此成功返回错误位姿仍可能污染下一次检索。",
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "judgment": "将先验用于参考选择，而非仅作为最后的位姿约束，是值得复用的接口设计。与此前 GEMOR-GS 的地图构建及重定位链路不同，本项重点在固定地图上的参考缓存和检索规则；它不能代替持续地图更新。",
+      "limitations": "依赖具备尺度的预建场景、参考覆盖与可靠先验；结果是论文作者在特定场景和后端上的报告，5 Hz 不代表控制周期或其他硬件速度。未确认可下载实现，未独立运行。",
+      "experiment": "固定同一室内数据集、参考位姿和相对定位后端，比较外观检索、位姿门控后外观检索及位置/朝向检索；注入位姿漂移、遮挡与移物，记录位置 RMSE、误接受率、恢复时间、缓存占用和 P95 延迟。",
+      "watch": "实现公开、初始定位和跳变门控、参考采样密度与长期场景变化。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+          "url": "https://arxiv.org/abs/2611.34932",
+          "scope": "2026-11-25 v1 提交；作者论文方法与评测",
+          "checked_on": "2026-11-28"
+        }
+      ],
+      "event_date_precision": "day",
+      "action": "原始资料研究与最小验证",
+      "first_added": "2026-11-28",
+      "checked_on": "2026-11-28",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-11-28"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "kind": "new_paper",
+          "note": "本期首次收录；公开资料核查及作者报告，非独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2611-31918",
+      "topic": "reconstruction",
+      "name": "HiGS",
+      "title": "3DGS 加速不只靠减点：分离分块、光栅化和并行调度",
+      "event_date": "2026-11-24",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 2,
+      "summary": "用粗粒度分区、细粒度渲染瓦片与有界深度排序批次解耦原本由同一 tile 承担的职责，同时优化训练反传与参数更新。",
+      "tags": [
+        "3DGS",
+        "CUDA",
+        "负载均衡",
+        "可微渲染"
+      ],
+      "facts": [
+        {
+          "text": "HiGS 针对传统 tile 既负责分区又负责像素光栅化和并行调度的冲突，将三者拆分；高密度区域分成多个批次，减少单个最重瓦片拖慢整个帧的情况。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者在 RTX PRO 6000 Blackwell 上固定训练初始化、视图顺序、损失和增密策略；Mip-NeRF 360 平均训练循环为 49.3 s，gsplat 对照为 309.4 s，峰值显存分别为 2.02 与 3.87 GiB，PSNR 为 27.81 与 27.82 dB。训练循环与显存数字不含图像缓存准备/占用。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "反传与优化器融合，并对不可见组延迟外观更新。论文对照三组数据集和多种渲染实现；其结果不等于任意 3DGS 扩展或硬件能获得相同收益。",
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "judgment": "值得从 GPU 负载分布、排序流量和优化器状态流量三个维度拆解瓶颈。对已有 gsplat 工程，先做 tile 负载直方图和分阶段 profiling，比直接比较最终 FPS 更有诊断价值。",
+      "limitations": "仅核查作者报告，未确认 HiGS 源码公开；不同 GPU、抗锯齿、分辨率和外观模型可能改变收益，不能据此推断几何精度或机器人碰撞可用性。",
+      "experiment": "在已有开源 gsplat 上固定模型和视点，构造均匀/集中高斯分布，记录 tile 内基元数 P50/P99、排序与光栅耗时、显存及图像误差。待实现公开后用一致训练协议对照，单独报告缓存与准备耗时。",
+      "watch": "代码、跨 GPU 结果、复杂损失和抗锯齿支持、精度与显存权衡。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "HiGS: A Hierarchical Architecture for Fast Differentiable 3D Gaussian Splatting",
+          "url": "https://arxiv.org/abs/2611.31918",
+          "scope": "2026-11-24 v1 提交；作者论文方法与评测",
+          "checked_on": "2026-11-28"
+        }
+      ],
+      "event_date_precision": "day",
+      "action": "原始资料研究与最小验证",
+      "first_added": "2026-11-28",
+      "checked_on": "2026-11-28",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-11-28"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "kind": "new_paper",
+          "note": "本期首次收录；公开资料核查及作者报告，非独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2611-34915",
+      "topic": "navigation",
+      "name": "Memory Is Not Ground Truth",
+      "title": "语义地图里的旧目标，何时应该失去导航权限？",
+      "event_date": "2026-11-25",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 3,
+      "summary": "将物体是否仍在与旧记忆是否值得驱动导航分开；相关漏检不重复计数，失去可信度的记忆可由后续正证据恢复。",
+      "tags": [
+        "ObjectNav",
+        "语义地图",
+        "VLM",
+        "记忆更新"
+      ],
+      "facts": [
+        {
+          "text": "作者用 Spot 四相机与固定 VLM 验证器研究重复漏检；256 张图像中有 63 张人工判定目标可见，验证器漏检 21 张。相近视角的重复观察可能持续给出同样错误。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "将相近位姿的漏检归组，而非每次独立累计；第一组负证据撤销记忆直接导航权限，第二个独立几何组记录进一步不可信状态，保留历史并允许正证据恢复。几何分组不是统计独立性的证明。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "三组匹配实机决策情境中，基线均选择旧目标而新方法均转向语义 frontier；长距离运动由操作员按系统目标遥控，三组试验在发布高层目标时结束，不能解读为全自主导航成功率。",
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "judgment": "与此前 BAMOS 建模检测器错误的目标概率搜索互补，本工作更强调历史记忆的动作权限。语义图应将目标存在性、观测新鲜度与是否允许直接发布导航目标分字段；几何占据图仍需独立处理。",
+      "limitations": "特定四相机平台、少量目标与决策情境；分组阈值不是通用参数，VLM 自报置信度未校准。未核实公开代码，未独立复现。",
+      "experiment": "在录包或仿真中设置目标仍在但连续漏检、目标已移走、后续重新识别三组；比较直接使用旧目标、按漏检次数删除、分组撤权可恢复三种策略，统计错误重访次数、错误撤权、恢复率、找到目标的时间。",
+      "watch": "不同检测器和视角下的阈值校准、端到端自主底盘验证、动态目标寿命。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+          "url": "https://arxiv.org/abs/2611.34915",
+          "scope": "2026-11-25 v1 提交；作者论文方法与评测",
+          "checked_on": "2026-11-28"
+        }
+      ],
+      "event_date_precision": "day",
+      "action": "原始资料研究与最小验证",
+      "first_added": "2026-11-28",
+      "checked_on": "2026-11-28",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-11-28"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "kind": "new_paper",
+          "note": "本期首次收录；公开资料核查及作者报告，非独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2611-34849",
+      "topic": "simulation",
+      "name": "Real2SimLab",
+      "title": "从视频到仿真程序：先让生成结果可冻结、可重跑、可评分",
+      "event_date": "2026-11-25",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 4,
+      "summary": "统一真实记录到仿真程序的评测接口，分离方法适配器和基准适配器，将生成程序冻结后离线重跑，再按各基准原有协议评分。",
+      "tags": [
+        "Real-to-Sim",
+        "仿真评测",
+        "物理重建",
+        "可重复性"
+      ],
+      "facts": [
+        {
+          "text": "论文将方法与基准的两两适配拆成共享任务契约，区分方法可见输入和评分专用隐藏数据；提交程序在隔离环境冻结并离线重跑。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者报告框架连接 6 个基准、47 个 coding agent 与 5 个非 agent 方法。不同基准保留各自评分协议；IRIS 的重放轨迹评分不同于原参数恢复评分，不能混比。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者公开 Real2SimHub/Real2SimLab 仓库和项目主页；本次核对入口可访问，但未安装依赖、运行方法或核查全部许可证及模型成本。",
+          "source_ids": [
+            "paper",
+            "code",
+            "project"
+          ]
+        }
+      ],
+      "judgment": "工程价值在于用可执行交付物和隐藏参考建立 Real-to-Sim 验收，而不是展示一段视觉相似的视频。可以先用简单本地物理脚本验证任务契约，不必调用生成式模型。与上期 AgenticTask 的任务生成合法性检查互补。",
+      "limitations": "六个基准的覆盖不代表任意真实机器人或操作任务可重建；平台评价的是仿真生成，不是实际机器人策略的 Sim-to-Real 成功率。部分方法可能需要付费调用，本次不运行、不购买。",
+      "experiment": "选三组本地记录的刚体下落、滑动、碰撞场景，手工生成可执行仿真脚本；固定相机和时钟，冻结程序，离线两次重跑并以隐藏轨迹计算误差、复现一致性和执行失败率，再比较不同质量的物理参数。",
+      "watch": "本地免费方法支持、各基准许可证、离线隔离约束及物理真实性指标。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+          "url": "https://arxiv.org/abs/2611.34849",
+          "scope": "2026-11-25 v1 提交；作者论文方法与评测",
+          "checked_on": "2026-11-28"
+        },
+        {
+          "id": "code",
+          "label": "Real2SimHub/Real2SimLab",
+          "url": "https://github.com/Real2SimHub/Real2SimLab",
+          "scope": "公开仓库入口，未运行",
+          "checked_on": "2026-11-28"
+        },
+        {
+          "id": "project",
+          "label": "Real2SimHub",
+          "url": "https://real2simhub.github.io/",
+          "scope": "项目主页及代码入口；首发日期未独立核定",
+          "checked_on": "2026-11-28"
+        }
+      ],
+      "event_date_precision": "day",
+      "action": "原始资料研究与最小验证",
+      "first_added": "2026-11-28",
+      "checked_on": "2026-11-28",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-11-28"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "kind": "new_paper",
+          "note": "本期首次收录；公开资料核查及作者报告，非独立实测。"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "isaac-ros-nvblox-5-1-0",
+      "date": "2026-11-16",
+      "url": "https://nvidia-isaac-ros.github.io/v/release-5.1/repositories_and_packages/isaac_ros_nvblox/index.html",
+      "reason": "官方文档标注兼容及集成更新；上期已记录版本变化，不重复作为新突破。"
+    },
+    {
+      "id": "arxiv-2611-20558",
+      "date": "2026-11-16",
+      "url": "https://arxiv.org/abs/2611.20558",
+      "reason": "早于本期窗口；仿真目标和测试数量有限，不作为本期新变化。"
+    },
+    {
+      "id": "arxiv-2611-34561",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34561",
+      "reason": "摘要指标存在未展开的 LaTeX 宏，暂不纳入，待进一步核对。"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-11-21",
+  "title_checked_on": "2026-11-28",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -23,7 +23,11 @@
     "2611.26048": "AGE-Capture: Autonomous, General, and Efficient UAV Capture for High-Fidelity Scene Reconstruction",
     "2611.25788": "Collision-Free Is Not Enough: Passage-Conditioned Navigation for Wheeled-Legged Robots",
     "2611.23930": "A Hierarchical Onboard Vision-Language-Navigation Framework for Aerial Robots in Complex Environments",
-    "2611.26046": "Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation"
+    "2611.26046": "Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation",
+    "2611.34932": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+    "2611.31918": "HiGS: A Hierarchical Architecture for Fast Differentiable 3D Gaussian Splatting",
+    "2611.34915": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+    "2611.34849": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -60,6 +64,10 @@
     },
     "https://tu-darmstadt-ros-pkg.github.io/i-see-you-registration": {
       "title": "I See You: Initial Multi-Robot LiDAR Registration with Mutual-Observation Checks",
+      "kind": "项目主页"
+    },
+    "https://real2simhub.github.io": {
+      "title": "Real2SimHub",
       "kind": "项目主页"
     }
   }
