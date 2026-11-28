@@ -10,5 +10,5 @@
 .share-url{width:100%;margin-top:8px;padding:8px;color:#182c29;border:1px solid #c7d8cb;border-radius:6px;font:inherit;font-size:16px}
 .share-panel .share-status,.share-panel .share-hint{margin:8px 0 0;color:#52675b;font-size:13px}
 .share-panel .share-status:empty{display:none}
-.obs-logo{vertical-align:middle;margin-right:6px}.brand:has(.obs-logo){display:flex;align-items:center}
+.obs-logo{display:block;flex:none;width:28px;height:28px;margin-right:6px;background:center / contain no-repeat url("icon.svg")}.brand:has(.obs-logo){display:flex;align-items:center}
 @media print{.share-panel{display:none!important}}
