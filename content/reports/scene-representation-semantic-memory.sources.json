@@ -672,6 +672,14 @@
           "inference_intermediates"
         ]
       }
+    },
+    {
+      "id": "editorial-05-cross-task-query-contract",
+      "recommendation": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。",
+      "checked_on": "2026-12-01",
+      "status": "proposal_not_implemented_or_tested",
+      "owner_reviewed": false,
+      "independently_tested": false
     }
   ],
   "proposed_experiments": [
@@ -754,10 +762,29 @@
     "与第 03 篇的记忆撤权总论分工，本篇增加表示成本、身份版本契约、输入条件和三项可证伪实验。",
     "16 条原始参考分别记录论文提交、代码事件、文档更新和来源核查日期；未知日期留空。",
     "三幅图片为原创编辑示意，不含本站测量结果。",
-    "未执行训练、模拟或实机实验；未调用付费模型 API、购买额度或读取私人资料。"
+    "未执行训练、模拟或实机实验；未调用付费模型 API、购买额度或读取私人资料。",
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "note": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。",
+      "kind": "editorial_extension"
+    }
   ],
   "integration_base_commit": "5f4ba4399ac1575f5e191502dadf2ca38ea96bb6",
   "draft_completed_at": "2026-11-28T11:02:43+08:00",
   "publication_status": "approved_for_publication",
-  "series_number": 5
+  "series_number": 5,
+  "last_editorial_revision_on": "2026-12-01",
+  "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+  "revision_history": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "base_commit": "1bd4f9b47dbfdad89074642c3d3d8d91f35fdd1f",
+      "change": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。",
+      "evidence_status": "editorial_proposal_not_executed",
+      "original_source_check_dates_preserved": true,
+      "related_report_id": "report-memory-driven-objectnav-vln"
+    }
+  ]
 }

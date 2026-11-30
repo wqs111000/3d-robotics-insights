@@ -15,9 +15,9 @@
     "仿真与评测"
   ],
   "content_file": "active-perception-exploration.md",
-  "version": "1.0",
+  "version": "1.1",
   "research_as_of": "2026-11-28",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-01",
   "content_completed_at": "2026-11-28T11:06:17+08:00",
   "page_published_at": null,
   "publish_approved": true,
@@ -29,6 +29,11 @@
   "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
   "sources_file": "active-perception-exploration.sources.json",
   "changelog": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "note": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。"
+    },
     {
       "date": "2026-11-28",
       "version": "1.0",
@@ -44,7 +49,11 @@
     "report-dynamic-spatial-memory",
     "report-vision-language-navigation",
     "report-dynamic-map-updates",
-    "report-scene-representation-semantic-memory"
+    "report-scene-representation-semantic-memory",
+    "report-memory-driven-objectnav-vln"
   ],
-  "series_number": 6
+  "series_number": 6,
+  "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+  "last_editorial_revision_on": "2026-12-01",
+  "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
 }

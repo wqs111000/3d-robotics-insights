@@ -1001,6 +1001,14 @@
       "id": "controlled-comparison",
       "status": "editorial_proposal_not_implemented",
       "recommendation": "首先固定感知、地图和执行器只替换探索决策；语义引导作为后续独立消融，不混用覆盖率与目标任务成功率。"
+    },
+    {
+      "id": "editorial-06-goal-conditioned-reverification",
+      "recommendation": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。",
+      "checked_on": "2026-12-01",
+      "status": "proposal_not_implemented_or_tested",
+      "owner_reviewed": false,
+      "independently_tested": false
     }
   ],
   "proposed_experiments": [
@@ -1075,6 +1083,25 @@
         "未知兼容性等于不支持",
         "已经部署成功"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "note": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。",
+      "kind": "editorial_extension"
+    }
+  ],
+  "last_editorial_revision_on": "2026-12-01",
+  "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+  "revision_history": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "base_commit": "1bd4f9b47dbfdad89074642c3d3d8d91f35fdd1f",
+      "change": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。",
+      "evidence_status": "editorial_proposal_not_executed",
+      "original_source_check_dates_preserved": true,
+      "related_report_id": "report-memory-driven-objectnav-vln"
     }
   ]
 }

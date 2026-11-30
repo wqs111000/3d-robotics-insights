@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "kind": "report_series_increment",
+  "base_commit": "1bd4f9b47dbfdad89074642c3d3d8d91f35fdd1f",
+  "merge_strategy": "preserve_history_update_by_stable_report_id",
+  "content_completed_at": "2026-12-01T00:13:12+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "added_reports": [
+    {
+      "id": "report-memory-driven-objectnav-vln",
+      "slug": "memory-driven-objectnav-vln",
+      "title": "记忆驱动的 ObjectNav 与 VLN",
+      "subtitle": "从实例检索到跨任务经验：记忆复用、主动核实与错误恢复",
+      "summary": "记住看过的物体和走过的路线，怎样真正改善下一次导航？比较六条路线，区分任务内历史与跨任务记忆，核对 GOAT、IVLN 和 Memoir 的证据边界，提出目标搬动、相似实例与路线约束下的可证伪对照。",
+      "category": "具身导航",
+      "topics": [
+        "ObjectNav",
+        "VLN",
+        "实例记忆",
+        "跨任务记忆",
+        "主动观察",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "memory-driven-objectnav-vln.md",
+      "sources_file": "memory-driven-objectnav-vln.sources.json",
+      "version": "1.0",
+      "series_number": 7,
+      "research_as_of": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "content_completed_at": "2026-12-01T00:13:12+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 15,
+      "evidence": "原始论文与固定仓库版本核对 · 记忆接口及实验均待验证",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现，未运行算法、仿真或真机。网页验证不属于机器人实测。未调用额外模型 API。",
+      "related_items": [
+        "navigator-memory",
+        "internnav",
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-scene-representation-semantic-memory",
+        "report-active-perception-exploration",
+        "report-vision-language-navigation",
+        "report-dynamic-spatial-memory",
+        "report-dynamic-map-updates"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.0",
+          "note": "新增第 07 篇：11 章、15 组原始来源、3 幅编辑示意。聚焦记忆生命周期、目标验证、经验检索与未执行的连续任务对照。"
+        }
+      ]
+    }
+  ],
+  "updated_reports": [
+    {
+      "id": "report-scene-representation-semantic-memory",
+      "slug": "scene-representation-semantic-memory",
+      "title": "三维场景表达与语义空间记忆",
+      "subtitle": "从几何查询到对象、地点与关系：表示取舍、维护成本和可执行目标",
+      "summary": "如何在点云、占用栅格、距离场、mesh、3DGS 和语义图之间选型？比较六条不同机制，拆解局部特征与对象压缩的取舍、实例身份及版本维护，再给出复现条件和三项尚未执行的最小实验。",
+      "category": "三维场景表达",
+      "topics": [
+        "三维重建",
+        "语义地图",
+        "场景图",
+        "空间记忆",
+        "3DGS",
+        "SLAM",
+        "具身导航"
+      ],
+      "content_file": "scene-representation-semantic-memory.md",
+      "version": "1.1",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-12-01",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与官方资料核对 · 表示方案与实验均待验证",
+      "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
+      "sources_file": "scene-representation-semantic-memory.sources.json",
+      "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.1",
+          "note": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。"
+        },
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第 05 篇：10 个章节、16 条原始参考、3 幅原创图；分开表示查询、维护成本、复现条件与未执行实验。"
+        }
+      ],
+      "related_items": [
+        "isaac-ros-nvblox",
+        "gsplat"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-active-perception-exploration",
+        "report-memory-driven-objectnav-vln"
+      ],
+      "series_number": 5,
+      "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+      "last_editorial_revision_on": "2026-12-01",
+      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
+    },
+    {
+      "id": "report-active-perception-exploration",
+      "slug": "active-perception-exploration",
+      "title": "主动感知、Frontier 与自主探索",
+      "subtitle": "从边界检测到可执行的观察策略：信息收益、分层规划与停止判据",
+      "summary": "Frontier 如何变成可达且有用的观察姿态？区分未知探索、旧地图复核与目标搜索，比较六类经典与开源方案，检查飞行与地面运动约束、代码接口和停止理由，并提出固定执行器的可证伪对照实验。",
+      "category": "主动感知与自主探索",
+      "topics": [
+        "Frontier",
+        "Next-Best-View",
+        "主动感知",
+        "自主探索",
+        "分层规划",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "active-perception-exploration.md",
+      "version": "1.1",
+      "research_as_of": "2026-11-28",
+      "updated_at": "2026-12-01",
+      "content_completed_at": "2026-11-28T11:06:17+08:00",
+      "page_published_at": null,
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 16,
+      "evidence": "原始论文与固定源码核对 · 所提对照实验均未执行",
+      "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
+      "sources_file": "active-perception-exploration.sources.json",
+      "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.1",
+          "note": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。"
+        },
+        {
+          "date": "2026-11-28",
+          "version": "1.0",
+          "note": "新增第六篇深度报告：10 个正文章节、16 组原始资料、3 幅原创编辑图；区分前沿约定、可执行观察姿态、分层规划与停止分母，附未执行 P0/P1 及可选语义消融。"
+        }
+      ],
+      "related_items": [
+        "fast-livo2",
+        "isaac-sim-nav2",
+        "arxiv-2611-26048"
+      ],
+      "related_reports": [
+        "report-dynamic-spatial-memory",
+        "report-vision-language-navigation",
+        "report-dynamic-map-updates",
+        "report-scene-representation-semantic-memory",
+        "report-memory-driven-objectnav-vln"
+      ],
+      "series_number": 6,
+      "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+      "last_editorial_revision_on": "2026-12-01",
+      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
+    }
+  ],
+  "report_figures": {
+    "memory-driven-objectnav-vln": [
+      {
+        "id": "memory-nav-lifetimes",
+        "section": "memory-lifetimes",
+        "title": "记忆内容与生命周期分别声明",
+        "alt": "工作上下文、场景记忆与行为经验的内容和重置规则",
+        "local_file": "content/reports/assets/memory-nav-lifetimes.png",
+        "vector_file": "content/reports/assets/memory-nav-lifetimes.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-lifetimes.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#memory-lifetimes",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "区分任务状态、场景记忆、行为经验和模型参数；这是编辑建议，不代表所有模型采用同一生命周期。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "memory-nav-decision-loop",
+        "section": "decision-loop",
+        "title": "检索之后先验证，再决定行动与停止",
+        "alt": "检索结果进入历史复核或探索换视角并共同接受执行和目标检验",
+        "local_file": "content/reports/assets/memory-nav-decision-loop.png",
+        "vector_file": "content/reports/assets/memory-nav-decision-loop.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-decision-loop.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#decision-loop",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "历史候选先检查证据，再生成观察行动；检索可用性与当前行动依据分开，图示不是已实现的软件流程。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "memory-nav-evaluation",
+        "section": "experiments",
+        "title": "固定条件，比较记忆的收益与错误代价",
+        "alt": "三种记忆策略在四类场景下的未执行消融设计",
+        "local_file": "content/reports/assets/memory-nav-evaluation.png",
+        "vector_file": "content/reports/assets/memory-nav-evaluation.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-evaluation.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#experiments",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "固定任务、执行器和变化时间表，比较重置、持续保留、保留并核实；图中没有实验数值。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ]
+  },
+  "sources_files": [
+    "memory-driven-objectnav-vln.sources.json",
+    "scene-representation-semantic-memory.sources.json",
+    "active-perception-exploration.sources.json"
+  ],
+  "merged_index_file": "index.json",
+  "history": {
+    "reports_before": 6,
+    "reports_after": 7,
+    "observation_count_before": 30,
+    "observation_data_modified": false,
+    "original_source_dates_preserved_for_05_06": true
+  },
+  "change_notes": [
+    "07 首版新增；05/06 原位 v1.1 编辑增补，保留原始 v1.0 Git 历史。",
+    "原有 VLN 总览、其他报告、技术观察及部署工作流不改动。"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "report-memory-driven-objectnav-vln",
+  "slug": "memory-driven-objectnav-vln",
+  "title": "记忆驱动的 ObjectNav 与 VLN",
+  "subtitle": "从实例检索到跨任务经验：记忆复用、主动核实与错误恢复",
+  "summary": "记住看过的物体和走过的路线，怎样真正改善下一次导航？比较六条路线，区分任务内历史与跨任务记忆，核对 GOAT、IVLN 和 Memoir 的证据边界，提出目标搬动、相似实例与路线约束下的可证伪对照。",
+  "category": "具身导航",
+  "topics": [
+    "ObjectNav",
+    "VLN",
+    "实例记忆",
+    "跨任务记忆",
+    "主动观察",
+    "ROS 2 / Nav2",
+    "仿真与评测"
+  ],
+  "content_file": "memory-driven-objectnav-vln.md",
+  "sources_file": "memory-driven-objectnav-vln.sources.json",
+  "version": "1.0",
+  "series_number": 7,
+  "research_as_of": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "content_completed_at": "2026-12-01T00:13:12+08:00",
+  "page_published_at": null,
+  "timezone": "Asia/Shanghai",
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "figure_count": 3,
+  "reference_count": 15,
+  "evidence": "原始论文与固定仓库版本核对 · 记忆接口及实验均待验证",
+  "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现，未运行算法、仿真或真机。网页验证不属于机器人实测。未调用额外模型 API。",
+  "related_items": [
+    "navigator-memory",
+    "internnav",
+    "isaac-sim-nav2"
+  ],
+  "related_reports": [
+    "report-scene-representation-semantic-memory",
+    "report-active-perception-exploration",
+    "report-vision-language-navigation",
+    "report-dynamic-spatial-memory",
+    "report-dynamic-map-updates"
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-01",
+      "version": "1.0",
+      "note": "新增第 07 篇：11 章、15 组原始来源、3 幅编辑示意。聚焦记忆生命周期、目标验证、经验检索与未执行的连续任务对照。"
+    }
+  ]
+}

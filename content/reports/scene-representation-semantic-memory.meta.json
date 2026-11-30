@@ -15,9 +15,9 @@
     "具身导航"
   ],
   "content_file": "scene-representation-semantic-memory.md",
-  "version": "1.0",
+  "version": "1.1",
   "research_as_of": "2026-11-28",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-01",
   "content_completed_at": "2026-11-28T11:06:17+08:00",
   "page_published_at": null,
   "timezone": "Asia/Shanghai",
@@ -30,6 +30,11 @@
   "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
   "sources_file": "scene-representation-semantic-memory.sources.json",
   "changelog": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "note": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。"
+    },
     {
       "date": "2026-11-28",
       "version": "1.0",
@@ -44,7 +49,11 @@
     "report-dynamic-spatial-memory",
     "report-vision-language-navigation",
     "report-dynamic-map-updates",
-    "report-active-perception-exploration"
+    "report-active-perception-exploration",
+    "report-memory-driven-objectnav-vln"
   ],
-  "series_number": 5
+  "series_number": 5,
+  "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+  "last_editorial_revision_on": "2026-12-01",
+  "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
 }

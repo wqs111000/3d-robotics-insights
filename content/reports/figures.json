@@ -391,6 +391,56 @@
         "checked_on": "2026-11-28",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "memory-driven-objectnav-vln": [
+      {
+        "id": "memory-nav-lifetimes",
+        "section": "memory-lifetimes",
+        "title": "记忆内容与生命周期分别声明",
+        "alt": "工作上下文、场景记忆与行为经验的内容和重置规则",
+        "local_file": "content/reports/assets/memory-nav-lifetimes.png",
+        "vector_file": "content/reports/assets/memory-nav-lifetimes.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-lifetimes.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#memory-lifetimes",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "区分任务状态、场景记忆、行为经验和模型参数；这是编辑建议，不代表所有模型采用同一生命周期。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "memory-nav-decision-loop",
+        "section": "decision-loop",
+        "title": "检索之后先验证，再决定行动与停止",
+        "alt": "检索结果进入历史复核或探索换视角并共同接受执行和目标检验",
+        "local_file": "content/reports/assets/memory-nav-decision-loop.png",
+        "vector_file": "content/reports/assets/memory-nav-decision-loop.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-decision-loop.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#decision-loop",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "历史候选先检查证据，再生成观察行动；检索可用性与当前行动依据分开，图示不是已实现的软件流程。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "memory-nav-evaluation",
+        "section": "experiments",
+        "title": "固定条件，比较记忆的收益与错误代价",
+        "alt": "三种记忆策略在四类场景下的未执行消融设计",
+        "local_file": "content/reports/assets/memory-nav-evaluation.png",
+        "vector_file": "content/reports/assets/memory-nav-evaluation.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/memory-nav-evaluation.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/#experiments",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "固定任务、执行器和变化时间表，比较重置、持续保留、保留并核实；图中没有实验数值。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-01",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
     ]
   }
 }

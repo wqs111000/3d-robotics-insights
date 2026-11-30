@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "report_id": "report-memory-driven-objectnav-vln",
+  "stable_id": "report-memory-driven-objectnav-vln",
+  "title": "记忆驱动的 ObjectNav 与 VLN",
+  "research_checked_on": "2026-12-01",
+  "research_check_window": [
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-12-01T00:13:12+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_status": "approved_for_publication",
+  "publication_note": "源文件在部署前形成；网页实际发布时间以本提交的 Pages 工作流和线上 build-info 为准，不以内容完成时间替代。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "commit": "1bd4f9b47dbfdad89074642c3d3d8d91f35fdd1f",
+    "history_accessible": true,
+    "history_preserved": true,
+    "reports_read": [
+      "vision-language-navigation.md",
+      "scene-representation-semantic-memory.md",
+      "active-perception-exploration.md"
+    ],
+    "observations_read": [
+      "navigator-memory"
+    ],
+    "existing_observation_count": 30,
+    "existing_report_count": 6,
+    "deduplication": "既有报告按 report ID、观察按 item ID、论文按 arXiv ID 比较；05/06 原位升级，07 新建，不重复周报条目。",
+    "new_weekly_issue": false
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与 SLAM",
+      "scope": "仅检查记忆引用坐标与地图版本的接口；未新增定位算法评价。",
+      "checked_on": "2026-12-01",
+      "exhaustive": false
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "连接第 05 篇的数据契约与实例/地点记忆；未重新评测重建算法。",
+      "checked_on": "2026-12-01",
+      "exhaustive": false
+    },
+    {
+      "topic": "具身导航（VLN/ObjectNav/语义地图）",
+      "scope": "六条机制、跨任务协议、目标确认与历史失效；本轮主要同步范围。",
+      "checked_on": "2026-12-01",
+      "exhaustive": false
+    },
+    {
+      "topic": "仿真与 Sim-to-Real",
+      "scope": "GOAT-Bench、IR2R/IR2R-CE 与固定 README 条件；作者仿真和实机结果分别记录，本站实验未执行。",
+      "checked_on": "2026-12-01",
+      "exhaustive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "arxiv:2007.00643",
+      "stable_id": "arxiv:2007.00643",
+      "reference_number": 1,
+      "title": "Object Goal Navigation using Goal-Oriented Semantic Exploration",
+      "url": "https://arxiv.org/abs/2007.00643",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2020-07-01",
+      "source_latest_revision_on": "2020-07-02",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2020-07-02",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "arxiv:2311.06430",
+      "stable_id": "arxiv:2311.06430",
+      "reference_number": 2,
+      "title": "GOAT: GO to Any Thing",
+      "url": "https://arxiv.org/abs/2311.06430",
+      "type": "paper_and_author_project",
+      "primary_source": true,
+      "source_published_on": "2023-11-10",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2023-11-10",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://theophilegervet.github.io/projects/goat/"
+      ],
+      "additional_page_first_published_on": null
+    },
+    {
+      "id": "arxiv:2312.03275",
+      "stable_id": "arxiv:2312.03275",
+      "reference_number": 3,
+      "title": "VLFM: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation",
+      "url": "https://arxiv.org/abs/2312.03275",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2023-12-06",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2023-12-06",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "arxiv:2110.13309",
+      "stable_id": "arxiv:2110.13309",
+      "reference_number": 4,
+      "title": "History Aware Multimodal Transformer for Vision-and-Language Navigation",
+      "url": "https://arxiv.org/abs/2110.13309",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2021-10-25",
+      "source_latest_revision_on": "2023-08-17",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2023-08-17",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "arxiv:2202.11742",
+      "stable_id": "arxiv:2202.11742",
+      "reference_number": 5,
+      "title": "Think Global, Act Local: Dual-scale Graph Transformer for Vision-and-Language Navigation",
+      "url": "https://arxiv.org/abs/2202.11742",
+      "type": "paper_and_author_project",
+      "primary_source": true,
+      "source_published_on": "2022-02-23",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2022-02-23",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://cshizhe.github.io/projects/vln_duet.html"
+      ],
+      "additional_page_first_published_on": null
+    },
+    {
+      "id": "arxiv:2510.08553",
+      "stable_id": "arxiv:2510.08553",
+      "reference_number": 6,
+      "title": "Dream to Recall: Imagination-Guided Experience Retrieval for Memory-Persistent Vision-and-Language Navigation",
+      "url": "https://arxiv.org/abs/2510.08553",
+      "type": "paper_and_author_project",
+      "primary_source": true,
+      "source_published_on": "2025-10-09",
+      "source_latest_revision_on": "2026-03-30",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2026-03-30",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://arxiv.org/html/2510.08553v2",
+        "https://xyz9911.github.io/memoir/"
+      ],
+      "additional_page_first_published_on": null
+    },
+    {
+      "id": "arxiv:2404.06609",
+      "stable_id": "arxiv:2404.06609",
+      "reference_number": 7,
+      "title": "GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation",
+      "url": "https://arxiv.org/abs/2404.06609",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2024-04-09",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2024-04-09",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://arxiv.org/html/2404.06609v1"
+      ],
+      "additional_page_first_published_on": null
+    },
+    {
+      "id": "arxiv:2210.03087",
+      "stable_id": "arxiv:2210.03087",
+      "reference_number": 8,
+      "title": "Iterative Vision-and-Language Navigation",
+      "url": "https://arxiv.org/abs/2210.03087",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2022-10-06",
+      "source_latest_revision_on": "2023-12-24",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2023-12-24",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://openaccess.thecvf.com/content/CVPR2023/html/Krantz_Iterative_Vision-and-Language_Navigation_CVPR_2023_paper.html"
+      ],
+      "additional_page_first_published_on": null
+    },
+    {
+      "id": "arxiv:1711.07280",
+      "stable_id": "arxiv:1711.07280",
+      "reference_number": 9,
+      "title": "Vision-and-Language Navigation: Interpreting visually-grounded navigation instructions in real environments",
+      "url": "https://arxiv.org/abs/1711.07280",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2017-11-20",
+      "source_latest_revision_on": "2018-04-05",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2018-04-05",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "arxiv:2004.02857",
+      "stable_id": "arxiv:2004.02857",
+      "reference_number": 10,
+      "title": "Beyond the Nav-Graph: Vision-and-Language Navigation in Continuous Environments",
+      "url": "https://arxiv.org/abs/2004.02857",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2020-04-06",
+      "source_latest_revision_on": "2020-05-01",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2020-05-01",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "github:xyz9911/Memoir",
+      "stable_id": "github:xyz9911/Memoir",
+      "reference_number": 11,
+      "title": "Memoir — fixed readme.md",
+      "url": "https://github.com/xyz9911/Memoir/blob/ea7fb9066366eb2aff3eabbc87b227a567cc6b90/readme.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-08-18",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+      "event_at": "2026-08-18T22:00:39Z",
+      "event_note": "定位所读版本，非代码首次公开日；本轮未遍历全部分支或发布历史。",
+      "separate_events": [
+        {
+          "date": "2026-03-15",
+          "kind": "acceptance_announcement",
+          "basis": "author README",
+          "note": "TPAMI 接收消息，不是代码首次发布日。"
+        }
+      ]
+    },
+    {
+      "id": "github:rai-opensource/vlfm",
+      "stable_id": "github:rai-opensource/vlfm",
+      "reference_number": 12,
+      "title": "VLFM — fixed README.md",
+      "url": "https://github.com/rai-opensource/vlfm/blob/584ed56008754fde7997d904983607def8328322/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-01-07",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "584ed56008754fde7997d904983607def8328322",
+      "event_at": "2025-01-07T19:14:21Z",
+      "event_note": "定位所读版本，非代码首次公开日；本轮未遍历全部分支或发布历史。"
+    },
+    {
+      "id": "github:Ram81/goat-bench",
+      "stable_id": "github:Ram81/goat-bench",
+      "reference_number": 13,
+      "title": "GOAT-Bench — fixed README.md",
+      "url": "https://github.com/Ram81/goat-bench/blob/74c41d19d4a4c3608d1575b512087b5a529aee0e/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2024-07-09",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "74c41d19d4a4c3608d1575b512087b5a529aee0e",
+      "event_at": "2024-07-09T17:46:41Z",
+      "event_note": "定位所读版本，非代码首次公开日；本轮未遍历全部分支或发布历史。"
+    },
+    {
+      "id": "docs:nav2:jazzy:simple-commander",
+      "stable_id": "docs:nav2:jazzy:simple-commander",
+      "reference_number": 14,
+      "title": "Nav2 Simple (Python3) Commander — Jazzy",
+      "url": "https://api.nav2.org/nav2-jazzy/html/md_nav2_simple_commander_README.html",
+      "type": "official_versioned_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "arxiv:1807.06757",
+      "stable_id": "arxiv:1807.06757",
+      "reference_number": 15,
+      "title": "On Evaluation of Embodied Navigation Agents",
+      "url": "https://arxiv.org/abs/1807.06757",
+      "type": "methodology_report",
+      "primary_source": true,
+      "source_published_on": "2018-07-18",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2018-07-18",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-01",
+      "check_window": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-07-semexp",
+      "fact": "SemExp 以 episodic semantic map 支撑给定类别目标的探索。",
+      "source_ids": [
+        "arxiv:2007.00643"
+      ],
+      "reference_numbers": [
+        1
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "任务内地图不直接证明跨任务实例记忆；不比较跨基准成绩。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-goat",
+      "fact": "GOAT 保存实例与多视角图像，查询已观察目标，否则探索；作者项目报告真实住宅连续目标实验。",
+      "source_ids": [
+        "arxiv:2311.06430"
+      ],
+      "reference_numbers": [
+        2
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "真实实验属于作者系统；未验证用户硬件、长期物体换位或本地复现。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-vlfm",
+      "fact": "VLFM 从深度构建占据与前沿，用预训练视觉语言模型构建任务价值图；作者有仿真及 Spot 实机展示。",
+      "source_ids": [
+        "arxiv:2312.03275"
+      ],
+      "reference_numbers": [
+        3
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "类别搜索价值图不等于完整跨任务实例档案；机型迁移未确认。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-hamt-duet",
+      "fact": "HAMT 编码历史全景；DUET 在线构建拓扑图并结合全局规划与局部跨模态理解。",
+      "source_ids": [
+        "arxiv:2110.13309",
+        "arxiv:2202.11742"
+      ],
+      "reference_numbers": [
+        4,
+        5
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "历史和图的存在不足以证明默认跨任务保留；地面运动执行另行验证。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-memoir",
+      "fact": "Memoir 用语言条件预测隐状态检索观测与行为经验；论文含 IR2R/GSA-R2R、失败分析和 IR2R-CE 补充实验。",
+      "source_ids": [
+        "arxiv:2510.08553"
+      ],
+      "reference_numbers": [
+        6
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "不将连续环境结果抹去或外推真机；作者失败案例说明错误历史可能误导决策，本文未复现。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-persistent-protocols",
+      "fact": "GOAT-Bench 将 5—10 个多模态目标串成子任务；IVLN 定义保持场景经验的有序 tour，并提供离散与连续版本。",
+      "source_ids": [
+        "arxiv:2404.06609",
+        "arxiv:2210.03087"
+      ],
+      "reference_numbers": [
+        7,
+        8
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "跨任务经验不自动代表动态世界验证；需声明全部重置、训练和测试条件。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-task-and-action-boundaries",
+      "fact": "R2R 关联视觉与路线指令；VLN-CE 去除预设导航图、理想短程执行与完美定位等假设。",
+      "source_ids": [
+        "arxiv:1711.07280",
+        "arxiv:2004.02857"
+      ],
+      "reference_numbers": [
+        9,
+        10
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "任务目标描述与路线遵循不能混用；模型图节点不是现成真实轨迹。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-reproduction",
+      "fact": "固定 Memoir、VLFM、GOAT-Bench README 可核对环境、模拟器、特征/权重与数据入口。",
+      "source_ids": [
+        "github:xyz9911/Memoir",
+        "github:rai-opensource/vlfm",
+        "github:Ram81/goat-bench"
+      ],
+      "reference_numbers": [
+        11,
+        12,
+        13
+      ],
+      "evidence_status": "public_repository_documentation_checked",
+      "limits": "只核对公开文档；未安装或验证依赖、许可组合及用户平台兼容性。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-nav2",
+      "fact": "Jazzy Simple Commander 提供目标发送、反馈、取消和导航结果等接口。",
+      "source_ids": [
+        "docs:nav2:jazzy:simple-commander"
+      ],
+      "reference_numbers": [
+        14
+      ],
+      "evidence_status": "official_documentation_checked",
+      "limits": "语义目标确认和指令进度是本文设计的上层职责，不冒充 Nav2 已完成功能。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-07-evaluation",
+      "fact": "导航评测需固定任务、泛化与成功/效率口径。",
+      "source_ids": [
+        "arxiv:1807.06757"
+      ],
+      "reference_numbers": [
+        15
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "本文连续任务和动态失效实验是未执行编辑设计，未报告推测结果。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "editorial-07-lifetimes",
+      "recommendation": "分开工作上下文、任务状态、场景记忆、行为经验与模型参数，明确重置边界。",
+      "evidence_status": "editorial_proposal_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "editorial-07-retrieval-authority",
+      "recommendation": "保留历史检索与当前行动依据的独立字段；旧位置失效不必删除可用于身份匹配的图像。",
+      "evidence_status": "editorial_proposal_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "editorial-07-closed-loop",
+      "recommendation": "检索后进行时空与可执行性检查，在历史复核、探索与换视角间选择，并分别验收导航与任务。",
+      "evidence_status": "editorial_proposal_not_executed",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "experiment-07-p0",
+      "name": "同输入记忆检索与失效检查",
+      "status": "not_executed",
+      "inputs": "固定带标签观测流；同类实例、换位、遮挡、不存在目标、位姿修正",
+      "measurements": [
+        "候选身份",
+        "拒绝错误命中",
+        "证据追溯",
+        "过期依据撤回"
+      ]
+    },
+    {
+      "id": "experiment-07-p1",
+      "name": "连续目标的配对闭环对照",
+      "status": "not_executed",
+      "conditions": [
+        "每目标重置",
+        "持续保留不核实",
+        "保留并核实或撤回"
+      ],
+      "controls": [
+        "任务序列",
+        "传感器与定位",
+        "执行器",
+        "总预算",
+        "物体变化时间表"
+      ],
+      "measurements": [
+        "子任务与整轮成功",
+        "SPL",
+        "总时间",
+        "重复搜索",
+        "错误停止",
+        "无效回访",
+        "资源占用"
+      ]
+    },
+    {
+      "id": "experiment-07-p2",
+      "name": "固定记忆与执行器后的观察决策对照",
+      "status": "not_executed",
+      "conditions": [
+        "最近可达前沿",
+        "任务相关前沿",
+        "允许历史候选复核"
+      ],
+      "limits": "与记忆失效规则的消融分别进行；包含违背常见语义先验的布局。"
+    }
+  ],
+  "scope_exclusions": [
+    {
+      "stable_id": "arxiv:2610.38318",
+      "site_item_id": "navigator-memory",
+      "status": "historical_item_preserved_not_revalidated_in_full",
+      "note": "已读取站内历史条目；本轮原始 arXiv 打开失败，没有将其旧摘要作为新增事实或修改旧核查日期。"
+    }
+  ],
+  "change_notes": [
+    {
+      "date": "2026-12-01",
+      "kind": "new_report",
+      "note": "新增记忆驱动导航专项；明确与 05/06 和已有 VLN 总览的分工。"
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "source_date_separation",
+      "note": "历史研究、论文修订、代码定位与作者接收消息分别记录；未知发布日期为空。"
+    }
+  ]
+}

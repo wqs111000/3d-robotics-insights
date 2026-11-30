@@ -2,6 +2,58 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-memory-driven-objectnav-vln",
+      "slug": "memory-driven-objectnav-vln",
+      "title": "记忆驱动的 ObjectNav 与 VLN",
+      "subtitle": "从实例检索到跨任务经验：记忆复用、主动核实与错误恢复",
+      "summary": "记住看过的物体和走过的路线，怎样真正改善下一次导航？比较六条路线，区分任务内历史与跨任务记忆，核对 GOAT、IVLN 和 Memoir 的证据边界，提出目标搬动、相似实例与路线约束下的可证伪对照。",
+      "category": "具身导航",
+      "topics": [
+        "ObjectNav",
+        "VLN",
+        "实例记忆",
+        "跨任务记忆",
+        "主动观察",
+        "ROS 2 / Nav2",
+        "仿真与评测"
+      ],
+      "content_file": "memory-driven-objectnav-vln.md",
+      "sources_file": "memory-driven-objectnav-vln.sources.json",
+      "version": "1.0",
+      "series_number": 7,
+      "research_as_of": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "content_completed_at": "2026-12-01T00:13:12+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 15,
+      "evidence": "原始论文与固定仓库版本核对 · 记忆接口及实验均待验证",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现，未运行算法、仿真或真机。网页验证不属于机器人实测。未调用额外模型 API。",
+      "related_items": [
+        "navigator-memory",
+        "internnav",
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-scene-representation-semantic-memory",
+        "report-active-perception-exploration",
+        "report-vision-language-navigation",
+        "report-dynamic-spatial-memory",
+        "report-dynamic-map-updates"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.0",
+          "note": "新增第 07 篇：11 章、15 组原始来源、3 幅编辑示意。聚焦记忆生命周期、目标验证、经验检索与未执行的连续任务对照。"
+        }
+      ]
+    },
+    {
       "id": "report-dynamic-map-updates",
       "slug": "dynamic-map-updates",
       "title": "动态环境检测与地图增量更新",
@@ -67,9 +119,9 @@
         "具身导航"
       ],
       "content_file": "scene-representation-semantic-memory.md",
-      "version": "1.0",
+      "version": "1.1",
       "research_as_of": "2026-11-28",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-01",
       "content_completed_at": "2026-11-28T11:06:17+08:00",
       "page_published_at": null,
       "timezone": "Asia/Shanghai",
@@ -82,6 +134,11 @@
       "provenance_note": "公开资料技术分析。三幅图片为原创编辑示意；理论容量算例不是测量结果。未训练模型、运行仿真或实机复现，未调用外部模型 API。网页构建不等于算法实测。",
       "sources_file": "scene-representation-semantic-memory.sources.json",
       "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.1",
+          "note": "补充跨任务检索返回字段，分开历史可检索性、证据作用范围与当前行动依据；衔接第 07 篇。"
+        },
         {
           "date": "2026-11-28",
           "version": "1.0",
@@ -96,9 +153,13 @@
         "report-dynamic-spatial-memory",
         "report-vision-language-navigation",
         "report-dynamic-map-updates",
-        "report-active-perception-exploration"
+        "report-active-perception-exploration",
+        "report-memory-driven-objectnav-vln"
       ],
-      "series_number": 5
+      "series_number": 5,
+      "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+      "last_editorial_revision_on": "2026-12-01",
+      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
     },
     {
       "id": "report-active-perception-exploration",
@@ -117,9 +178,9 @@
         "仿真与评测"
       ],
       "content_file": "active-perception-exploration.md",
-      "version": "1.0",
+      "version": "1.1",
       "research_as_of": "2026-11-28",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-01",
       "content_completed_at": "2026-11-28T11:06:17+08:00",
       "page_published_at": null,
       "publish_approved": true,
@@ -131,6 +192,11 @@
       "provenance_note": "公开资料调研；三幅配图为原创编辑示意。未运行机器人、仿真或论文模型，未读取私人或公司资料。作者实验与本站核查分开，网页发布验证不等于算法实测。",
       "sources_file": "active-perception-exploration.sources.json",
       "changelog": [
+        {
+          "date": "2026-12-01",
+          "version": "1.1",
+          "note": "补充任务条件化的前沿、历史回访与换视角候选，以及与记忆失效规则分离的未执行对照；衔接第 07 篇。"
+        },
         {
           "date": "2026-11-28",
           "version": "1.0",
@@ -146,9 +212,13 @@
         "report-dynamic-spatial-memory",
         "report-vision-language-navigation",
         "report-dynamic-map-updates",
-        "report-scene-representation-semantic-memory"
+        "report-scene-representation-semantic-memory",
+        "report-memory-driven-objectnav-vln"
       ],
-      "series_number": 6
+      "series_number": 6,
+      "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
+      "last_editorial_revision_on": "2026-12-01",
+      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
     },
     {
       "id": "report-dynamic-spatial-memory",
