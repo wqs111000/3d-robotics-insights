@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "patch_id": "series-08-09-2026-12-02",
+  "base_commit": "de0914975bacf02ef7cce0b5221fc0fa05963695",
+  "repository": "wqs111000/3d-robotics-insights",
+  "merge_strategy": "upsert new reports by stable ID; preserve existing entries and history",
+  "publication_order": [
+    "report-geometry-foundation-models-slam",
+    "report-real-to-sim-scene-construction"
+  ],
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "report_upserts": [
+    {
+      "id": "report-geometry-foundation-models-slam",
+      "slug": "geometry-foundation-models-slam",
+      "title": "三维重建基础模型与在线 SLAM",
+      "subtitle": "从前馈几何预测到持续建图：尺度、因果输入、回环与可验证地图",
+      "summary": "重建基础模型怎样进入持续运行的 SLAM？对照 VGGT、MapAnything、StreamVGGT、MASt3R-SLAM 与 VGGT-Ω，核对尺度、缓存、回环和复现版本，给出候选几何到机器人地图的接口及三项未执行实验。",
+      "category": "空间感知与 SLAM",
+      "topics": [
+        "三维重建",
+        "基础模型",
+        "在线 SLAM",
+        "尺度与校准",
+        "流式几何",
+        "回环与地图更新",
+        "仿真与评测"
+      ],
+      "content_file": "geometry-foundation-models-slam.md",
+      "sources_file": "geometry-foundation-models-slam.sources.json",
+      "version": "1.0",
+      "series_number": 8,
+      "research_as_of": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "content_completed_at": "2026-12-02T00:55:39+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 15,
+      "evidence": "原始论文与固定仓库快照核对 · 地图接口及实验均待验证",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现；未运行模型、仿真或真机。网页构建和发布检查不属于算法实测。未调用额外模型 API。",
+      "related_items": [
+        "fast-livo2",
+        "isaac-ros-nvblox",
+        "gsplat"
+      ],
+      "related_reports": [
+        "report-dynamic-map-updates",
+        "report-scene-representation-semantic-memory",
+        "report-dynamic-spatial-memory"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-02",
+          "version": "1.0",
+          "note": "新增第 08 篇：11 章、15 组原始来源、3 幅编辑示意。分开整组重建、因果流式与在线 SLAM；保留 VGGT-Ω 更新日期及预处理设置差异。"
+        }
+      ]
+    },
+    {
+      "id": "report-real-to-sim-scene-construction",
+      "slug": "real-to-sim-scene-construction",
+      "title": "Real-to-Sim 场景构建",
+      "subtitle": "从实景采集到可导航仿真：外观、几何、碰撞与任务验收",
+      "summary": "实景重建怎样成为可用的机器人实验资产？对照 DN-Splatter、EmbodiedSplat 与 ReaDy-Go，拆分外观、米制几何、碰撞和动态状态，核对 Habitat 与 Isaac Sim 的地图接口，并提出资产、仿真与真实迁移的分层验收。",
+      "category": "仿真与 Sim-to-Real",
+      "topics": [
+        "Real-to-Sim",
+        "三维重建",
+        "3DGS / Mesh",
+        "碰撞与 NavMesh",
+        "动态场景",
+        "ImageNav / PointNav",
+        "ROS 2 / Nav2"
+      ],
+      "content_file": "real-to-sim-scene-construction.md",
+      "sources_file": "real-to-sim-scene-construction.sources.json",
+      "version": "1.0",
+      "series_number": 9,
+      "research_as_of": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "content_completed_at": "2026-12-02T01:08:51+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 15,
+      "evidence": "原始论文、固定仓库与官方接口文档核对 · 场景及实验均待验证",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者实验未独立复现，未采集场景、训练模型、运行仿真或真机。网页构建验证不属于机器人实测。未调用额外模型 API 或购买资源。",
+      "related_items": [
+        "gsplat",
+        "isaac-sim-nav2",
+        "isaac-ros-nvblox"
+      ],
+      "related_reports": [
+        "report-geometry-foundation-models-slam",
+        "report-scene-representation-semantic-memory",
+        "report-dynamic-map-updates",
+        "report-memory-driven-objectnav-vln"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-02",
+          "version": "1.0",
+          "note": "新增第 09 篇：12 章、15 组原始来源、3 幅原创示意。区分资产层、碰撞与 NavMesh、动态动画与物理，以及环境适配和未见场景泛化。"
+        }
+      ]
+    }
+  ],
+  "source_ledger_files": [
+    "geometry-foundation-models-slam.sources.json",
+    "real-to-sim-scene-construction.sources.json"
+  ],
+  "figure_additions": {
+    "real-to-sim-scene-construction": [
+      {
+        "id": "real-to-sim-asset-layers",
+        "section": "asset-layers",
+        "title": "按机器人需要的查询，拆分场景交付",
+        "alt": "外观、米制几何、碰撞通行、运动物理、传感任务的分开验收",
+        "local_file": "content/reports/assets/real-to-sim-asset-layers.png",
+        "vector_file": "content/reports/assets/real-to-sim-asset-layers.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-asset-layers.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#asset-layers",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "五层共享坐标、时间和版本；这是编辑建议，不代表任何项目已全部实现。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "real-to-sim-collision-contract",
+        "section": "collision-and-navigation",
+        "title": "同一个场景，几何查询需要互相核对",
+        "alt": "俯视示意中可见门洞和错误碰撞代理产生不一致查询",
+        "local_file": "content/reports/assets/real-to-sim-collision-contract.png",
+        "vector_file": "content/reports/assets/real-to-sim-collision-contract.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-collision-contract.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#collision-and-navigation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "示意错误用于解释可见表面与代理失配，不代表仿真引擎默认行为，也没有实测尺寸。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "real-to-sim-evaluation",
+        "section": "evaluation",
+        "title": "分三阶段验证，不互相替代结论",
+        "alt": "资产正确、仿真有效与真实迁移各自对应不同证据",
+        "local_file": "content/reports/assets/real-to-sim-evaluation.png",
+        "vector_file": "content/reports/assets/real-to-sim-evaluation.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-evaluation.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#evaluation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "共同任务与完整失败记录贯穿三阶段；目标环境适配与未见场景泛化分别报告。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ],
+    "geometry-foundation-models-slam": [
+      {
+        "id": "geometry-three-contracts",
+        "section": "system-contracts",
+        "title": "几何预测与持续建图，分别验收",
+        "alt": "整组重建、因果流式与在线 SLAM 的输入和交付区别",
+        "local_file": "content/reports/assets/geometry-three-contracts.png",
+        "vector_file": "content/reports/assets/geometry-three-contracts.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-three-contracts.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#system-contracts",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "三个交付物分别声明可用输入与验收条件；这是编辑分类，不代表各模型完整满足所有要求。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "geometry-map-interface",
+        "section": "map-interface",
+        "title": "把候选几何变成可回溯的地图",
+        "alt": "预测与实际参考经过检查后分为接受观测和待核实区域",
+        "local_file": "content/reports/assets/geometry-map-interface.png",
+        "vector_file": "content/reports/assets/geometry-map-interface.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-map-interface.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#map-interface",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "本文建议的坐标、尺度和版本检查接口；未执行集成，不把模型补全直接标为自由空间。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "geometry-evaluation-contract",
+        "section": "evaluation",
+        "title": "对齐方法和评价对象，都写进实验协议",
+        "alt": "尺度形状、实时最终轨迹、几何覆盖和延迟资源的分开评价",
+        "local_file": "content/reports/assets/geometry-evaluation-contract.png",
+        "vector_file": "content/reports/assets/geometry-evaluation-contract.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-evaluation-contract.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#evaluation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "SE(3) 与 Sim(3)、实时与最终状态分别报告；P0/P1/P2 均未执行。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
+    ]
+  },
+  "merged_report_index": "index.json",
+  "observations_changed": false,
+  "historical_reports_changed": false,
+  "deletions": [],
+  "publication_receipts_available_at_content_completion": [
+    {
+      "report_id": "report-geometry-foundation-models-slam",
+      "commit": "6dd39e67856cbc62b42900b96532d6db7c6cb19d",
+      "workflow_url": "https://github.com/wqs111000/3d-robotics-insights/actions/runs/46697264236",
+      "workflow_conclusion": "success",
+      "pages_deploy_step_completed_at": "2026-12-02T00:57:42+08:00",
+      "public_html_markdown_pdf_verified": true,
+      "pdf_pages": 11
+    }
+  ],
+  "publication_note": "此补丁在第 09 篇部署前完成；其成功发布时间应读取对应工作流与线上核验结果。",
+  "content_completed_at": "2026-12-02T01:08:51+08:00"
+}

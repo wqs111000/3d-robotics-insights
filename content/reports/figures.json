@@ -491,6 +491,56 @@
         "checked_on": "2026-12-02",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "real-to-sim-scene-construction": [
+      {
+        "id": "real-to-sim-asset-layers",
+        "section": "asset-layers",
+        "title": "按机器人需要的查询，拆分场景交付",
+        "alt": "外观、米制几何、碰撞通行、运动物理、传感任务的分开验收",
+        "local_file": "content/reports/assets/real-to-sim-asset-layers.png",
+        "vector_file": "content/reports/assets/real-to-sim-asset-layers.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-asset-layers.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#asset-layers",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "五层共享坐标、时间和版本；这是编辑建议，不代表任何项目已全部实现。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "real-to-sim-collision-contract",
+        "section": "collision-and-navigation",
+        "title": "同一个场景，几何查询需要互相核对",
+        "alt": "俯视示意中可见门洞和错误碰撞代理产生不一致查询",
+        "local_file": "content/reports/assets/real-to-sim-collision-contract.png",
+        "vector_file": "content/reports/assets/real-to-sim-collision-contract.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-collision-contract.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#collision-and-navigation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "示意错误用于解释可见表面与代理失配，不代表仿真引擎默认行为，也没有实测尺寸。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "real-to-sim-evaluation",
+        "section": "evaluation",
+        "title": "分三阶段验证，不互相替代结论",
+        "alt": "资产正确、仿真有效与真实迁移各自对应不同证据",
+        "local_file": "content/reports/assets/real-to-sim-evaluation.png",
+        "vector_file": "content/reports/assets/real-to-sim-evaluation.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/real-to-sim-evaluation.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/#evaluation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "共同任务与完整失败记录贯穿三阶段；目标环境适配与未见场景泛化分别报告。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
     ]
   }
 }

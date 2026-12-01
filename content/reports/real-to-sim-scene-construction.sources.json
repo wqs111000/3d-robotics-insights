@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "report_id": "report-real-to-sim-scene-construction",
+  "stable_id": "report-real-to-sim-scene-construction",
+  "title": "Real-to-Sim 场景构建",
+  "research_checked_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-12-02T01:08:51+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_status": "approved",
+  "publication_note": "已获直接发布授权；网页成功时间另据 Pages 工作流与公开 URL 核验，不以内容完成时间替代。",
+  "history_baseline": {
+    "accessible": true,
+    "repository": "wqs111000/3d-robotics-insights",
+    "base_commit": "6dd39e67856cbc62b42900b96532d6db7c6cb19d",
+    "existing_observations": 30,
+    "existing_reports": 8,
+    "preceding_report_id": "report-geometry-foundation-models-slam",
+    "deduplication": "保留现有观察与报告；论文用 arXiv ID、仓库用 owner/repo 和分支快照、文档用版本与页面 ID 对应。新增深度分析，不重发旧基线。",
+    "strict_incremental_news_claim": false
+  },
+  "topic_sync": [
+    {
+      "topic": "仿真与 Sim-to-Real",
+      "scope": "实景资产构建、动态视觉数据、碰撞/通行、任务协议与迁移边界",
+      "status": "focused_report_updated"
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "GS 到 mesh、几何提示、导出与资产追溯",
+      "status": "asset_conversion_updated"
+    },
+    {
+      "topic": "空间感知与 SLAM",
+      "scope": "承接第 08 篇的尺度、坐标和版本契约；未全面重检 SLAM 方法",
+      "status": "interface_only"
+    },
+    {
+      "topic": "具身导航（VLN/ObjectNav/语义地图）",
+      "scope": "ImageNav/PointNav 数据与评价接口；未扩展为 ObjectNav/VLN 方法全集",
+      "status": "task_interface_only"
+    }
+  ],
+  "coverage_note": "三条作者论文及代码路线的定向核查，另核对官方仿真接口；不声称穷尽最近 14 天。论文/提交日期按来源 UTC，核查与内容完成用 Asia/Shanghai。",
+  "sources": [
+    {
+      "id": "arxiv:2403.17822",
+      "stable_id": "arxiv:2403.17822",
+      "reference_number": 1,
+      "title": "DN-Splatter: Depth and Normal Priors for Gaussian Splatting and Meshing",
+      "url": "https://arxiv.org/abs/2403.17822",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2024-03-26",
+      "source_latest_revision_on": "2024-11-07",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2024-11-07",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v3",
+      "full_text_url": "https://arxiv.org/html/2403.17822v3"
+    },
+    {
+      "id": "project:dn-splatter",
+      "stable_id": "project:dn-splatter",
+      "reference_number": 2,
+      "title": "DN-Splatter official project",
+      "url": "https://maturk.github.io/dn-splatter/",
+      "type": "official_project_page",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "github:maturk/dn-splatter",
+      "stable_id": "github:maturk/dn-splatter",
+      "reference_number": 3,
+      "title": "maturk/dn-splatter — fixed README",
+      "url": "https://github.com/maturk/dn-splatter/blob/97588b4290128ce7ba6fdbfaac3020b42b17de4c/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-07-05",
+      "event_kind": "checked_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "97588b4290128ce7ba6fdbfaac3020b42b17de4c",
+      "branch_checked": "main",
+      "event_at": "2025-07-05T15:51:05Z",
+      "event_note": "日期定位读取快照；不代表代码首次公开或 README 最近修改日。未遍历全部分支、tag 或完整提交史。"
+    },
+    {
+      "id": "arxiv:2509.17430",
+      "stable_id": "arxiv:2509.17430",
+      "reference_number": 4,
+      "title": "EmbodiedSplat: Personalized Real-to-Sim-to-Real Navigation with Gaussian Splats from a Mobile Device",
+      "url": "https://arxiv.org/abs/2509.17430",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2025-09-22",
+      "source_latest_revision_on": "2025-09-23",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2025-09-23",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v2",
+      "full_text_url": "https://arxiv.org/html/2509.17430v2"
+    },
+    {
+      "id": "project:embodied-splat",
+      "stable_id": "project:embodied-splat",
+      "reference_number": 5,
+      "title": "EmbodiedSplat official project",
+      "url": "https://gchhablani.github.io/embodied-splat/",
+      "type": "official_project_page",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "github:gchhablani/embodied-splat-v1",
+      "stable_id": "github:gchhablani/embodied-splat-v1",
+      "reference_number": 6,
+      "title": "gchhablani/embodied-splat-v1 — fixed README",
+      "url": "https://github.com/gchhablani/embodied-splat-v1/blob/2bfd69c29ef1377e5aafc63441d976212476a612/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-10-21",
+      "event_kind": "checked_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "2bfd69c29ef1377e5aafc63441d976212476a612",
+      "branch_checked": "main",
+      "event_at": "2025-10-21T15:23:31Z",
+      "event_note": "日期定位读取快照；不代表代码首次公开或 README 最近修改日。未遍历全部分支、tag 或完整提交史。"
+    },
+    {
+      "id": "github:gchhablani/dn-splatter",
+      "stable_id": "github:gchhablani/dn-splatter",
+      "reference_number": 7,
+      "title": "gchhablani/dn-splatter — fixed README",
+      "url": "https://github.com/gchhablani/dn-splatter/blob/69c2a39010a95a8e257382ee1cd23633a1b52e1b/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-02-08",
+      "event_kind": "checked_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "69c2a39010a95a8e257382ee1cd23633a1b52e1b",
+      "branch_checked": "embodied_splat",
+      "event_at": "2025-02-08T00:53:50Z",
+      "event_note": "日期定位读取快照；不代表代码首次公开或 README 最近修改日。未遍历全部分支、tag 或完整提交史。"
+    },
+    {
+      "id": "arxiv:2602.11575",
+      "stable_id": "arxiv:2602.11575",
+      "reference_number": 8,
+      "title": "ReaDy-Go: Real-to-Sim Dynamic 3D Gaussian Splatting Simulation for Environment-Specific Visual Navigation with Moving Obstacles",
+      "url": "https://arxiv.org/abs/2602.11575",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2026-02-12",
+      "source_latest_revision_on": "2026-06-24",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2026-06-24",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v3",
+      "full_text_url": "https://arxiv.org/html/2602.11575v3",
+      "related_doi": "10.1109/LRA.2026.3707355"
+    },
+    {
+      "id": "project:ready-go",
+      "stable_id": "project:ready-go",
+      "reference_number": 9,
+      "title": "ReaDy-Go official project",
+      "url": "https://syeon-yoo.github.io/ready-go-site/",
+      "type": "official_project_page",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "github:syeon-yoo/ready-go",
+      "stable_id": "github:syeon-yoo/ready-go",
+      "reference_number": 10,
+      "title": "syeon-yoo/ready-go — fixed README",
+      "url": "https://github.com/syeon-yoo/ready-go/blob/dc3befbfe80b0a14eba1ca59a4fe54988dc13961/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-09-04",
+      "event_kind": "checked_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "dc3befbfe80b0a14eba1ca59a4fe54988dc13961",
+      "branch_checked": "master",
+      "event_at": "2026-09-04T06:05:57Z",
+      "event_note": "日期定位读取快照；不代表代码首次公开或 README 最近修改日。未遍历全部分支、tag 或完整提交史。"
+    },
+    {
+      "id": "habitat-sim:navmesh-settings",
+      "stable_id": "habitat-sim:navmesh-settings",
+      "reference_number": 11,
+      "title": "NavMeshSettings",
+      "url": "https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.NavMeshSettings.html",
+      "type": "official_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version_scope": "current online documentation, not pinned to Habitat 0.3.1"
+    },
+    {
+      "id": "habitat-sim:coordinate-frame-tutorial",
+      "stable_id": "habitat-sim:coordinate-frame-tutorial",
+      "reference_number": 12,
+      "title": "Coordinate Frame Tutorial",
+      "url": "https://aihabitat.org/docs/habitat-sim/coordinate-frame-tutorial.html",
+      "type": "official_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version_scope": "current online documentation"
+    },
+    {
+      "id": "habitat-sim:rigid-object-tutorial",
+      "stable_id": "habitat-sim:rigid-object-tutorial",
+      "reference_number": 13,
+      "title": "Interactive Rigid Objects",
+      "url": "https://aihabitat.org/docs/habitat-sim/rigid-object-tutorial.html",
+      "type": "official_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version_scope": "current online documentation"
+    },
+    {
+      "id": "isaac-sim:6.0.1:mapping",
+      "stable_id": "isaac-sim:6.0.1:mapping",
+      "reference_number": 14,
+      "title": "Isaac Sim 6.0.1 Mapping",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/digital_twin/ext_isaacsim_asset_generator_occupancy_map.html",
+      "type": "official_versioned_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": "2026-06-22",
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-06-22",
+      "event_kind": "displayed_documentation_update",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "6.0.1",
+      "revision_date_basis": "page displays Last updated on Jun 22, 2026",
+      "installed_version_verified": false
+    },
+    {
+      "id": "isaac-sim:6.0.1:ros2-navigation",
+      "stable_id": "isaac-sim:6.0.1:ros2-navigation",
+      "reference_number": 15,
+      "title": "Isaac Sim 6.0.1 ROS 2 Navigation",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.1/ros2_tutorials/tutorial_ros2_navigation.html",
+      "type": "official_versioned_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": "2026-06-22",
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-06-22",
+      "event_kind": "displayed_documentation_update",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "6.0.1",
+      "revision_date_basis": "page displays Last updated on Jun 22, 2026",
+      "installed_version_verified": false,
+      "baseline_status": "existing first-issue tracking source; not new this week"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-09-dn",
+      "fact": "DN-Splatter 以深度和法向提示改善 GS 表面重建，并提供 mesh 提取路线。",
+      "source_ids": [
+        "arxiv:2403.17822",
+        "project:dn-splatter",
+        "github:maturk/dn-splatter"
+      ],
+      "reference_numbers": [
+        1,
+        2,
+        3
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "不以渲染或表面指标代替碰撞、净空和导航验收；主仓库后续导出器与原论文配置分开。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-embodied-pipeline",
+      "fact": "EmbodiedSplat 将手机采集、GS 网格化、GLB 与 Habitat 训练衔接；并非全部训练直接使用 GS 渲染器。",
+      "source_ids": [
+        "arxiv:2509.17430",
+        "project:embodied-splat"
+      ],
+      "reference_numbers": [
+        4,
+        5
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "资产转换、环境适配与未见场景泛化分别评价。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-embodied-real",
+      "fact": "EmbodiedSplat 的主要真实部署对照在 lounge 场景使用 Stretch 和 10 组起终点。",
+      "source_ids": [
+        "arxiv:2509.17430"
+      ],
+      "reference_numbers": [
+        4
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "不把多场景仿真改写成全面多场景实机验证；作者结果未独立复现。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-embodied-repro",
+      "fact": "EmbodiedSplat README 指定 Habitat-Sim/Lab 0.3.1、作者 DN-Splatter fork、场景别名与 SLURM/W&B 条件。",
+      "source_ids": [
+        "github:gchhablani/embodied-splat-v1",
+        "github:gchhablani/dn-splatter"
+      ],
+      "reference_numbers": [
+        6,
+        7
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "官方滚动文档不视为该版本的完整行为保证；只核对入口，未安装/训练/登录服务。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-ready-dynamic",
+      "fact": "ReaDy-Go 用静态 GS 和动态人体 GS 生成视觉导航场景，人体动画不依赖物理引擎。",
+      "source_ids": [
+        "arxiv:2602.11575",
+        "project:ready-go"
+      ],
+      "reference_numbers": [
+        8,
+        9
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "视觉动态生成不直接证明接触动力学真实；不能据此否认其几何规划或作者实机实验。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-ready-scale",
+      "fact": "ReaDy-Go 作者流程使用 ArUco 标记进行米制缩放与世界坐标对齐。",
+      "source_ids": [
+        "arxiv:2602.11575",
+        "github:syeon-yoo/ready-go"
+      ],
+      "reference_numbers": [
+        8,
+        10
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "不解释为普通单目视频无条件恢复准确米制场景。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-ready-free",
+      "fact": "ReaDy-Go 使用累积不透明度过滤虚假高斯体素，并据此生成规划用占据。",
+      "source_ids": [
+        "arxiv:2602.11575"
+      ],
+      "reference_numbers": [
+        8
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "是特定方法的启发式；不透明度不普遍等于物理占据概率，需核查漏障碍。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-ready-real",
+      "fact": "ReaDy-Go 报告目标环境静态/动态实机任务及一个未见环境的零样本部署。",
+      "source_ids": [
+        "arxiv:2602.11575",
+        "project:ready-go"
+      ],
+      "reference_numbers": [
+        8,
+        9
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "有限环境与作者条件下的证据，不代表所有人群、机型或接触任务。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-habitat-navmesh",
+      "fact": "Habitat NavMesh 设置包含半径、高度、坡度和分辨率；include_static_objects 文档默认 false。",
+      "source_ids": [
+        "habitat-sim:navmesh-settings"
+      ],
+      "reference_numbers": [
+        11
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "需检查具体版本和构建设置；加载物体不等于已纳入 NavMesh。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-habitat-frames",
+      "fact": "Habitat 官方教程明确 y-up、右手系，并单独讨论相机与 Blender 导入。",
+      "source_ids": [
+        "habitat-sim:coordinate-frame-tutorial"
+      ],
+      "reference_numbers": [
+        12
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "实际转换链仍需投影和尺寸检查。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-motion-physics",
+      "fact": "Habitat 官方教程区分动态刚体、运动学状态与 NavMesh 约束下移动。",
+      "source_ids": [
+        "habitat-sim:rigid-object-tutorial"
+      ],
+      "reference_numbers": [
+        13
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "NavMesh 导航结果不单独证明轮地接触或推挤动力学。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-09-isaac-map",
+      "fact": "Isaac Sim 6.0.1 Mapping 默认使用 PhysX 碰撞近似；关闭相关选项时 RTX LiDAR 使用原始三角网格。",
+      "source_ids": [
+        "isaac-sim:6.0.1:mapping"
+      ],
+      "reference_numbers": [
+        14
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "生成高度、分辨率、碰撞启用和几何来源都影响结果；未在本地运行。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "edit-09-layers",
+      "recommendation": "外观、米制几何、碰撞通行、运动物理、传感任务五层分别验收，共享坐标/时间/资产版本。",
+      "evidence_status": "editorial_design_not_implemented"
+    },
+    {
+      "id": "edit-09-geometric-validity",
+      "recommendation": "同时检查错误自由空间、漏障碍、误封通道和未覆盖区域，不只看平均误差或 PSNR。",
+      "evidence_status": "editorial_analysis_not_experiment"
+    },
+    {
+      "id": "edit-09-shared-tasks",
+      "recommendation": "比较不同重建时使用共同起终点清单，记录不可达与被过滤任务；防止任务难度随重建变化而被隐藏。",
+      "evidence_status": "editorial_methodology"
+    },
+    {
+      "id": "edit-09-sync",
+      "recommendation": "动态图像、深度、占据和任务标签读取同一时刻的场景状态，保留可重放事件。",
+      "evidence_status": "editorial_design_not_implemented"
+    },
+    {
+      "id": "edit-09-transfer",
+      "recommendation": "资产正确、仿真有效与真实迁移分别报告；目标环境适配和未见场景泛化分开。",
+      "evidence_status": "editorial_methodology"
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "exp-09-r0",
+      "title": "一个场景的几何与通行验收",
+      "status": "not_executed",
+      "method": "同采集与尺度参考下比较两种已有导出/碰撞配置；固定机体、NavMesh 和共同任务。",
+      "measurements": [
+        "关键净空",
+        "错误自由空间",
+        "漏障碍",
+        "连通性",
+        "不可达任务"
+      ],
+      "falsification": "渲染改善但删除真实障碍，则不能通过几何通行验收。"
+    },
+    {
+      "id": "exp-09-r1",
+      "title": "外观与几何的分开对照",
+      "status": "not_executed",
+      "method": "可分离管线中固定其他条件分别替换视觉表示与碰撞代理，使用已有策略。",
+      "measurements": [
+        "成功",
+        "碰撞",
+        "错误停止",
+        "时间",
+        "过滤任务"
+      ],
+      "falsification": "同时改变图像和几何时只解释为联合干预，不归因于单一外观因素。"
+    },
+    {
+      "id": "exp-09-r2",
+      "title": "动态事件序列的同步回放",
+      "status": "not_executed",
+      "method": "固定背景、人体根轨迹、随机种子和机器人轨迹，检查 RGB/深度/占据同步。",
+      "measurements": [
+        "时间/姿态对齐",
+        "几何穿插",
+        "动态查询一致性"
+      ],
+      "falsification": "动画回放通过不能单独证明接触动力学或闭环避让真实。"
+    }
+  ],
+  "access_and_resources": {
+    "public_repository_and_documentation_checked": true,
+    "dataset_and_checkpoint_links": "entry points inspected; data bytes and model availability not independently verified",
+    "datasets_downloaded": false,
+    "models_downloaded": false,
+    "external_accounts_created": false,
+    "extra_ai_apis_called": false,
+    "resources_purchased": false,
+    "note": "未启动 W&B/SLURM、SMPL/动作模型获取或训练流程。若后续验证触发访问、额度或付费要求，应停止该步骤并记录阻塞。"
+  },
+  "scope_exclusions": [
+    "未采集真实场景",
+    "未训练或运行论文模型",
+    "未运行机器人仿真或实机",
+    "未验证用户硬件兼容性",
+    "未把未确认兼容性写成不支持",
+    "未修改任何定时任务"
+  ],
+  "change_notes": [
+    {
+      "date": "2026-12-02",
+      "type": "new_deep_report",
+      "note": "新增第 09 篇、15 组来源与三幅示意；保留第 08 篇及全部旧观察和报告。"
+    }
+  ]
+}
