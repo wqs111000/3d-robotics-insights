@@ -1,0 +1,50 @@
+{
+  "id": "report-geometry-foundation-models-slam",
+  "slug": "geometry-foundation-models-slam",
+  "title": "三维重建基础模型与在线 SLAM",
+  "subtitle": "从前馈几何预测到持续建图：尺度、因果输入、回环与可验证地图",
+  "summary": "重建基础模型怎样进入持续运行的 SLAM？对照 VGGT、MapAnything、StreamVGGT、MASt3R-SLAM 与 VGGT-Ω，核对尺度、缓存、回环和复现版本，给出候选几何到机器人地图的接口及三项未执行实验。",
+  "category": "空间感知与 SLAM",
+  "topics": [
+    "三维重建",
+    "基础模型",
+    "在线 SLAM",
+    "尺度与校准",
+    "流式几何",
+    "回环与地图更新",
+    "仿真与评测"
+  ],
+  "content_file": "geometry-foundation-models-slam.md",
+  "sources_file": "geometry-foundation-models-slam.sources.json",
+  "version": "1.0",
+  "series_number": 8,
+  "research_as_of": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "content_completed_at": "2026-12-02T00:55:39+08:00",
+  "page_published_at": null,
+  "timezone": "Asia/Shanghai",
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "figure_count": 3,
+  "reference_count": 15,
+  "evidence": "原始论文与固定仓库快照核对 · 地图接口及实验均待验证",
+  "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现；未运行模型、仿真或真机。网页构建和发布检查不属于算法实测。未调用额外模型 API。",
+  "related_items": [
+    "fast-livo2",
+    "isaac-ros-nvblox",
+    "gsplat"
+  ],
+  "related_reports": [
+    "report-dynamic-map-updates",
+    "report-scene-representation-semantic-memory",
+    "report-dynamic-spatial-memory"
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-02",
+      "version": "1.0",
+      "note": "新增第 08 篇：11 章、15 组原始来源、3 幅编辑示意。分开整组重建、因果流式与在线 SLAM；保留 VGGT-Ω 更新日期及预处理设置差异。"
+    }
+  ]
+}

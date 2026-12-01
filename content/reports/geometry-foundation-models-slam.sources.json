@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "report_id": "report-geometry-foundation-models-slam",
+  "stable_id": "report-geometry-foundation-models-slam",
+  "title": "三维重建基础模型与在线 SLAM",
+  "research_checked_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-12-02T00:55:39+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_status": "approved",
+  "publication_note": "获授权发布。成功发布时间由 GitHub Pages 工作流与线上核验记录，不以内容完成时间替代。",
+  "history_baseline": {
+    "accessible": true,
+    "repository": "wqs111000/3d-robotics-insights",
+    "base_commit": "de0914975bacf02ef7cce0b5221fc0fa05963695",
+    "existing_observations": 30,
+    "existing_reports": 7,
+    "deduplication": "保留现有观察与报告；按报告 ID、arXiv ID、仓库 ID 建立来源对应。新增专题分析，不重发首期基线。",
+    "strict_incremental_news_claim": false
+  },
+  "topic_sync": [
+    {
+      "topic": "空间感知与 SLAM",
+      "scope": "跟踪、尺度、恢复、回环与地图接口；五条路线有限选样",
+      "status": "focused_report_updated"
+    },
+    {
+      "topic": "三维重建与场景表达",
+      "scope": "前馈与流式几何、坐标/尺度契约与输出证据",
+      "status": "focused_report_updated"
+    },
+    {
+      "topic": "具身导航（VLN/ObjectNav/语义地图）",
+      "scope": "地图及导航目标版本接口；未全面检索导航策略",
+      "status": "interface_only"
+    },
+    {
+      "topic": "仿真与 Sim-to-Real",
+      "scope": "形成后续场景构建与评测需求；本篇未运行仿真",
+      "status": "follow_on_scope_only"
+    }
+  ],
+  "coverage_note": "定向原始资料核查，不声称穷尽最近 14 天或领域全部变化。论文日期采用 arXiv UTC；核查和内容完成采用 Asia/Shanghai。",
+  "sources": [
+    {
+      "id": "arxiv:2503.11651",
+      "stable_id": "arxiv:2503.11651",
+      "reference_number": 1,
+      "title": "VGGT: Visual Geometry Grounded Transformer",
+      "url": "https://arxiv.org/abs/2503.11651",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2025-03-14",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2025-03-14",
+      "event_kind": "paper_first_submission",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v1",
+      "full_text_url": "https://arxiv.org/html/2503.11651v1",
+      "read_scope": "abstract, submission history, methods and limitations"
+    },
+    {
+      "id": "arxiv:2509.13414",
+      "stable_id": "arxiv:2509.13414",
+      "reference_number": 2,
+      "title": "MapAnything: Universal Feed-Forward Metric 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2509.13414",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2025-09-16",
+      "source_latest_revision_on": "2026-01-23",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2026-01-23",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v3",
+      "full_text_url": "https://arxiv.org/html/2509.13414v3",
+      "read_scope": "abstract, submission history, methods and limitations"
+    },
+    {
+      "id": "arxiv:2507.11539",
+      "stable_id": "arxiv:2507.11539",
+      "reference_number": 3,
+      "title": "Streaming 4D Visual Geometry Transformer",
+      "url": "https://arxiv.org/abs/2507.11539",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2025-07-15",
+      "source_latest_revision_on": "2026-03-31",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2026-03-31",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v2",
+      "full_text_url": "https://arxiv.org/html/2507.11539v2",
+      "read_scope": "abstract, submission history, methods and limitations"
+    },
+    {
+      "id": "arxiv:2412.12392",
+      "stable_id": "arxiv:2412.12392",
+      "reference_number": 4,
+      "title": "MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors",
+      "url": "https://arxiv.org/abs/2412.12392",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2024-12-16",
+      "source_latest_revision_on": "2025-06-02",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2025-06-02",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v2",
+      "full_text_url": "https://arxiv.org/html/2412.12392v2",
+      "read_scope": "abstract, submission history, methods and limitations"
+    },
+    {
+      "id": "arxiv:2605.15195",
+      "stable_id": "arxiv:2605.15195",
+      "reference_number": 5,
+      "title": "VGGT-Ω",
+      "url": "https://arxiv.org/abs/2605.15195",
+      "type": "paper",
+      "primary_source": true,
+      "source_published_on": "2026-05-14",
+      "source_latest_revision_on": "2026-10-25",
+      "publication_date_basis": "arXiv UTC submission date",
+      "event_date": "2026-10-25",
+      "event_kind": "paper_revision",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "version": "v2",
+      "full_text_url": null,
+      "read_scope": "abstract and submission history; reproduction details use repository sources 10–12"
+    },
+    {
+      "id": "github:facebookresearch/vggt",
+      "stable_id": "github:facebookresearch/vggt",
+      "reference_number": 6,
+      "title": "facebookresearch/vggt — fixed README",
+      "url": "https://github.com/facebookresearch/vggt/blob/a288dd0f14786c93483e45524328726ab7b1b4ce/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-05-19",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "event_at": "2026-05-19T03:39:35Z",
+      "event_note": "定位本轮读取快照；不是代码首次公开日，也不是 README 文件最近修改日。未遍历全部分支或发布历史。",
+      "separate_events": [
+        {
+          "date": "2025-07-29",
+          "kind": "code_and_checkpoint_license_update",
+          "basis": "README",
+          "note": "代码与原始/Commercial 权重许可分别记录。"
+        },
+        {
+          "date": "2026-05-15",
+          "kind": "code_memory_implementation_update",
+          "basis": "README",
+          "note": "作者报告删除冗余中间张量；本轮未测速度或显存。"
+        }
+      ]
+    },
+    {
+      "id": "github:facebookresearch/map-anything",
+      "stable_id": "github:facebookresearch/map-anything",
+      "reference_number": 7,
+      "title": "facebookresearch/map-anything — fixed README",
+      "url": "https://github.com/facebookresearch/map-anything/blob/3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-08-07",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+      "event_at": "2026-08-07T19:34:31Z",
+      "event_note": "定位本轮读取快照；不是代码首次公开日，也不是 README 文件最近修改日。未遍历全部分支或发布历史。"
+    },
+    {
+      "id": "github:wzzheng/StreamVGGT",
+      "stable_id": "github:wzzheng/StreamVGGT",
+      "reference_number": 8,
+      "title": "wzzheng/StreamVGGT — fixed README",
+      "url": "https://github.com/wzzheng/StreamVGGT/blob/05682bcb05683c4c71522e9cb618fc8ca349063c/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-10-22",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "05682bcb05683c4c71522e9cb618fc8ca349063c",
+      "event_at": "2025-10-22T14:06:55Z",
+      "event_note": "定位本轮读取快照；不是代码首次公开日，也不是 README 文件最近修改日。未遍历全部分支或发布历史。",
+      "separate_events": [
+        {
+          "date": "2025-07-18",
+          "kind": "checkpoint_and_demo_announcement",
+          "basis": "README"
+        }
+      ],
+      "paper_code_alignment": "default branch snapshot precedes paper v2; completeness of v2 pruning strategies not confirmed"
+    },
+    {
+      "id": "github:rmurai0610/MASt3R-SLAM",
+      "stable_id": "github:rmurai0610/MASt3R-SLAM",
+      "reference_number": 9,
+      "title": "rmurai0610/MASt3R-SLAM — fixed README",
+      "url": "https://github.com/rmurai0610/MASt3R-SLAM/blob/e6f4e3d474fad0e11f561482012be864ba8c3f17/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2025-11-09",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "e6f4e3d474fad0e11f561482012be864ba8c3f17",
+      "event_at": "2025-11-09T07:36:29Z",
+      "event_note": "定位本轮读取快照；不是代码首次公开日，也不是 README 文件最近修改日。未遍历全部分支或发布历史。"
+    },
+    {
+      "id": "github:facebookresearch/vggt-omega",
+      "stable_id": "github:facebookresearch/vggt-omega",
+      "reference_number": 10,
+      "title": "facebookresearch/vggt-omega — fixed README",
+      "url": "https://github.com/facebookresearch/vggt-omega/blob/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6/README.md",
+      "type": "author_repository",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-09-22",
+      "event_kind": "checked_default_branch_head_commit",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+      "event_at": "2026-09-22T23:55:22Z",
+      "event_note": "定位本轮读取快照；不是代码首次公开日，也不是 README 文件最近修改日。未遍历全部分支或发布历史。",
+      "additional_urls": [
+        "https://github.com/facebookresearch/vggt-omega/blob/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6/eval/model.py"
+      ],
+      "separate_events": [
+        {
+          "date": "2026-09-08",
+          "kind": "training_code_and_reproduction_checkpoint_announcement",
+          "basis": "README",
+          "conflicts_with": "project page states 2026-09-18; preserve both"
+        }
+      ]
+    },
+    {
+      "id": "github:facebookresearch/vggt-omega:reproduction",
+      "stable_id": "github:facebookresearch/vggt-omega:reproduction",
+      "reference_number": 11,
+      "title": "VGGT-Ω Reproduction",
+      "url": "https://github.com/facebookresearch/vggt-omega/blob/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6/reproduction.md",
+      "type": "author_reproduction_note",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "fixed_document_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+      "note": "作者报告潜在数据重叠风险，影响未确定；再训练权重作为未来基准比较参考。未独立核验数值。"
+    },
+    {
+      "id": "project:vggt-omega",
+      "stable_id": "project:vggt-omega",
+      "reference_number": 12,
+      "title": "VGGT-Ω official project",
+      "url": "https://vggt-omega.github.io/",
+      "type": "official_project_page",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-09-18",
+      "event_kind": "project_update_announcement",
+      "last_checked_on": "2026-12-02",
+      "author_reported": true,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "date_conflict": {
+        "other_source_id": "github:facebookresearch/vggt-omega",
+        "other_date": "2026-09-08",
+        "resolution": "unresolved; body uses September 2026 and discloses both dates"
+      }
+    },
+    {
+      "id": "docs:MichaelGrupp/evo:trajectory-metrics",
+      "stable_id": "docs:MichaelGrupp/evo:trajectory-metrics",
+      "reference_number": 13,
+      "title": "evo trajectory alignment and metrics",
+      "url": "https://github.com/MichaelGrupp/evo/wiki/evo_traj",
+      "type": "official_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": "2026-05-14",
+      "publication_date_basis": "not_confirmed",
+      "event_date": "2026-05-14",
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "additional_urls": [
+        "https://github.com/MichaelGrupp/evo/wiki/Metrics"
+      ],
+      "revision_date_basis": "page displays edited May 14, 2026"
+    },
+    {
+      "id": "rep:105",
+      "stable_id": "rep:105",
+      "reference_number": 14,
+      "title": "Coordinate Frames for Mobile Platforms",
+      "url": "https://github.com/ros-infrastructure/rep/blob/11ca24a41f31480dfb9562ba99f2a5b93d3ebda5/rep-0105.rst",
+      "type": "official_specification",
+      "primary_source": true,
+      "source_published_on": "2010-10-27",
+      "source_latest_revision_on": null,
+      "publication_date_basis": "source_declared",
+      "event_date": "2010-10-27",
+      "event_kind": "specification_created",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "commit_sha": "11ca24a41f31480dfb9562ba99f2a5b93d3ebda5",
+      "note": "ros.org 页面访问被保护阻挡；采用官方仓库正文。仓库头提交日期不冒充规范修订日期。"
+    },
+    {
+      "id": "docs:colmap:tutorial",
+      "stable_id": "docs:colmap:tutorial",
+      "reference_number": 15,
+      "title": "COLMAP Tutorial",
+      "url": "https://colmap.github.io/tutorial.html",
+      "type": "official_documentation",
+      "primary_source": true,
+      "source_published_on": null,
+      "source_latest_revision_on": null,
+      "publication_date_basis": "not_confirmed",
+      "event_date": null,
+      "event_kind": "documentation_snapshot",
+      "last_checked_on": "2026-12-02",
+      "author_reported": false,
+      "public_material_checked": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "note": "动态文档；首发与最近修订日期未核实。只作 SfM/MVS 背景。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-08-vggt",
+      "fact": "VGGT 联合预测多种几何属性，论文训练目标在第一相机坐标系并进行尺度归一化。",
+      "source_ids": [
+        "arxiv:2503.11651",
+        "github:facebookresearch/vggt"
+      ],
+      "reference_numbers": [
+        1,
+        6
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "输出不自动成为经测量验证的米制地图；作者报告的非刚性和极端旋转限制保留。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-mapanything",
+      "fact": "MapAnything 分解几何与尺度，可接受可选标定、深度和位姿；论文没有显式建模几何输入噪声。",
+      "source_ids": [
+        "arxiv:2509.13414",
+        "github:facebookresearch/map-anything"
+      ],
+      "reference_numbers": [
+        2,
+        7
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "尺度标志和深度定义须核查；输入误差下行为未独立测试。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-stream",
+      "fact": "StreamVGGT 使用因果注意力和 K/V 缓存，v2 给出窗口与最近 K 帧策略及长序列/运动失败讨论。",
+      "source_ids": [
+        "arxiv:2507.11539",
+        "github:wzzheng/StreamVGGT"
+      ],
+      "reference_numbers": [
+        3,
+        8
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "代码快照早于论文 v2；新增策略的现成复现完整性未确认。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-mast3r",
+      "fact": "MASt3R-SLAM 把重建先验接入跟踪、融合、恢复和全局优化，使用 Sim(3) 处理尺度；全局优化未细化全部几何。",
+      "source_ids": [
+        "arxiv:2412.12392",
+        "github:rmurai0610/MASt3R-SLAM"
+      ],
+      "reference_numbers": [
+        4,
+        9
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "作者系统证据不等于用户设备上实时，或稠密地图全部已经同步校正。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-omega",
+      "fact": "VGGT-Ω 调整注意力和预测头；作者复现说明要求后续基准使用再训练检查点。",
+      "source_ids": [
+        "arxiv:2605.15195",
+        "github:facebookresearch/vggt-omega",
+        "github:facebookresearch/vggt-omega:reproduction"
+      ],
+      "reference_numbers": [
+        5,
+        10,
+        11
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "limits": "潜在训练数据重叠的原始影响未确定；不推断原结果已证实无效，也不混用权重。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-omega-dates",
+      "fact": "VGGT-Ω README 与项目页分别记载相关更新为 2026-09-08 和 2026-09-18。",
+      "source_ids": [
+        "github:facebookresearch/vggt-omega",
+        "project:vggt-omega"
+      ],
+      "reference_numbers": [
+        10,
+        12
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "日期差异未解决；分别保留，不冒充统一发布时间。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-omega-preprocess",
+      "fact": "固定快照的复现说明与评测实现使用的预处理设置存在差异。",
+      "source_ids": [
+        "github:facebookresearch/vggt-omega",
+        "github:facebookresearch/vggt-omega:reproduction"
+      ],
+      "reference_numbers": [
+        10,
+        11
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "须对具体评测协议核对；本轮未运行权重或声称已复现。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-alignment",
+      "fact": "evo 文档区分 SE(3) 对齐与含统一尺度的 Sim(3) 对齐。",
+      "source_ids": [
+        "docs:MichaelGrupp/evo:trajectory-metrics"
+      ],
+      "reference_numbers": [
+        13
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "据此提出分轨评价建议；没有计算本站实验结果。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    },
+    {
+      "id": "claim-08-ros-frames",
+      "fact": "REP-105 区分连续 odom 与允许全局校正跳变的 map。",
+      "source_ids": [
+        "rep:105"
+      ],
+      "reference_numbers": [
+        14
+      ],
+      "evidence_status": "public_primary_checked",
+      "limits": "不证明所列模型有可直接运行的 ROS 2 集成。",
+      "owner_reviewed": false,
+      "independently_tested": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "edit-08-input-tracks",
+      "recommendation": "整组离线、仅前缀流式与在线 SLAM 分轨比较；完整系统成本一并记录。",
+      "evidence_status": "editorial_analysis_not_experiment"
+    },
+    {
+      "id": "edit-08-geometry-contract",
+      "recommendation": "保存尺度依据、坐标、深度定义、有效区域、时间及模型/地图版本；候选与已接受观测分开。",
+      "evidence_status": "editorial_design_not_implemented"
+    },
+    {
+      "id": "edit-08-map-updates",
+      "recommendation": "位姿校正后检查稠密几何和派生地图，按实现选择重积分、子地图变换或失效重建。",
+      "evidence_status": "editorial_design_not_implemented"
+    },
+    {
+      "id": "edit-08-scale-evaluation",
+      "recommendation": "原始单位、SE(3) 和 Sim(3) 对齐分别报告；形状指标不能单独证明米制准确。",
+      "evidence_status": "editorial_methodology"
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "exp-08-p0",
+      "title": "尺度与输入契约",
+      "status": "not_executed",
+      "method": "固定公开静态序列，比较可选几何输入及受控扰动。",
+      "measurements": [
+        "尺度",
+        "重投影误差",
+        "覆盖率",
+        "置信度分桶残差"
+      ],
+      "falsification": "错误输入恶化输出且门控不能拒绝，则不能依赖该接口。"
+    },
+    {
+      "id": "exp-08-p1",
+      "title": "前缀输入与闭环恢复",
+      "status": "not_executed",
+      "method": "离线整组、因果流式和 SLAM 分轨；支持时对缓存及回环做消融。",
+      "measurements": [
+        "实时/最终轨迹",
+        "延迟",
+        "峰值内存",
+        "丢失/恢复",
+        "回环后地图一致性"
+      ],
+      "falsification": "资源改善伴随重访退化，须同时报告。"
+    },
+    {
+      "id": "exp-08-p2",
+      "title": "地图下游影响",
+      "status": "not_executed",
+      "method": "固定融合投影逻辑，只替换几何来源；区分观测、无效深度和模型补全。",
+      "measurements": [
+        "错误自由空间",
+        "薄障碍遗漏",
+        "更新延迟"
+      ],
+      "falsification": "地图接口检查不能单独证明闭环导航收益。"
+    }
+  ],
+  "access_limits": [
+    {
+      "url": "https://huggingface.co/facebook/VGGT-Omega/blob/main/vggt_omega_1b_416_reproduce.pt",
+      "status": "401_unauthorized",
+      "action": "未申请或下载；仅阅读公开作者说明。"
+    },
+    {
+      "url": "https://www.ros.org/reps/rep-0105.html",
+      "status": "access_protection",
+      "action": "采用官方仓库正文。"
+    },
+    {
+      "url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/tools",
+      "status": "timeout",
+      "action": "未把此页作为已核查参考，评价协议引用 evo 官方文档。"
+    }
+  ],
+  "scope_exclusions": [
+    "未运行或训练模型",
+    "未执行算法、仿真或真机实验",
+    "未取得受限权重",
+    "未确认用户硬件兼容性",
+    "未调用额外 AI API 或购买资源",
+    "未修改自动化任务"
+  ],
+  "change_notes": [
+    {
+      "date": "2026-12-02",
+      "type": "new_deep_report",
+      "note": "新增第 08 篇分析、来源账本及三幅原创示意；保留旧报告与观察。"
+    }
+  ]
+}

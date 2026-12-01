@@ -16,6 +16,7 @@
 - [三维场景表达与语义空间记忆](https://wqs111000.github.io/3d-robotics-insights/reports/scene-representation-semantic-memory/)
 - [主动感知、Frontier 与自主探索](https://wqs111000.github.io/3d-robotics-insights/reports/active-perception-exploration/)
 - [记忆驱动的 ObjectNav 与 VLN](https://wqs111000.github.io/3d-robotics-insights/reports/memory-driven-objectnav-vln/)
+- [三维重建基础模型与在线 SLAM](https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/)
 
 ## 小站怎么搭的？
 

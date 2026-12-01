@@ -441,6 +441,56 @@
         "checked_on": "2026-12-01",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "geometry-foundation-models-slam": [
+      {
+        "id": "geometry-three-contracts",
+        "section": "system-contracts",
+        "title": "几何预测与持续建图，分别验收",
+        "alt": "整组重建、因果流式与在线 SLAM 的输入和交付区别",
+        "local_file": "content/reports/assets/geometry-three-contracts.png",
+        "vector_file": "content/reports/assets/geometry-three-contracts.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-three-contracts.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#system-contracts",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "三个交付物分别声明可用输入与验收条件；这是编辑分类，不代表各模型完整满足所有要求。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "geometry-map-interface",
+        "section": "map-interface",
+        "title": "把候选几何变成可回溯的地图",
+        "alt": "预测与实际参考经过检查后分为接受观测和待核实区域",
+        "local_file": "content/reports/assets/geometry-map-interface.png",
+        "vector_file": "content/reports/assets/geometry-map-interface.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-map-interface.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#map-interface",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "本文建议的坐标、尺度和版本检查接口；未执行集成，不把模型补全直接标为自由空间。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "geometry-evaluation-contract",
+        "section": "evaluation",
+        "title": "对齐方法和评价对象，都写进实验协议",
+        "alt": "尺度形状、实时最终轨迹、几何覆盖和延迟资源的分开评价",
+        "local_file": "content/reports/assets/geometry-evaluation-contract.png",
+        "vector_file": "content/reports/assets/geometry-evaluation-contract.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/geometry-evaluation-contract.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/#evaluation",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "SE(3) 与 Sim(3)、实时与最终状态分别报告；P0/P1/P2 均未执行。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-02",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
     ]
   }
 }
