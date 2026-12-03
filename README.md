@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [DALIO：退化感知激光惯性里程计深度解析](https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/)
 - [移动操作：从导航到抓放](https://wqs111000.github.io/3d-robotics-insights/reports/mobile-manipulation/)
 - [视觉语言导航（VLN）](https://wqs111000.github.io/3d-robotics-insights/reports/vision-language-navigation/)
 - [动态环境下的机器人空间记忆与自主导航](https://wqs111000.github.io/3d-robotics-insights/reports/dynamic-spatial-memory/)
@@ -45,6 +46,20 @@ python3 tools/verify-report-pdfs.py
 ```
 
 Chrome 不在 PATH 时，先将 `REPORT_CHROME` 设为可执行文件路径。公开版本由 CI 安装 Noto CJK 字体并生成、校验 PDF。
+
+### 报告中的数学公式
+
+公式在 Node.js 构建时由固定版本 KaTeX 0.19.1 排为 HTML 与 MathML。库、样式和字体保存在 `vendor/katex-0.19.1/`；构建不需要 `npm install`，读者浏览网页和导出 PDF 时也不需要请求外部公式服务。第三方库的来源、校验和与 MIT 许可见该目录。
+
+行内公式使用 `$r_i^2$` 或 `\(r_i^2\)`；独立公式用单独成行的 `$$` 包围：
+
+```tex
+$$
+\mathbf{H}=\sum_{i=1}^{N}\mathbf{J}_i^{\mathsf T}\mathbf{J}_i
+$$
+```
+
+较长推导用 `aligned` 拆成有意义的多行，并在正文说明变量和适用条件。手机上的独立公式可在自身区域横向滚动；打印会取消滚动裁切。公式错误会使构建失败，避免静默发布未经排版的 LaTeX。代码块、行内代码、链接地址和普通美元价格不参与公式解析；需要字面美元符号时写 `\$`。流程、配置和伪代码仍放在代码块中。提交前运行 `node tools/test-reports.mjs`，并检查手机预览及 PDF 的长公式和矩阵。
 
 ### 内容与发布
 

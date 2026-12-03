@@ -14,7 +14,9 @@ for report in json.loads((root / "index.json").read_text(encoding="utf-8"))["rep
     pdf = root / report["slug"] / "report.pdf"
     assert pdf.read_bytes().startswith(b"%PDF-")
     if pdftotext:
-        text = subprocess.check_output([pdftotext, "-enc", "UTF-8", str(pdf), "-"], encoding="utf-8")
+        # Preserve content order for mixed Latin/CJK titles; layout heuristics
+        # can reorder adjacent font runs even when the PDF displays correctly.
+        text = subprocess.check_output([pdftotext, "-raw", "-enc", "UTF-8", str(pdf), "-"], encoding="utf-8")
         assert text.count("\f") > 2, report["slug"]
     else:
         from pypdf import PdfReader

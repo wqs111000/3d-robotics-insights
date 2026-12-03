@@ -1,0 +1,938 @@
+{
+  "paper": "https://arxiv.org/html/2611.40511v2",
+  "paper_version": "v2, 2026-12-02",
+  "table": "II and III, p7",
+  "hardware": "Intel i7-10875H x86 workstation",
+  "missing": "No value reported (dash); not enough to universally classify failures. See narrative for self2.",
+  "rows": [
+    {
+      "sequence": "nclt1",
+      "metric": "RMSE",
+      "average_batch_count": 2.12,
+      "split_voxel_ratio": 0.22,
+      "results": {
+        "DALIO": {
+          "error_m": 1.34,
+          "runtime_ms": 10.65
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.35,
+          "runtime_ms": 10.98
+        },
+        "DALIO_all_points": {
+          "error_m": 1.31,
+          "runtime_ms": 24.06
+        },
+        "FAST_LIO2": {
+          "error_m": 1.21,
+          "runtime_ms": 31.34
+        },
+        "FASTER_LIO": {
+          "error_m": 1.24,
+          "runtime_ms": 20.33
+        },
+        "VoxelMap": {
+          "error_m": 1.28,
+          "runtime_ms": 22.38
+        },
+        "DLIO": {
+          "error_m": 1.26,
+          "runtime_ms": 20.76
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 1.48,
+          "runtime_ms": 32.2
+        }
+      }
+    },
+    {
+      "sequence": "nclt2",
+      "metric": "RMSE",
+      "average_batch_count": 2.46,
+      "split_voxel_ratio": 0.24,
+      "results": {
+        "DALIO": {
+          "error_m": 1.56,
+          "runtime_ms": 9.93
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.55,
+          "runtime_ms": 9.69
+        },
+        "DALIO_all_points": {
+          "error_m": 1.61,
+          "runtime_ms": 26.62
+        },
+        "FAST_LIO2": {
+          "error_m": 2.03,
+          "runtime_ms": 31.8
+        },
+        "FASTER_LIO": {
+          "error_m": 1.59,
+          "runtime_ms": 19.57
+        },
+        "VoxelMap": {
+          "error_m": 1.44,
+          "runtime_ms": 23.51
+        },
+        "DLIO": {
+          "error_m": 1.62,
+          "runtime_ms": 19.88
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 2.14,
+          "runtime_ms": 32.65
+        }
+      }
+    },
+    {
+      "sequence": "nclt3",
+      "metric": "RMSE",
+      "average_batch_count": 2.91,
+      "split_voxel_ratio": 0.23,
+      "results": {
+        "DALIO": {
+          "error_m": 0.98,
+          "runtime_ms": 11.1
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.0,
+          "runtime_ms": 11.47
+        },
+        "DALIO_all_points": {
+          "error_m": 0.92,
+          "runtime_ms": 25.04
+        },
+        "FAST_LIO2": {
+          "error_m": 0.88,
+          "runtime_ms": 29.48
+        },
+        "FASTER_LIO": {
+          "error_m": 1.03,
+          "runtime_ms": 17.09
+        },
+        "VoxelMap": {
+          "error_m": 0.99,
+          "runtime_ms": 23.14
+        },
+        "DLIO": {
+          "error_m": 1.05,
+          "runtime_ms": 17.34
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.94,
+          "runtime_ms": 30.41
+        }
+      }
+    },
+    {
+      "sequence": "ncd1",
+      "metric": "RMSE",
+      "average_batch_count": 1.95,
+      "split_voxel_ratio": 0.26,
+      "results": {
+        "DALIO": {
+          "error_m": 0.33,
+          "runtime_ms": 16.15
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.34,
+          "runtime_ms": 15.62
+        },
+        "DALIO_all_points": {
+          "error_m": 0.32,
+          "runtime_ms": 30.8
+        },
+        "FAST_LIO2": {
+          "error_m": 0.35,
+          "runtime_ms": 36.11
+        },
+        "FASTER_LIO": {
+          "error_m": 0.32,
+          "runtime_ms": 28.39
+        },
+        "VoxelMap": {
+          "error_m": 0.31,
+          "runtime_ms": 26.31
+        },
+        "DLIO": {
+          "error_m": 0.33,
+          "runtime_ms": 28.12
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.37,
+          "runtime_ms": 36.86
+        }
+      }
+    },
+    {
+      "sequence": "ncd2",
+      "metric": "RMSE",
+      "average_batch_count": 2.17,
+      "split_voxel_ratio": 0.18,
+      "results": {
+        "DALIO": {
+          "error_m": 0.32,
+          "runtime_ms": 17.84
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.31,
+          "runtime_ms": 18.41
+        },
+        "DALIO_all_points": {
+          "error_m": 0.35,
+          "runtime_ms": 30.45
+        },
+        "FAST_LIO2": {
+          "error_m": 0.35,
+          "runtime_ms": 37.75
+        },
+        "FASTER_LIO": {
+          "error_m": 0.38,
+          "runtime_ms": 31.51
+        },
+        "VoxelMap": {
+          "error_m": 0.33,
+          "runtime_ms": 30.34
+        },
+        "DLIO": {
+          "error_m": 0.3,
+          "runtime_ms": 31.04
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.36,
+          "runtime_ms": 38.22
+        }
+      }
+    },
+    {
+      "sequence": "ncd3",
+      "metric": "RMSE",
+      "average_batch_count": 2.09,
+      "split_voxel_ratio": 0.17,
+      "results": {
+        "DALIO": {
+          "error_m": 0.12,
+          "runtime_ms": 15.83
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.12,
+          "runtime_ms": 15.36
+        },
+        "DALIO_all_points": {
+          "error_m": 0.12,
+          "runtime_ms": 27.16
+        },
+        "FAST_LIO2": {
+          "error_m": 0.11,
+          "runtime_ms": 32.79
+        },
+        "FASTER_LIO": {
+          "error_m": 0.14,
+          "runtime_ms": 26.75
+        },
+        "VoxelMap": {
+          "error_m": 0.13,
+          "runtime_ms": 29.06
+        },
+        "DLIO": {
+          "error_m": 0.13,
+          "runtime_ms": 26.82
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.12,
+          "runtime_ms": 33.4
+        }
+      }
+    },
+    {
+      "sequence": "m3o1",
+      "metric": "RMSE",
+      "average_batch_count": 2.84,
+      "split_voxel_ratio": 0.29,
+      "results": {
+        "DALIO": {
+          "error_m": 0.2,
+          "runtime_ms": 8.64
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.21,
+          "runtime_ms": 8.29
+        },
+        "DALIO_all_points": {
+          "error_m": 0.21,
+          "runtime_ms": 14.72
+        },
+        "FAST_LIO2": {
+          "error_m": 0.23,
+          "runtime_ms": 16.52
+        },
+        "FASTER_LIO": {
+          "error_m": 0.25,
+          "runtime_ms": 14.37
+        },
+        "VoxelMap": {
+          "error_m": 0.24,
+          "runtime_ms": 18.6
+        },
+        "DLIO": {
+          "error_m": 0.26,
+          "runtime_ms": 10.96
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.22,
+          "runtime_ms": 15.64
+        }
+      }
+    },
+    {
+      "sequence": "m3o2",
+      "metric": "RMSE",
+      "average_batch_count": 3.36,
+      "split_voxel_ratio": 0.3,
+      "results": {
+        "DALIO": {
+          "error_m": 0.19,
+          "runtime_ms": 11.52
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.2,
+          "runtime_ms": 11.9
+        },
+        "DALIO_all_points": {
+          "error_m": 0.19,
+          "runtime_ms": 16.72
+        },
+        "FAST_LIO2": {
+          "error_m": 0.3,
+          "runtime_ms": 29.08
+        },
+        "FASTER_LIO": {
+          "error_m": 0.2,
+          "runtime_ms": 16.04
+        },
+        "VoxelMap": {
+          "error_m": 0.94,
+          "runtime_ms": 29.8
+        },
+        "DLIO": {
+          "error_m": 0.21,
+          "runtime_ms": 16.76
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.28,
+          "runtime_ms": 28.44
+        }
+      }
+    },
+    {
+      "sequence": "hku1",
+      "metric": "E2E",
+      "average_batch_count": 3.75,
+      "split_voxel_ratio": 0.28,
+      "results": {
+        "DALIO": {
+          "error_m": 0.04,
+          "runtime_ms": 7.05
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.04,
+          "runtime_ms": 7.31
+        },
+        "DALIO_all_points": {
+          "error_m": 0.04,
+          "runtime_ms": 11.84
+        },
+        "FAST_LIO2": {
+          "error_m": 0.03,
+          "runtime_ms": 12.26
+        },
+        "FASTER_LIO": {
+          "error_m": 0.11,
+          "runtime_ms": 10.45
+        },
+        "VoxelMap": {
+          "error_m": 0.04,
+          "runtime_ms": 16.57
+        },
+        "DLIO": {
+          "error_m": 0.12,
+          "runtime_ms": 10.78
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.05,
+          "runtime_ms": 12.7
+        }
+      }
+    },
+    {
+      "sequence": "hku2",
+      "metric": "E2E",
+      "average_batch_count": 3.01,
+      "split_voxel_ratio": 0.36,
+      "results": {
+        "DALIO": {
+          "error_m": 0.04,
+          "runtime_ms": 8.58
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.06,
+          "runtime_ms": 8.33
+        },
+        "DALIO_all_points": {
+          "error_m": 0.03,
+          "runtime_ms": 14.39
+        },
+        "FAST_LIO2": {
+          "error_m": 0.04,
+          "runtime_ms": 11.83
+        },
+        "FASTER_LIO": {
+          "error_m": 0.04,
+          "runtime_ms": 12.39
+        },
+        "VoxelMap": {
+          "error_m": 0.04,
+          "runtime_ms": 15.44
+        },
+        "DLIO": {
+          "error_m": 0.05,
+          "runtime_ms": 12.71
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.09,
+          "runtime_ms": 12.31
+        }
+      }
+    },
+    {
+      "sequence": "hku3",
+      "metric": "E2E",
+      "average_batch_count": 5.11,
+      "split_voxel_ratio": 0.39,
+      "results": {
+        "DALIO": {
+          "error_m": 0.03,
+          "runtime_ms": 7.39
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.03,
+          "runtime_ms": 7.67
+        },
+        "DALIO_all_points": {
+          "error_m": 0.04,
+          "runtime_ms": 11.28
+        },
+        "FAST_LIO2": {
+          "error_m": 1.96,
+          "runtime_ms": 13.39
+        },
+        "FASTER_LIO": {
+          "error_m": 2.05,
+          "runtime_ms": 11.64
+        },
+        "VoxelMap": {
+          "error_m": 0.1,
+          "runtime_ms": 14.91
+        },
+        "DLIO": {
+          "error_m": 2.12,
+          "runtime_ms": 11.97
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 1.88,
+          "runtime_ms": 13.72
+        }
+      }
+    },
+    {
+      "sequence": "ust1",
+      "metric": "E2E",
+      "average_batch_count": 2.91,
+      "split_voxel_ratio": 0.33,
+      "results": {
+        "DALIO": {
+          "error_m": 0.65,
+          "runtime_ms": 9.12
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.91,
+          "runtime_ms": 9.55
+        },
+        "DALIO_all_points": {
+          "error_m": 0.93,
+          "runtime_ms": 15.52
+        },
+        "FAST_LIO2": {
+          "error_m": 3.38,
+          "runtime_ms": 16.78
+        },
+        "FASTER_LIO": {
+          "error_m": 3.87,
+          "runtime_ms": 14.73
+        },
+        "VoxelMap": {
+          "error_m": 4.91,
+          "runtime_ms": 24.21
+        },
+        "DLIO": {
+          "error_m": 3.96,
+          "runtime_ms": 15.1
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 3.52,
+          "runtime_ms": 17.2
+        }
+      }
+    },
+    {
+      "sequence": "ust2",
+      "metric": "E2E",
+      "average_batch_count": 2.55,
+      "split_voxel_ratio": 0.19,
+      "results": {
+        "DALIO": {
+          "error_m": 1.32,
+          "runtime_ms": 8.98
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.17,
+          "runtime_ms": 8.73
+        },
+        "DALIO_all_points": {
+          "error_m": 0.97,
+          "runtime_ms": 14.79
+        },
+        "FAST_LIO2": {
+          "error_m": 2.93,
+          "runtime_ms": 16.67
+        },
+        "FASTER_LIO": {
+          "error_m": 2.77,
+          "runtime_ms": 15.03
+        },
+        "VoxelMap": {
+          "error_m": 3.44,
+          "runtime_ms": 24.3
+        },
+        "DLIO": {
+          "error_m": 2.84,
+          "runtime_ms": 15.48
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 3.1,
+          "runtime_ms": 17.05
+        }
+      }
+    },
+    {
+      "sequence": "ust3",
+      "metric": "E2E",
+      "average_batch_count": 3.02,
+      "split_voxel_ratio": 0.27,
+      "results": {
+        "DALIO": {
+          "error_m": 0.04,
+          "runtime_ms": 8.08
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.05,
+          "runtime_ms": 8.41
+        },
+        "DALIO_all_points": {
+          "error_m": 0.02,
+          "runtime_ms": 13.59
+        },
+        "FAST_LIO2": {
+          "error_m": 0.03,
+          "runtime_ms": 15.25
+        },
+        "FASTER_LIO": {
+          "error_m": 0.04,
+          "runtime_ms": 12.02
+        },
+        "VoxelMap": {
+          "error_m": 0.04,
+          "runtime_ms": 24.6
+        },
+        "DLIO": {
+          "error_m": 0.05,
+          "runtime_ms": 12.36
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.04,
+          "runtime_ms": 15.82
+        }
+      }
+    },
+    {
+      "sequence": "m3i1",
+      "metric": "E2E",
+      "average_batch_count": 8.47,
+      "split_voxel_ratio": 0.3,
+      "results": {
+        "DALIO": {
+          "error_m": 0.04,
+          "runtime_ms": 6.72
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.56,
+          "runtime_ms": 6.93
+        },
+        "DALIO_all_points": {
+          "error_m": 0.54,
+          "runtime_ms": 8.6
+        },
+        "FAST_LIO2": {
+          "error_m": 1.03,
+          "runtime_ms": 11.01
+        },
+        "FASTER_LIO": {
+          "error_m": 0.98,
+          "runtime_ms": 8.89
+        },
+        "VoxelMap": {
+          "error_m": 3.75,
+          "runtime_ms": 13.31
+        },
+        "DLIO": {
+          "error_m": 1.04,
+          "runtime_ms": 10.11
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 1.08,
+          "runtime_ms": 12.44
+        }
+      }
+    },
+    {
+      "sequence": "m3i2",
+      "metric": "E2E",
+      "average_batch_count": 7.2,
+      "split_voxel_ratio": 0.32,
+      "results": {
+        "DALIO": {
+          "error_m": 0.45,
+          "runtime_ms": 5.49
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.86,
+          "runtime_ms": 5.36
+        },
+        "DALIO_all_points": {
+          "error_m": 0.45,
+          "runtime_ms": 8.55
+        },
+        "FAST_LIO2": {
+          "error_m": 3.43,
+          "runtime_ms": 10.84
+        },
+        "FASTER_LIO": {
+          "error_m": 5.53,
+          "runtime_ms": 9.29
+        },
+        "VoxelMap": null,
+        "DLIO": {
+          "error_m": 0.68,
+          "runtime_ms": 8.48
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 1.36,
+          "runtime_ms": 10.1
+        }
+      }
+    },
+    {
+      "sequence": "m3i3",
+      "metric": "E2E",
+      "average_batch_count": 3.16,
+      "split_voxel_ratio": 0.24,
+      "results": {
+        "DALIO": {
+          "error_m": 0.05,
+          "runtime_ms": 7.97
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.06,
+          "runtime_ms": 8.24
+        },
+        "DALIO_all_points": {
+          "error_m": 0.04,
+          "runtime_ms": 16.0
+        },
+        "FAST_LIO2": {
+          "error_m": 0.03,
+          "runtime_ms": 21.27
+        },
+        "FASTER_LIO": {
+          "error_m": 0.04,
+          "runtime_ms": 13.97
+        },
+        "VoxelMap": {
+          "error_m": 0.04,
+          "runtime_ms": 30.01
+        },
+        "DLIO": {
+          "error_m": 0.05,
+          "runtime_ms": 14.35
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.04,
+          "runtime_ms": 21.8
+        }
+      }
+    },
+    {
+      "sequence": "dege1",
+      "metric": "E2E",
+      "average_batch_count": 6.45,
+      "split_voxel_ratio": 0.38,
+      "results": {
+        "DALIO": {
+          "error_m": 1.01,
+          "runtime_ms": 8.24
+        },
+        "DALIO_no_suppression": {
+          "error_m": 1.58,
+          "runtime_ms": 8.0
+        },
+        "DALIO_all_points": {
+          "error_m": 7.35,
+          "runtime_ms": 10.44
+        },
+        "FAST_LIO2": {
+          "error_m": 3.13,
+          "runtime_ms": 18.14
+        },
+        "FASTER_LIO": {
+          "error_m": 2.28,
+          "runtime_ms": 9.36
+        },
+        "VoxelMap": {
+          "error_m": 12.85,
+          "runtime_ms": 24.21
+        },
+        "DLIO": {
+          "error_m": 7.41,
+          "runtime_ms": 10.62
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 7.02,
+          "runtime_ms": 19.12
+        }
+      }
+    },
+    {
+      "sequence": "dege2",
+      "metric": "E2E",
+      "average_batch_count": 7.15,
+      "split_voxel_ratio": 0.42,
+      "results": {
+        "DALIO": {
+          "error_m": 1.32,
+          "runtime_ms": 8.62
+        },
+        "DALIO_no_suppression": {
+          "error_m": 8.12,
+          "runtime_ms": 8.96
+        },
+        "DALIO_all_points": {
+          "error_m": 5.86,
+          "runtime_ms": 13.36
+        },
+        "FAST_LIO2": {
+          "error_m": 6.45,
+          "runtime_ms": 15.58
+        },
+        "FASTER_LIO": {
+          "error_m": 15.82,
+          "runtime_ms": 12.54
+        },
+        "VoxelMap": null,
+        "DLIO": {
+          "error_m": 5.9,
+          "runtime_ms": 15.82
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 6.58,
+          "runtime_ms": 16.38
+        }
+      }
+    },
+    {
+      "sequence": "self1",
+      "metric": "E2E",
+      "average_batch_count": 4.38,
+      "split_voxel_ratio": 0.26,
+      "results": {
+        "DALIO": {
+          "error_m": 0.06,
+          "runtime_ms": 9.96
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.09,
+          "runtime_ms": 9.72
+        },
+        "DALIO_all_points": {
+          "error_m": 0.08,
+          "runtime_ms": 18.36
+        },
+        "FAST_LIO2": {
+          "error_m": 0.11,
+          "runtime_ms": 19.22
+        },
+        "FASTER_LIO": {
+          "error_m": 0.07,
+          "runtime_ms": 15.98
+        },
+        "VoxelMap": {
+          "error_m": 0.09,
+          "runtime_ms": 21.74
+        },
+        "DLIO": {
+          "error_m": 0.08,
+          "runtime_ms": 16.16
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.12,
+          "runtime_ms": 19.72
+        }
+      }
+    },
+    {
+      "sequence": "self2",
+      "metric": "E2E",
+      "average_batch_count": 6.07,
+      "split_voxel_ratio": 0.49,
+      "results": {
+        "DALIO": {
+          "error_m": 0.04,
+          "runtime_ms": 11.76
+        },
+        "DALIO_no_suppression": {
+          "error_m": 2.62,
+          "runtime_ms": 12.23
+        },
+        "DALIO_all_points": {
+          "error_m": 0.16,
+          "runtime_ms": 23.94
+        },
+        "FAST_LIO2": {
+          "error_m": 9.51,
+          "runtime_ms": 25.14
+        },
+        "FASTER_LIO": null,
+        "VoxelMap": null,
+        "DLIO": null,
+        "DALI_SLAM_frontend": {
+          "error_m": 9.51,
+          "runtime_ms": 27.71
+        }
+      }
+    },
+    {
+      "sequence": "self3",
+      "metric": "E2E",
+      "average_batch_count": 4.41,
+      "split_voxel_ratio": 0.34,
+      "results": {
+        "DALIO": {
+          "error_m": 0.02,
+          "runtime_ms": 10.04
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.6,
+          "runtime_ms": 9.7
+        },
+        "DALIO_all_points": {
+          "error_m": 0.05,
+          "runtime_ms": 16.2
+        },
+        "FAST_LIO2": {
+          "error_m": 1.09,
+          "runtime_ms": 20.8
+        },
+        "FASTER_LIO": {
+          "error_m": 0.29,
+          "runtime_ms": 13.92
+        },
+        "VoxelMap": {
+          "error_m": 0.01,
+          "runtime_ms": 20.76
+        },
+        "DLIO": {
+          "error_m": 0.11,
+          "runtime_ms": 14.08
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 1.03,
+          "runtime_ms": 17.32
+        }
+      }
+    },
+    {
+      "sequence": "self4",
+      "metric": "E2E",
+      "average_batch_count": 3.83,
+      "split_voxel_ratio": 0.59,
+      "results": {
+        "DALIO": {
+          "error_m": 0.03,
+          "runtime_ms": 9.84
+        },
+        "DALIO_no_suppression": {
+          "error_m": 0.17,
+          "runtime_ms": 10.18
+        },
+        "DALIO_all_points": {
+          "error_m": 0.02,
+          "runtime_ms": 13.88
+        },
+        "FAST_LIO2": {
+          "error_m": 0.27,
+          "runtime_ms": 17.06
+        },
+        "FASTER_LIO": {
+          "error_m": 0.44,
+          "runtime_ms": 13.66
+        },
+        "VoxelMap": {
+          "error_m": 4.35,
+          "runtime_ms": 19.94
+        },
+        "DLIO": {
+          "error_m": 0.06,
+          "runtime_ms": 13.84
+        },
+        "DALI_SLAM_frontend": {
+          "error_m": 0.56,
+          "runtime_ms": 18.62
+        }
+      }
+    }
+  ],
+  "derived_statistics": {
+    "runtime_reduction_range_percent": [
+      27.472527472527474,
+      68.77358490566039
+    ],
+    "runtime_reduction_unweighted_mean_percent": 50.61252763654548,
+    "nclt2_runtime_reduction_percent": 68.77358490566039,
+    "rmse_dalio_vs_fastlio2": {
+      "lower": 5,
+      "equal": 0,
+      "higher": 3
+    },
+    "e2e_dalio_vs_fastlio2": {
+      "lower": 11,
+      "equal": 1,
+      "higher": 3
+    }
+  },
+  "verification": {
+    "method": "Transcribed from arXiv v2 Tables II–III and cross-checked against author page; arithmetic calculations only.",
+    "author_reported": true,
+    "independently_tested": false,
+    "checked_on": "2026-12-03"
+  }
+}

@@ -51,10 +51,14 @@ R4R 强调路线遵循，RxR 的语言及对齐注释扩展了任务难度。[2]
 
 将任务视作部分可观测决策：当前画面可能看不到目标，也不能证明经过了哪个相似门口。可以用历史状态近似保存任务进度与环境信息：
 
-```text
-h_t = Update(h_(t-1), observation_t, action_(t-1), instruction)
-a_t = Policy(h_t, instruction, available_actions_t)
-```
+$$
+\begin{aligned}
+h_t &= \operatorname{Update}(h_{t-1},o_t,a_{t-1},\ell),\\
+a_t &= \operatorname{Policy}(h_t,\ell,\mathcal{A}_t).
+\end{aligned}
+$$
+
+$h_t$ 为时刻 $t$ 的历史状态，$o_t$ 为当前观测，$a_t$ 为动作，$\ell$ 为语言指令，$\mathcal{A}_t$ 为当前可用动作集合。
 
 这是概念形式，不对应某个现成模型的训练代码。历史表示可以是循环状态、Transformer token、拓扑节点、语义地图或它们的组合。
 
@@ -70,10 +74,18 @@ VLMaps 将视觉语言特征融合到几何地图，并以语言检索空间目�
 
 对于 RGB-D 观测，像素到地图坐标的概念关系是：
 
-```text
-p_camera = depth(u,v) · inverse(K) · [u, v, 1]^T
-p_map = T_map_camera(timestamp) · p_camera
-```
+$$
+\mathbf{p}_c=D(u,v)\,\mathbf{K}^{-1}
+\begin{bmatrix}u\\v\\1\end{bmatrix}
+$$
+
+$$
+\begin{bmatrix}\mathbf{p}_m\\1\end{bmatrix}
+={}^{m}\mathbf{T}_{c}(t)
+\begin{bmatrix}\mathbf{p}_c\\1\end{bmatrix}
+$$
+
+这里 $(u,v)$ 是像素坐标，$D(u,v)$ 是沿光轴的深度，$\mathbf{K}$ 是相机内参矩阵；$\mathbf{p}_c$ 与 $\mathbf{p}_m$ 分别为相机和地图坐标中的三维点，${}^{m}\mathbf{T}_{c}(t)$ 是观测时刻的齐次变换。
 
 实际系统必须区分深度是沿光轴的深度还是距离，正确处理畸变、RGB/Depth 对齐、外参和时间戳。取检测框中心的单个深度值容易落到背景；更稳妥的候选方案是用分割区域的有效深度聚合，并对边缘、空洞和离群值降权。
 
@@ -194,12 +206,18 @@ Nav2 Collision Monitor 可以绕过规划器对传感器风险做减速或停止
 
 SPL 将任务成功与相对最短路径长度结合；nDTW 则用轨迹对齐刻画路径遵循。后者比较的是实际路径与参考路径，并不直接判断语言是否被正确理解。[18][19]
 
-```text
-SPL = (1/N) · Σ_i S_i · L*_i / max(L_i, L*_i)
-nDTW = exp( -DTW(reference_path, executed_path) / (len(reference_path) · d_threshold) )
-```
+$$
+\operatorname{SPL}
+=\frac{1}{N}\sum_{i=1}^{N}
+S_i\frac{L_i^{*}}{\max(L_i,L_i^{*})}
+$$
 
-这里 `L*_i` 是协议中的参考最短可行距离，`S_i` 是该任务定义的成功指示量；初始即在目标的退化情况应使用评测实现的约定。不要把存在绕路要求的语言路线机械当作最短路问题。
+$$
+\operatorname{nDTW}(R,Q)
+=\exp\!\left(-\frac{\operatorname{DTW}(R,Q)}{|R|\,d_{\mathrm{threshold}}}\right)
+$$
+
+这里 $N$ 是任务数，$L_i^{*}$ 是协议中的参考最短可行距离，$L_i$ 是实际路径长度，$S_i$ 是该任务定义的成功指示量；$R$、$Q$ 分别为参考和执行轨迹，$|R|$ 是参考轨迹的采样点数，$d_{\mathrm{threshold}}$ 是归一化使用的距离容差。初始即在目标的退化情况应使用评测实现的约定。不要把存在绕路要求的语言路线机械当作最短路问题。
 
 | 指标 | 回答的问题 | 必须附带的条件 |
 | --- | --- | --- |

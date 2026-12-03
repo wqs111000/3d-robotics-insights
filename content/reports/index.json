@@ -2,6 +2,54 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-dalio-degeneracy-aware-lio",
+      "slug": "dalio-degeneracy-aware-lio",
+      "title": "DALIO：退化感知激光惯性里程计深度解析",
+      "subtitle": "按需配准、可观测子空间与 MultiMap：方法、实验及复现边界",
+      "summary": "从局部几何约束、批次选择和观测投影推导 DALIO，核对完整 23 条序列、地图及抑制消融，并审视概率一致性、论文与公开源码差异、运行效率及可复现性。",
+      "category": "空间感知与 SLAM",
+      "topics": [
+        "LiDAR–IMU",
+        "退化与可观测性",
+        "按需计算",
+        "ESKF",
+        "MultiMap",
+        "实验评估",
+        "可复现性"
+      ],
+      "content_file": "dalio-degeneracy-aware-lio.md",
+      "sources_file": "dalio-degeneracy-aware-lio.sources.json",
+      "version": "1.0",
+      "series_number": 10,
+      "research_as_of": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "content_completed_at": "2026-12-03T16:03:08+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 4,
+      "reference_count": 14,
+      "evidence": "论文 v2、完整实验表与固定源码核对 · 作者结果未独立复现",
+      "provenance_note": "客观技术分析，无个人硬件定制内容。三幅原创机制示意、一幅依据作者数据重绘的统计图。未运行 DALIO、数据集回放或机器人实验；数学反例是解析分析。网页与 PDF 验证不属于算法实测。",
+      "related_items": [
+        "fast-livo2"
+      ],
+      "related_reports": [
+        "report-geometry-foundation-models-slam",
+        "report-dynamic-map-updates",
+        "report-scene-representation-semantic-memory"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-03",
+          "version": "1.0",
+          "note": "新增第10篇：14章、14组原始来源、4幅图。完整核对23序列，分析观测投影、噪声相关、地图版本差异与复现边界。"
+        }
+      ]
+    },
+    {
       "id": "report-real-to-sim-scene-construction",
       "slug": "real-to-sim-scene-construction",
       "title": "Real-to-Sim 场景构建",
@@ -260,7 +308,9 @@
       "series_number": 5,
       "last_revision_completed_at": "2026-12-01T00:13:12+08:00",
       "last_editorial_revision_on": "2026-12-01",
-      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。"
+      "research_scope_note": "原始资料基线仍为 2026-11-28；本次为 2026-12-01 编辑增补，未将旧来源全部改标为重新核查。",
+      "presentation_updated_on": "2026-12-03",
+      "presentation_note": "特征容量与计算量表达改为构建期数学排版，保留原资料截止日期和实测状态。"
     },
     {
       "id": "report-active-perception-exploration",
@@ -412,7 +462,9 @@
         "isaac-ros-nvblox",
         "isaac-sim-nav2",
         "arxiv-2611-05129"
-      ]
+      ],
+      "presentation_updated_on": "2026-12-03",
+      "presentation_note": "公式由文本代码块改为构建期数学排版，补充变量说明；原资料截止日期和实测状态不变。"
     },
     {
       "id": "report-mobile-manipulation",
@@ -455,7 +507,9 @@
         "isaac-ros-nvblox",
         "isaac-sim-nav2",
         "arxiv-2611-07417"
-      ]
+      ],
+      "presentation_updated_on": "2026-12-03",
+      "presentation_note": "公式由文本代码块改为构建期数学排版，补充变量说明；原资料截止日期和实测状态不变。"
     }
   ]
 }

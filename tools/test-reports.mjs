@@ -29,6 +29,39 @@ test('missing citation rejected',()=>assert.throws(()=>renderMarkdown('example [
 test('duplicate heading rejected',()=>assert.throws(()=>renderMarkdown('## A {#same}\n\n## B {#same}')));
 test('unfinished code rejected',()=>assert.throws(()=>renderMarkdown('```\ncode')));
 test('table column mismatch rejected',()=>assert.throws(()=>renderMarkdown('| a | b |\n| --- | --- |\n| c |')));
+test('display math is static HTML and accessible MathML',()=>{
+ const html=renderMarkdown('$$\n\\mathbf{H}=\\sum_{i=1}^{N}\\mathbf{J}_i^{\\mathsf T}\\mathbf{J}_i\n$$').html;
+ assert.match(html,/class="math-display"/);assert.match(html,/class="katex-html" aria-hidden="true"/);
+ assert.match(html,/<math xmlns="http:\/\/www.w3.org\/1998\/Math\/MathML"/);
+ assert.doesNotMatch(html,/<script/);
+});
+test('inline math survives bold and punctuation',()=>{
+ const html=renderMarkdown('误差为 **$r_i^2$**，且 \\(x \\leq y\\)。').html;
+ assert.equal((html.match(/class="math-inline"/g)||[]).length,2);
+ assert.match(html,/<strong><span class="math-inline"/);
+});
+test('code, links, currency and escaped dollars stay literal',()=>{
+ const html=renderMarkdown('成本 $5 和 $10；\\$20。`x=$HOME; [999]` [源 $x$](https://example.org/$x$)\n\n```text\n$fake$ [999]\n```').html;
+ assert.doesNotMatch(html,/class="katex/);assert.match(html,/成本 \$5 和 \$10；\$20/);
+ assert.match(html,/<code>x=\$HOME; \[999\]<\/code>/);
+ assert.match(html,/href="https:\/\/example.org\/\$x\$"/);
+});
+test('math brackets are not citation markers',()=>{
+ assert.match(renderMarkdown('$a[1]+b[2]$').html,/class="math-inline"/);
+});
+test('table pipes inside math and code stay in one cell',()=>{
+ const html=renderMarkdown('| 公式 | 代码 |\n| --- | --- |\n| $|x|$ | `a|b` |').html;
+ assert.equal((html.match(/<td>/g)||[]).length,2);assert.match(html,/class="math-inline"/);
+});
+test('unclosed display and invalid TeX reject the build',()=>{
+ assert.throws(()=>renderMarkdown('$$\nx^2'),/Unclosed display math/);
+ assert.throws(()=>renderMarkdown('$$\n\\notARealMathCommand{x}\n$$'),/Invalid math expression/);
+ assert.throws(()=>renderMarkdown('\\(x+1'),/Unclosed inline math/);
+});
+test('math cannot emit trusted HTML or links',()=>{
+ const html=renderMarkdown('$$\n\\href{javascript:alert(1)}{x}\n$$').html;
+ assert.doesNotMatch(html,/<a\b|<script\b|<img\b/);
+});
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'insights-report-'));
 try {
  fs.mkdirSync(path.join(dir,'content'),{recursive:true});
@@ -39,6 +72,16 @@ try {
  const fixture={site:{public_url:'https://wqs111000.github.io/3d-robotics-insights/'},items:[{id:'fast-livo2',name:'FAST-LIVO2',title:'原观察条目'}]};
  buildReports({rootDir:dir,siteData:fixture});
  const read=p=>fs.readFileSync(path.join(dir,'dist',p),'utf8');
+ test('math stylesheet and all fonts are local and complete',()=>{
+  const sheet=read('reports/katex/katex.min.css');
+  for(const url of sheet.matchAll(/url\(([^)]+)\)/g)){
+   const asset=url[1].replace(/["']/g,'');
+   assert.ok(asset.startsWith('fonts/'));
+   assert.ok(fs.existsSync(path.join(dir,'dist/reports/katex',asset)),asset);
+  }
+  assert.ok(read('reports/katex/LICENSE').includes('The MIT License'));
+  assert.ok(!fs.existsSync(path.join(dir,'dist/reports/katex/katex.mjs')));
+ });
  test('home data bytes preserved',()=>assert.ok(read('index.html').includes(originalData)));
  test('home navigation integrated',()=>assert.match(read('index.html'),/href="reports\/"/));
  for(const r of index.reports.filter(r=>r.publish_approved)){
@@ -56,6 +99,7 @@ try {
   test(`${r.slug}: Markdown exported`,()=>assert.ok(read(`reports/${r.slug}/report.md`).startsWith('# '+r.title)));
   test(`${r.slug}: canonical`,()=>assert.ok(page.includes(`https://wqs111000.github.io/3d-robotics-insights/reports/${r.slug}/`)));
   test(`${r.slug}: no external scripts/fonts`,()=>assert.doesNotMatch(page,/<(?:script|link)[^>]+(?:src|href)="https:[^"]+\.(?:js|css)/));
+  test(`${r.slug}: local math styles`,()=>assert.match(page,/href="\.\.\/\.\.\/reports\/katex\/katex.min.css"/));
  }
  test('related observations retained',()=>assert.match(read('reports/mobile-manipulation/index.html'),/\.\.\/\.\.\/#item\/fast-livo2/));
  buildReports({rootDir:dir,siteData:fixture});

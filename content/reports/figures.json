@@ -541,6 +541,72 @@
         "checked_on": "2026-12-02",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "dalio-degeneracy-aware-lio": [
+      {
+        "id": "dalio-computation-flow",
+        "section": "system-overview",
+        "title": "配准按需停止，地图仍接收整帧观测",
+        "alt": "DALIO 的批次选择、退化抑制、ESKF 更新与全帧地图观测流程",
+        "local_file": "content/reports/assets/dalio-computation-flow.png",
+        "vector_file": "content/reports/assets/dalio-computation-flow.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/dalio-computation-flow.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/#system-overview",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "退化抑制分支仅在所有批次处理后仍不足时触发。地图接收整帧观测，但仅按体素状态保存代表点。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-03",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "dalio-geometric-degeneracy",
+        "section": "degeneracy",
+        "title": "点的数量，不等于六个方向的信息量",
+        "alt": "走廊沿轴向位移、单平面面内平移及绕法线旋转的理想化弱约束方向",
+        "local_file": "content/reports/assets/dalio-geometric-degeneracy.png",
+        "vector_file": "content/reports/assets/dalio-geometric-degeneracy.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/dalio-geometric-degeneracy.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/#degeneracy",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "几何示意用于解释局部约束；真实场景中的端墙、拐角和额外物体可能补足约束，重复结构错配需另行分析。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-03",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "dalio-multimap",
+        "section": "multimap",
+        "title": "MultiMap：让复杂结构决定存储粒度",
+        "alt": "二维剖面展示平面体素的原始代表点和非平面体素递归细分",
+        "local_file": "content/reports/assets/dalio-multimap.png",
+        "vector_file": "content/reports/assets/dalio-multimap.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/dalio-multimap.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/#multimap",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "原始 anchor 保留局部几何；论文与公开模块的平面判据差异见正文。固定公开代码中，平面与最大深度节点停止继续插点，自适应分辨率并不自动提供持续刷新或占据语义。",
+        "rights_note": "本站原创概念图，非论文原图或实验结果。",
+        "checked_on": "2026-12-03",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "dalio-e2e-comparison",
+        "section": "accuracy",
+        "title": "返回起点误差：全部 15 个序列",
+        "alt": "DALIO 和 FAST-LIO2 在全部 15 个返回起点序列上的终点误差点图，使用对数横轴并列出原始米制数值",
+        "local_file": "content/reports/assets/dalio-e2e-comparison.png",
+        "vector_file": "content/reports/assets/dalio-e2e-comparison.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/dalio-e2e-comparison.png",
+        "source_page": "https://arxiv.org/html/2611.40511v2",
+        "credit": "Zhu et al., DALIO v2, Table III · 3D & Robotics Insights 重绘",
+        "credit_short": "Table III · 数据重绘",
+        "caption": "原表全部 15 个序列，未筛选表现更好的样本。横轴为对数刻度，右侧列出原始值；E2E 衡量首尾位置差，不能替代全轨迹 RMSE。",
+        "rights_note": "作者报告的数值按原表重绘；本站原创可视化，不复制论文图像；未独立复现。",
+        "checked_on": "2026-12-03",
+        "evidence_status": "author_reported_data_redrawn_not_independent_test"
+      }
     ]
   }
 }
