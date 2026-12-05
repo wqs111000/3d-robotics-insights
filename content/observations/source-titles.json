@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-11-28",
+  "title_checked_on": "2026-12-05",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -27,7 +27,11 @@
     "2611.34932": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
     "2611.31918": "HiGS: A Hierarchical Architecture for Fast Differentiable 3D Gaussian Splatting",
     "2611.34915": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
-    "2611.34849": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer"
+    "2611.34849": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+    "2612.06255": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
+    "2612.06201": "RealRecon: Learning 3D Reconstruction on Real-World Data",
+    "2612.05553": "World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds",
+    "2612.06124": "PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -69,6 +73,16 @@
     "https://real2simhub.github.io": {
       "title": "Real2SimHub",
       "kind": "项目主页"
+    },
+    "https://github.com/iit-DLSLab/CR-GS-SLAM": {
+      "title": "iit-DLSLab/CR-GS-SLAM",
+      "kind": "GitHub",
+      "title_source": "https://github.com/iit-DLSLab/CR-GS-SLAM"
+    },
+    "https://alexhf825.github.io/world-as-interface/": {
+      "title": "World as Interface · 3DWorld-Nav",
+      "kind": "项目页",
+      "title_source": "https://alexhf825.github.io/world-as-interface/"
     }
   }
 }

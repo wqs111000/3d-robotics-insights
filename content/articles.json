@@ -7,9 +7,9 @@
     "status": "published",
     "public_url": "https://wqs111000.github.io/3d-robotics-insights/",
     "published_at": "2026-11-01",
-    "last_content_update": "2026-11-28",
+    "last_content_update": "2026-12-05",
     "disclaimer": "内容先发布并持续检查；公开资料核对不等于本人逐条审阅或独立实测。",
-    "publication_note": "第007期内容已完成并授权发布；实际发布时间以本期 GitHub Pages 部署与公开核验为准，保留上期已验证部署记录。",
+    "publication_note": "第008期内容已完成并授权发布；实际发布时间以 GitHub Pages 部署和公开核验为准，保留此前已核验记录。",
     "published_at_note": "沿用现有两期记录的发布日期，非经核实的站点首次部署时间。",
     "last_verified_deployment": {
       "commit": "d86663b6cb2549e5cc7016f0782c2edfd7309907",
@@ -2254,30 +2254,332 @@
           ]
         }
       ]
+    },
+    {
+      "id": "issue-2026-12-05",
+      "number": "008",
+      "title": "008 · 让空间表达可校准、可操作、可验收",
+      "date": "2026-12-05",
+      "kind": "update",
+      "status": "pending_verification",
+      "published_at": null,
+      "description": "相关残差信息校准、真实扫描生成式重建、可交互空间记忆、可动仿真资产。",
+      "focus_title": "让空间表达可校准、可操作、可验收",
+      "focus_summary": "把估计可靠度、观测与补全边界、地图交互和仿真物理参数变成可单独验证的中间接口。",
+      "item_ids": [
+        "arxiv-2612-06255",
+        "arxiv-2612-06201",
+        "arxiv-2612-05553",
+        "arxiv-2612-06124"
+      ],
+      "snapshots": [
+        {
+          "id": "arxiv-2612-06255",
+          "topic": "slam",
+          "name": "CR-GS SLAM",
+          "title": "退化场景的定位：信息矩阵很强，不代表观测可信",
+          "event_date": "2026-12-03",
+          "summary": "从 Hessian 的名义约束强度转向考虑残差相关性的方向可靠度。",
+          "tags": [
+            "RGB-D",
+            "3DGS SLAM",
+            "退化",
+            "协方差"
+          ],
+          "facts": [
+            {
+              "text": "跟踪器联合 G-ICP、光度残差与恒速先验；按图像瓦片聚类残差，对可能过度自信的方向修正信息量，并通过运动一致性检查处理部分整帧错误。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "作者在 OpenLORIS 走廊报告 ATE RMSE 相比 GS-ICP SLAM 最多下降 69%，相比 Spectral GS-SLAM 最多下降 21%；笔记本 GPU 上报告 27 FPS。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "作者仓库 README 明确标注代码待发布。",
+              "source_ids": [
+                "code"
+              ]
+            }
+          ],
+          "judgment": "与单纯检查 Hessian 小特征值不同，这项工作提醒工程师还需警惕大量相关残差带来的虚假高置信度。优先研究信息校准模块，而非立即替换整套 SLAM。",
+          "limitations": "作者评测，非独立复现。没有回环，未建模几何与光度之间的共同误差；作者仓库当前为 README 和媒体，注明代码待发布。未核实运行许可及设备兼容。",
+          "experiment": "回放 OpenLORIS corridor，固定 GS-ICP 基线；先做瓦片相关性统计和合成共享偏差注入，再在代码可用时比较方向校准开关的 ATE、ANEES 与帧时。",
+          "watch": "代码发布、跨模态相关误差、回环及运动先验失效。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "作者论文 · arXiv",
+              "url": "https://arxiv.org/abs/2612.06255",
+              "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+              "checked_on": "2026-12-05",
+              "published_on": "2026-12-03"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库 · 代码待发布",
+              "url": "https://github.com/iit-DLSLab/CR-GS-SLAM",
+              "scope": "2026-12-05 README 与根目录；不声称代码已开源",
+              "checked_on": "2026-12-05"
+            }
+          ],
+          "order": 1,
+          "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+          "event_date_precision": "day",
+          "action": "研究与最小验证",
+          "first_added": "2026-12-05",
+          "checked_on": "2026-12-05",
+          "revision": 1,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-05"
+          ],
+          "change_kind": "new_paper",
+          "changes": [
+            {
+              "date": "2026-12-05",
+              "kind": "new_paper",
+              "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-06201",
+          "topic": "reconstruction",
+          "name": "RealRecon",
+          "title": "真实扫描训练生成式重建：补全几何不能当成测量真值",
+          "event_date": "2026-12-03",
+          "summary": "用合成数据训练的教师补全真实扫描，再用真实图像和补全结果训练场景重建学生。",
+          "tags": [
+            "生成式重建",
+            "真实数据",
+            "PBR",
+            "场景网格"
+          ],
+          "facts": [
+            {
+              "text": "训练流程先补全不完整的真实扫描，再用这些目标训练从已知相机位姿的图像生成场景几何的学生；纹理模型同时预测 PBR 材质与含原采集光照的 RGB 纹理。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "作者附录 D 表 10 报告单 H200、32 视图、25 个 ScanNet++ 场景，512 分辨率默认配置平均总耗时 25 分钟、峰值显存平均 47 GB；低显存配置为 28 分钟、23 GB。",
+              "source_ids": [
+                "paper"
+              ]
+            }
+          ],
+          "judgment": "适合离线场景构建研究。建议保留原始观测区、生成补全区与未知区的独立标记；将补全用于可视化，不直接赋予导航自由空间或碰撞真值。",
+          "limitations": "作者报告不是部署测量。真实扫描的大范围结构错误可能传递给学生，分块推理可能不一致，真实材质仍缺直接监督；未核实代码权重、许可及其他 GPU 的实际可用性。",
+          "experiment": "固定有参考扫描的室内房间与相机位姿，使用稀疏视图输入；模型可用后比较纯几何基线和生成重建，分别统计已观测与遮挡区域表面误差、门洞误封闭率及显存。",
+          "watch": "权重与许可证、分块接缝、遮挡区域的不确定性。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "作者论文 · arXiv",
+              "url": "https://arxiv.org/abs/2612.06201",
+              "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+              "checked_on": "2026-12-05",
+              "published_on": "2026-12-03"
+            }
+          ],
+          "order": 2,
+          "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+          "event_date_precision": "day",
+          "action": "研究与最小验证",
+          "first_added": "2026-12-05",
+          "checked_on": "2026-12-05",
+          "revision": 1,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-05"
+          ],
+          "change_kind": "new_paper",
+          "changes": [
+            {
+              "date": "2026-12-05",
+              "kind": "new_paper",
+              "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-05553",
+          "topic": "navigation",
+          "name": "3DWorld-Nav",
+          "title": "让导航智能体操作三维地图，而不只是读取第一视角",
+          "event_date": "2026-12-03",
+          "summary": "持久三维场景成为可交互的空间接口，智能体可调整虚拟视点并选取物理目的地。",
+          "tags": [
+            "ObjectNav",
+            "VLN",
+            "空间记忆",
+            "交互式地图"
+          ],
+          "facts": [
+            {
+              "text": "论文构建在线重建与可操作三维视图，让预训练智能体改变观察视点、从渲染视图选点，再由导航后端执行；不需要针对导航任务进行额外训练。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "作者在 HM3Dv2 的消融显示自由观察与持续空间表达对部分模型有收益，但对 Qwen3.8-27B，完整界面反而降低成功率；附录 E 的时延与成本统计仅采样成功回合，包含远程模型调用。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "项目页现有代码入口未开放。",
+              "source_ids": [
+                "project"
+              ]
+            }
+          ],
+          "judgment": "值得拆分研究的是空间记忆的交互接口，而不是直接照搬大模型。地图供高层观察和选点，实际可通行性应由局部几何与规划器判断。",
+          "limitations": "证据来自作者基准评测，不代表真实机器人闭环安全；项目页代码入口未开放。免任务训练不等于免推理成本，本轮没有调用任何付费模型。",
+          "experiment": "先不使用模型 API，在同一公开室内场景让固定脚本或人工分别通过第一视角、二维地图与可旋转三维视图选点，检查选点反投影、可达性及接口延迟；策略可用后再固定模型与预算测 SR/SPL。",
+          "watch": "可运行代码、端侧模型对照、位姿漂移及地图更新对选点的影响。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "作者论文 · arXiv",
+              "url": "https://arxiv.org/abs/2612.05553",
+              "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+              "checked_on": "2026-12-05",
+              "published_on": "2026-12-03"
+            },
+            {
+              "id": "project",
+              "label": "作者项目页",
+              "url": "https://alexhf825.github.io/world-as-interface/",
+              "scope": "方法演示；代码入口未开放，发布日期未单独确认",
+              "checked_on": "2026-12-05"
+            }
+          ],
+          "order": 3,
+          "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+          "event_date_precision": "day",
+          "action": "研究与最小验证",
+          "first_added": "2026-12-05",
+          "checked_on": "2026-12-05",
+          "revision": 1,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-05"
+          ],
+          "change_kind": "new_paper",
+          "changes": [
+            {
+              "date": "2026-12-05",
+              "kind": "new_paper",
+              "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-06124",
+          "topic": "simulation",
+          "name": "PlanSimArt",
+          "title": "从单图到可动仿真资产：先规划部件与关节，再生成几何",
+          "event_date": "2026-12-03",
+          "summary": "把可动物体的结构描述作为显式中间产物，连接图像理解、几何生成和运动学装配。",
+          "tags": [
+            "Real-to-Sim",
+            "URDF",
+            "MJCF",
+            "关节资产"
+          ],
+          "facts": [
+            {
+              "text": "多模态模型预测部件语义、三维布局、图像定位、关节和物理属性；几何解码器利用结构上下文与图像特征生成形状，装配结果可导出 URDF/MJCF。",
+              "source_ids": [
+                "paper"
+              ]
+            },
+            {
+              "text": "作者在 PhysXNet 和 PhysX-Mobility 共 1310 个物体上报告几何和部件布局优势，并称结构预测阶段相对对照快约 20 倍；并非端到端生成提速 20 倍。",
+              "source_ids": [
+                "paper"
+              ]
+            }
+          ],
+          "judgment": "结构计划是可审查的交付接口。建议在资产流水线中分别验收视觉几何、运动学约束和动力学参数；对质量、摩擦、关节阻尼等保留可调整范围。",
+          "limitations": "关节参数仅由单视图与训练标注推断，没有预测阶段的物理交互反馈；后续独立 OmniPart 模块限制总耗时。未核实代码权重可用性、许可及其他仿真器的导入效果。",
+          "experiment": "选择一个抽屉或单铰链门，在已有免费仿真环境中使用手工基线和生成资产（可获取时），对比关节轴、限位、碰撞穿透及固定动作下位移；实物测量另作为真值，不以渲染外观代替。",
+          "watch": "公开可执行资产、关节轴误差、质量和摩擦校准、端到端资源开销。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "作者论文 · arXiv",
+              "url": "https://arxiv.org/abs/2612.06124",
+              "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+              "checked_on": "2026-12-05",
+              "published_on": "2026-12-03"
+            }
+          ],
+          "order": 4,
+          "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+          "event_date_precision": "day",
+          "action": "研究与最小验证",
+          "first_added": "2026-12-05",
+          "checked_on": "2026-12-05",
+          "revision": 1,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-05"
+          ],
+          "change_kind": "new_paper",
+          "changes": [
+            {
+              "date": "2026-12-05",
+              "kind": "new_paper",
+              "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+            }
+          ]
+        }
+      ]
     }
   ],
   "topic_state": {
     "slam": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-11-28",
+      "last_successful_scan": "2026-12-05",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "reconstruction": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-11-28",
+      "last_successful_scan": "2026-12-05",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "navigation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-11-28",
+      "last_successful_scan": "2026-12-05",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "simulation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-11-28",
+      "last_successful_scan": "2026-12-05",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     }
@@ -4339,6 +4641,288 @@
           "note": "本期首次收录；公开资料核查及作者报告，非独立实测。"
         }
       ]
+    },
+    {
+      "id": "arxiv-2612-06255",
+      "topic": "slam",
+      "name": "CR-GS SLAM",
+      "title": "退化场景的定位：信息矩阵很强，不代表观测可信",
+      "event_date": "2026-12-03",
+      "summary": "从 Hessian 的名义约束强度转向考虑残差相关性的方向可靠度。",
+      "tags": [
+        "RGB-D",
+        "3DGS SLAM",
+        "退化",
+        "协方差"
+      ],
+      "facts": [
+        {
+          "text": "跟踪器联合 G-ICP、光度残差与恒速先验；按图像瓦片聚类残差，对可能过度自信的方向修正信息量，并通过运动一致性检查处理部分整帧错误。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者在 OpenLORIS 走廊报告 ATE RMSE 相比 GS-ICP SLAM 最多下降 69%，相比 Spectral GS-SLAM 最多下降 21%；笔记本 GPU 上报告 27 FPS。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者仓库 README 明确标注代码待发布。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "与单纯检查 Hessian 小特征值不同，这项工作提醒工程师还需警惕大量相关残差带来的虚假高置信度。优先研究信息校准模块，而非立即替换整套 SLAM。",
+      "limitations": "作者评测，非独立复现。没有回环，未建模几何与光度之间的共同误差；作者仓库当前为 README 和媒体，注明代码待发布。未核实运行许可及设备兼容。",
+      "experiment": "回放 OpenLORIS corridor，固定 GS-ICP 基线；先做瓦片相关性统计和合成共享偏差注入，再在代码可用时比较方向校准开关的 ATE、ANEES 与帧时。",
+      "watch": "代码发布、跨模态相关误差、回环及运动先验失效。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "作者论文 · arXiv",
+          "url": "https://arxiv.org/abs/2612.06255",
+          "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+          "checked_on": "2026-12-05",
+          "published_on": "2026-12-03"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库 · 代码待发布",
+          "url": "https://github.com/iit-DLSLab/CR-GS-SLAM",
+          "scope": "2026-12-05 README 与根目录；不声称代码已开源",
+          "checked_on": "2026-12-05"
+        }
+      ],
+      "order": 1,
+      "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+      "event_date_precision": "day",
+      "action": "研究与最小验证",
+      "first_added": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-05"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-12-05",
+          "kind": "new_paper",
+          "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-06201",
+      "topic": "reconstruction",
+      "name": "RealRecon",
+      "title": "真实扫描训练生成式重建：补全几何不能当成测量真值",
+      "event_date": "2026-12-03",
+      "summary": "用合成数据训练的教师补全真实扫描，再用真实图像和补全结果训练场景重建学生。",
+      "tags": [
+        "生成式重建",
+        "真实数据",
+        "PBR",
+        "场景网格"
+      ],
+      "facts": [
+        {
+          "text": "训练流程先补全不完整的真实扫描，再用这些目标训练从已知相机位姿的图像生成场景几何的学生；纹理模型同时预测 PBR 材质与含原采集光照的 RGB 纹理。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者附录 D 表 10 报告单 H200、32 视图、25 个 ScanNet++ 场景，512 分辨率默认配置平均总耗时 25 分钟、峰值显存平均 47 GB；低显存配置为 28 分钟、23 GB。",
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "judgment": "适合离线场景构建研究。建议保留原始观测区、生成补全区与未知区的独立标记；将补全用于可视化，不直接赋予导航自由空间或碰撞真值。",
+      "limitations": "作者报告不是部署测量。真实扫描的大范围结构错误可能传递给学生，分块推理可能不一致，真实材质仍缺直接监督；未核实代码权重、许可及其他 GPU 的实际可用性。",
+      "experiment": "固定有参考扫描的室内房间与相机位姿，使用稀疏视图输入；模型可用后比较纯几何基线和生成重建，分别统计已观测与遮挡区域表面误差、门洞误封闭率及显存。",
+      "watch": "权重与许可证、分块接缝、遮挡区域的不确定性。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "作者论文 · arXiv",
+          "url": "https://arxiv.org/abs/2612.06201",
+          "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+          "checked_on": "2026-12-05",
+          "published_on": "2026-12-03"
+        }
+      ],
+      "order": 2,
+      "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+      "event_date_precision": "day",
+      "action": "研究与最小验证",
+      "first_added": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-05"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-12-05",
+          "kind": "new_paper",
+          "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-05553",
+      "topic": "navigation",
+      "name": "3DWorld-Nav",
+      "title": "让导航智能体操作三维地图，而不只是读取第一视角",
+      "event_date": "2026-12-03",
+      "summary": "持久三维场景成为可交互的空间接口，智能体可调整虚拟视点并选取物理目的地。",
+      "tags": [
+        "ObjectNav",
+        "VLN",
+        "空间记忆",
+        "交互式地图"
+      ],
+      "facts": [
+        {
+          "text": "论文构建在线重建与可操作三维视图，让预训练智能体改变观察视点、从渲染视图选点，再由导航后端执行；不需要针对导航任务进行额外训练。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者在 HM3Dv2 的消融显示自由观察与持续空间表达对部分模型有收益，但对 Qwen3.8-27B，完整界面反而降低成功率；附录 E 的时延与成本统计仅采样成功回合，包含远程模型调用。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "项目页现有代码入口未开放。",
+          "source_ids": [
+            "project"
+          ]
+        }
+      ],
+      "judgment": "值得拆分研究的是空间记忆的交互接口，而不是直接照搬大模型。地图供高层观察和选点，实际可通行性应由局部几何与规划器判断。",
+      "limitations": "证据来自作者基准评测，不代表真实机器人闭环安全；项目页代码入口未开放。免任务训练不等于免推理成本，本轮没有调用任何付费模型。",
+      "experiment": "先不使用模型 API，在同一公开室内场景让固定脚本或人工分别通过第一视角、二维地图与可旋转三维视图选点，检查选点反投影、可达性及接口延迟；策略可用后再固定模型与预算测 SR/SPL。",
+      "watch": "可运行代码、端侧模型对照、位姿漂移及地图更新对选点的影响。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "作者论文 · arXiv",
+          "url": "https://arxiv.org/abs/2612.05553",
+          "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+          "checked_on": "2026-12-05",
+          "published_on": "2026-12-03"
+        },
+        {
+          "id": "project",
+          "label": "作者项目页",
+          "url": "https://alexhf825.github.io/world-as-interface/",
+          "scope": "方法演示；代码入口未开放，发布日期未单独确认",
+          "checked_on": "2026-12-05"
+        }
+      ],
+      "order": 3,
+      "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+      "event_date_precision": "day",
+      "action": "研究与最小验证",
+      "first_added": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-05"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-12-05",
+          "kind": "new_paper",
+          "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-06124",
+      "topic": "simulation",
+      "name": "PlanSimArt",
+      "title": "从单图到可动仿真资产：先规划部件与关节，再生成几何",
+      "event_date": "2026-12-03",
+      "summary": "把可动物体的结构描述作为显式中间产物，连接图像理解、几何生成和运动学装配。",
+      "tags": [
+        "Real-to-Sim",
+        "URDF",
+        "MJCF",
+        "关节资产"
+      ],
+      "facts": [
+        {
+          "text": "多模态模型预测部件语义、三维布局、图像定位、关节和物理属性；几何解码器利用结构上下文与图像特征生成形状，装配结果可导出 URDF/MJCF。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者在 PhysXNet 和 PhysX-Mobility 共 1310 个物体上报告几何和部件布局优势，并称结构预测阶段相对对照快约 20 倍；并非端到端生成提速 20 倍。",
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "judgment": "结构计划是可审查的交付接口。建议在资产流水线中分别验收视觉几何、运动学约束和动力学参数；对质量、摩擦、关节阻尼等保留可调整范围。",
+      "limitations": "关节参数仅由单视图与训练标注推断，没有预测阶段的物理交互反馈；后续独立 OmniPart 模块限制总耗时。未核实代码权重可用性、许可及其他仿真器的导入效果。",
+      "experiment": "选择一个抽屉或单铰链门，在已有免费仿真环境中使用手工基线和生成资产（可获取时），对比关节轴、限位、碰撞穿透及固定动作下位移；实物测量另作为真值，不以渲染外观代替。",
+      "watch": "公开可执行资产、关节轴误差、质量和摩擦校准、端到端资源开销。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "作者论文 · arXiv",
+          "url": "https://arxiv.org/abs/2612.06124",
+          "scope": "v1 提交日期、HTML 正文方法与实验、局限；作者报告",
+          "checked_on": "2026-12-05",
+          "published_on": "2026-12-03"
+        }
+      ],
+      "order": 4,
+      "date_label": "arXiv v1 提交（UTC；12月4日列表公告）",
+      "event_date_precision": "day",
+      "action": "研究与最小验证",
+      "first_added": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "revision": 1,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-05"
+      ],
+      "change_kind": "new_paper",
+      "changes": [
+        {
+          "date": "2026-12-05",
+          "kind": "new_paper",
+          "note": "首次收录；核对论文 v1 与可见公开资料，实验为建议，未独立复现。"
+        }
+      ]
     }
   ],
   "update_log": [
@@ -4357,6 +4941,19 @@
       "verified_commit": "9210d174eea243b1cbf2c96ffe04a3a315e5ddf4",
       "verified_at": "2026-11-14T10:07:54+08:00",
       "notes": "新增5条并保留原16条；21篇独立技术观察详情页含原创机制示意；公开来源复核，未实测。"
+    },
+    {
+      "date": "2026-12-05",
+      "issue_id": "issue-2026-12-05",
+      "kind": "content_prepared",
+      "added_item_ids": [
+        "arxiv-2612-06255",
+        "arxiv-2612-06201",
+        "arxiv-2612-05553",
+        "arxiv-2612-06124"
+      ],
+      "source_checked_on": "2026-12-05",
+      "notes": "对照原有30条及7期历史，新增4篇12月3日提交、12月4日公告的预印本；四专题选择性检查，非全量提交审计；未实测，部署待核验。"
     }
   ]
 }
