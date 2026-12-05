@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [NVIDIA SimReady Central 与仿真资产验证](https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/)
 - [DALIO：退化感知激光惯性里程计深度解析](https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/)
 - [移动操作：从导航到抓放](https://wqs111000.github.io/3d-robotics-insights/reports/mobile-manipulation/)
 - [视觉语言导航（VLN）](https://wqs111000.github.io/3d-robotics-insights/reports/vision-language-navigation/)

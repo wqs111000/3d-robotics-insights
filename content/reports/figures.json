@@ -607,6 +607,40 @@
         "checked_on": "2026-12-03",
         "evidence_status": "author_reported_data_redrawn_not_independent_test"
       }
+    ],
+    "nvidia-simready-central": [
+      {
+        "id": "simready-registry-and-package",
+        "section": "registry",
+        "title": "中央索引如何指向一份可复现的资产",
+        "alt": "从公开搜索定位到中央登记，再到发布者数据集中固定提交里的包定义、USD 文件和验证记录",
+        "local_file": "content/reports/assets/simready-registry-and-package.png",
+        "vector_file": "content/reports/assets/simready-registry-and-package.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/simready-registry-and-package.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/#registry",
+        "credit": "3D & Robotics Insights · 原创图示",
+        "credit_short": "本站原创",
+        "caption": "登记链接锁定发布者数据集的一次提交。包定义、资产入口和验证文件各有不同用途。",
+        "rights_note": "本站原创示意，未使用第三方图像或实验测量数据。",
+        "checked_on": "2026-12-05",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "simready-pallet-collision",
+        "section": "collision",
+        "title": "托盘叉孔能否通行取决于碰撞几何",
+        "alt": "托盘的可见几何保留两个叉孔，整体碰撞盒将其封住，分件代理保留通道",
+        "local_file": "content/reports/assets/simready-pallet-collision.png",
+        "vector_file": "content/reports/assets/simready-pallet-collision.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/simready-pallet-collision.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/#collision",
+        "credit": "3D & Robotics Insights · 原创图示",
+        "credit_short": "本站原创",
+        "caption": "图中三种表示对应同一理想化托盘。把通道留在碰撞模型里，仿真器才有机会判断货叉是否能插入。",
+        "rights_note": "本站原创示意，未使用第三方图像或实验测量数据。",
+        "checked_on": "2026-12-05",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
     ]
   }
 }

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "report_id": "report-nvidia-simready-central",
+  "title": "NVIDIA SimReady Central 与仿真资产验证",
+  "research_checked_on": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "simready-1",
+      "title": "NVIDIA 发布公告（2026-10-21）",
+      "url": "https://huggingface.co/blog/nvidia/simready-central-assets-robotics-ai-factories",
+      "note": "发布时的规模和设备类型",
+      "type": "announcement",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 2,
+      "id": "simready-2",
+      "title": "NVIDIA｜SimReady Central Library",
+      "url": "https://docs.omniverse.nvidia.com/simready/latest/simready-central.html",
+      "note": "平台职责、发布流程、分发渠道与许可",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 3,
+      "id": "simready-3",
+      "title": "NVIDIA｜中央数据集说明",
+      "url": "https://huggingface.co/datasets/nvidia/simready-central-library/blob/main/README.md",
+      "note": "Alpha 状态、贡献资格与固定提交的登记格式",
+      "type": "dataset_card",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 4,
+      "id": "simready-4",
+      "title": "NVIDIA｜资产搜索、下载及 API",
+      "url": "https://huggingface.co/spaces/nvidia/simready-central/blob/main/README.md",
+      "note": "公开端点、查询参数、相关性分数和文件路径",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 5,
+      "id": "simready-5",
+      "title": "SimReady Foundation｜Asset Profiles",
+      "url": "https://nvidia.github.io/simready-foundation/latest/profiles/profiles.html",
+      "note": "按版本区分用途、必需和可选能力",
+      "type": "specification",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 6,
+      "id": "simready-6",
+      "title": "SimReady Foundation｜Robotics-Prop 制作指南",
+      "url": "https://nvidia.github.io/simready-foundation/latest/profiles/robotics-prop.html",
+      "note": "道具规范、坐标单位、刚体规则与材质变化",
+      "type": "specification",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 7,
+      "id": "simready-7",
+      "title": "OpenUSD 25.11｜USD Physics Schema",
+      "url": "https://openusd.org/25.11/api/usd_physics_page_front.html",
+      "note": "刚体、碰撞代理、关节及物理材质",
+      "type": "specification",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 8,
+      "id": "simready-8",
+      "title": "OpenUSD｜UsdPhysicsMassAPI",
+      "url": "https://openusd.org/release/api/class_usd_physics_mass_a_p_i.html",
+      "note": "质量、密度、惯量和显式属性优先级",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 9,
+      "id": "simready-9",
+      "title": "NVIDIA｜Instance a SimReady Asset",
+      "url": "https://docs.omniverse.nvidia.com/simready/latest/instance-a-simready-asset.html",
+      "note": "引用、实例覆盖和 payload",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 10,
+      "id": "simready-10",
+      "title": "NVIDIA｜Validate SimReady Assets with Schemas",
+      "url": "https://docs.omniverse.nvidia.com/simready/latest/simready-schema-validation.html",
+      "note": "静态检查与行为测试的证据范围",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 11,
+      "id": "simready-11",
+      "title": "SimReady Foundation｜FET003 Physics",
+      "url": "https://nvidia.github.io/simready-foundation/latest/guides/evaluate/tests/fet003-physics.html",
+      "note": "掉落、地面稳定和斜面测试",
+      "type": "test_specification",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 12,
+      "id": "simready-12",
+      "title": "SimReady Foundation｜FET005 Grasp",
+      "url": "https://nvidia.github.io/simready-foundation/latest/guides/evaluate/tests/fet005-grasp.html",
+      "note": "标准夹具、抓取点及通过条件",
+      "type": "test_specification",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 13,
+      "id": "simready-13",
+      "title": "NVIDIA-Omniverse｜固定版本的中央登记目录",
+      "url": "https://github.com/NVIDIA-Omniverse/simready-central/tree/7e46ea54eda4a8b5153f2dc9d46574722aa24d41/submissions",
+      "note": "7e46ea54 下的命名空间、数据集与包链接；含 Robotiq-Official 登记",
+      "type": "registry_snapshot",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 14,
+      "id": "simready-14",
+      "title": "Robotiq｜2F-85 完整发布修订",
+      "url": "https://huggingface.co/datasets/Robotiq-Official/simready-assets/commit/3c296ea93075d743e8ef9a0324d374b639d28123",
+      "note": "供应商版本、改动清单及对应 USD 文件",
+      "type": "dataset_revision",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 15,
+      "id": "simready-15",
+      "title": "Robotiq｜2F-85 的包定义",
+      "url": "https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/3c296ea93075d743e8ef9a0324d374b639d28123/Robotiq_2F_85/com.nvidia.simready.packaging.json",
+      "note": "包 ID、许可、元数据清单与哈希",
+      "type": "asset_manifest",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 16,
+      "id": "simready-16",
+      "title": "Robotiq｜2F-85 的静态验证结果",
+      "url": "https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/3c296ea93075d743e8ef9a0324d374b639d28123/Robotiq_2F_85/.metadata/Robotiq_2F_85_validation.json",
+      "note": "Robot-Gripper 版本和 Feature 汇总状态",
+      "type": "validation_evidence",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 17,
+      "id": "simready-17",
+      "title": "Robotiq｜2F-85 的运行时测试结果",
+      "url": "https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/3c296ea93075d743e8ef9a0324d374b639d28123/Robotiq_2F_85/.metadata/Robotiq_2F_85_benchmark.json",
+      "note": "逐项引擎、版本、载荷、观测量、跳过与失败记录",
+      "type": "runtime_evidence",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 18,
+      "id": "simready-18",
+      "title": "NVIDIA｜Make a SimReady Asset",
+      "url": "https://docs.omniverse.nvidia.com/simready/latest/make-a-simready-asset.html",
+      "note": "机器人与设施设备的制作、验证和适配流程",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 19,
+      "id": "simready-19",
+      "title": "NVIDIA｜5 Steps to Create SimReady Assets for Robotics with Frontier AI Models",
+      "url": "https://developer.nvidia.com/blog/5-steps-to-create-simready-assets-for-robotics-with-frontier-ai-models/",
+      "note": "ABB YuMi 制作示范、输入假设、四次仿真抓放",
+      "type": "engineering_case",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 20,
+      "id": "simready-20",
+      "title": "Creative Commons｜Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "署名、修改说明及许可链接要求",
+      "type": "license",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 21,
+      "id": "simready-21",
+      "title": "NVIDIA｜Developing an AI Factory Digital Twin with an Agent-Assisted Workflow",
+      "url": "https://developer.nvidia.com/blog/developing-an-ai-factory-digital-twin-with-an-agent-assisted-workflow/",
+      "note": "固定供电预算下的设计问题、数据与求解器分工",
+      "type": "engineering_case",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 22,
+      "id": "simready-22",
+      "title": "SimReady Foundation｜PyPI Packages",
+      "url": "https://nvidia.github.io/simready-foundation/latest/guides/foundation_pypi.html",
+      "note": "规则包与 Profile 静态验证命令",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    },
+    {
+      "reference_number": 23,
+      "id": "simready-23",
+      "title": "SimReady Foundation｜Reading Evaluate Reports",
+      "url": "https://nvidia.github.io/simready-foundation/latest/guides/evaluate/reading-reports.html",
+      "note": "按测试与运行时解释状态和观测量",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-05"
+    }
+  ],
+  "registry_snapshot": {
+    "revision": "7e46ea54eda4a8b5153f2dc9d46574722aa24d41",
+    "namespaces": 28,
+    "dataset_lists": 34,
+    "unique_revision_pinned_package_urls": 5041,
+    "unique_dataset_directory_pairs": 4949
+  },
+  "inspection": {
+    "publisher": "Robotiq-Official",
+    "dataset": "simready-assets",
+    "revision": "3c296ea93075d743e8ef9a0324d374b639d28123",
+    "package": "Robotiq_2F_85",
+    "package_manifest": "https://huggingface.co/datasets/Robotiq-Official/simready-assets/blob/3c296ea93075d743e8ef9a0324d374b639d28123/Robotiq_2F_85/com.nvidia.simready.packaging.json",
+    "bom_entries_verified": 35,
+    "bom_total_bytes": 4996958,
+    "openusd_version": "26.11",
+    "default_prim": "/Robotiq_2F_85",
+    "composed_prims": 122,
+    "dependency_usd_layers": 29,
+    "unresolved_dependencies": [],
+    "queried_search_endpoint": true,
+    "supplier_benchmark_recounted": true,
+    "physics_rerun": false,
+    "hardware_test": false
+  }
+}

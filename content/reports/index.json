@@ -2,6 +2,53 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-nvidia-simready-central",
+      "slug": "nvidia-simready-central",
+      "title": "NVIDIA SimReady Central 与仿真资产验证",
+      "subtitle": "从 OpenUSD 资产包到抓取测试，逐项核查 Robotiq 2F-85",
+      "summary": "检索 5,041 条固定版本的包登记，拆开一个 Robotiq 2F-85 夹爪，复核文件与场景依赖，对照同一方块在两种运行时下的抓取测试结果。",
+      "category": "仿真与 Sim-to-Real",
+      "topics": [
+        "SimReady Central",
+        "OpenUSD",
+        "SimReady Foundation",
+        "Robotiq 2F-85",
+        "Isaac Sim",
+        "接触与抓取",
+        "工业数字孪生"
+      ],
+      "content_file": "nvidia-simready-central.md",
+      "sources_file": "nvidia-simready-central.sources.json",
+      "version": "1.0",
+      "series_number": 11,
+      "research_as_of": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "content_completed_at": "2026-12-05T08:46:00+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 2,
+      "reference_count": 23,
+      "evidence": "官方规范、索引清点、OpenUSD 加载核查与供应商测试记录",
+      "provenance_note": "本站独立核对固定索引、35 个 BOM 文件与 OpenUSD 场景依赖，并重新统计供应商运行记录。两幅图为原创示意。物理仿真和实机测试未重跑。",
+      "related_items": [
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-real-to-sim-scene-construction",
+        "report-mobile-manipulation"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-05",
+          "version": "1.0",
+          "note": "新增第 11 篇深度报告。以 Robotiq 2F-85 为例解读用途规范、资产版本和运行时测试，附两幅原创示意。"
+        }
+      ]
+    },
+    {
       "id": "report-dalio-degeneracy-aware-lio",
       "slug": "dalio-degeneracy-aware-lio",
       "title": "DALIO：退化感知激光惯性里程计深度解析",
