@@ -641,6 +641,59 @@
         "checked_on": "2026-12-05",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "interactive-navigation": [
+      {
+        "id": "interactive-navigation-box-routes",
+        "section": "box-case",
+        "title": "同一地图上的绕行与移箱",
+        "alt": "同一走廊的上下两幅俯视图。上图让箱子留在原处并走旁路，下图把箱子移入侧边暂放区后沿直行通道行驶。",
+        "local_file": "content/reports/assets/interactive-navigation-box-routes.png",
+        "vector_file": "content/reports/assets/interactive-navigation-box-routes.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/interactive-navigation-box-routes.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/#box-case",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "上图保留障碍物并经过旁路。下图还需检查暂放空间、物体移动路径和移箱后整车能否通过。图中尺度仅作示意。",
+        "rights_note": "本站原创几何示意图。",
+        "checked_on": "2026-12-08",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "interactive-navigation-door-sweep",
+        "section": "door-case",
+        "title": "推门、拉门与车尾越线",
+        "alt": "推门时扇形扫过远侧空间，拉门时扫过来车一侧。下图比较车头已过但车尾仍在门内、整车外廓已越过门槛的两个时刻。",
+        "local_file": "content/reports/assets/interactive-navigation-door-sweep.png",
+        "vector_file": "content/reports/assets/interactive-navigation-door-sweep.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/interactive-navigation-door-sweep.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/#door-case",
+        "credit": "3D & Robotics Insights · 编辑示意",
+        "credit_short": "编辑示意",
+        "caption": "斜线区为门扇的扫掠范围，绿色轮廓为机身，橙色短线为车尾。最后一个轮廓点越过门槛后，还应确认门扇回弹与末端工具的净空。",
+        "rights_note": "本站原创几何示意图。",
+        "checked_on": "2026-12-08",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "interactive-navigation-real-trials",
+        "section": "evidence",
+        "title": "两项实机研究中的成功次数",
+        "alt": "MessyNav 和三种对照分别在十五个场景中成功十、六、四、二次。另一项研究在同一扇门上推拉各二十次，四十次都打开门，三十八次整机通过。",
+        "local_file": "content/reports/assets/interactive-navigation-real-trials.png",
+        "vector_file": "content/reports/assets/interactive-navigation-real-trials.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/interactive-navigation-real-trials.png",
+        "source_page": "https://arxiv.org/abs/2611.07417",
+        "credit": "Llontop et al., MessyNav, Table 2；Zhang et al., Learning to Open and Traverse Doors with a Legged Manipulator · 3D & Robotics Insights 数据重绘",
+        "credit_short": "作者数据重绘",
+        "caption": "上图按 MessyNav 表 2 的实机成功次数重绘。下图汇总足式移动操作开门研究在同一扇带弹簧门上的推门与拉门试验，两次卡门框均发生在推门通过阶段。",
+        "rights_note": "根据两篇论文报告的数字自行绘制，图像和排版为本站原创。",
+        "checked_on": "2026-12-08",
+        "evidence_status": "author_reported_data_redrawn_not_independent_test",
+        "additional_source_pages": [
+          "https://proceedings.mlr.press/v270/zhang25g.html"
+        ]
+      }
     ]
   }
 }

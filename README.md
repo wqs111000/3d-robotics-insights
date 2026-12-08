@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [交互式导航中的绕行、移障与开门](https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/)
 - [NVIDIA SimReady Central 与仿真资产验证](https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/)
 - [DALIO：退化感知激光惯性里程计深度解析](https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/)
 - [移动操作：从导航到抓放](https://wqs111000.github.io/3d-robotics-insights/reports/mobile-manipulation/)

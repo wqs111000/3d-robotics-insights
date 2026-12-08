@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "report_id": "report-interactive-navigation",
+  "title": "交互式导航中的绕行、移障与开门",
+  "research_checked_on": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "interactive-nav-1",
+      "title": "Stilman 与 Kuffner｜Navigation Among Movable Obstacles: Real-Time Reasoning in Complex Environments",
+      "url": "https://publications.ri.cmu.edu/navigation-among-movable-obstacles-real-time-reasoning-in-complex-environments-2",
+      "note": "2005 年期刊版。自由空间连通性、操作序列和问题子类。",
+      "type": "journal_article",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 2,
+      "id": "interactive-nav-2",
+      "title": "Armleder 等｜Tactile-Based Negotiation of Unknown Objects during Navigation in Unstructured Environments with Movable Obstacles",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202300621",
+      "note": "触觉判断与移动障碍。表 2 给出同场景实机与仿真的分阶段耗时。",
+      "type": "journal_article",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 3,
+      "id": "interactive-nav-3",
+      "title": "Garrett 等｜PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning",
+      "url": "https://arxiv.org/abs/1802.08705",
+      "note": "ICAPS 2020。符号动作与几何、运动约束采样。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 4,
+      "id": "interactive-nav-4",
+      "title": "Xia 等｜Interactive Gibson Benchmark (iGibson 0.5)",
+      "url": "https://arxiv.org/pdf/1910.14442",
+      "note": "可交互环境、路径效率与用力效率的原始定义和训练对照。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 5,
+      "id": "interactive-nav-5",
+      "title": "Stanford Vision and Learning Lab｜iGibson Challenge 2021",
+      "url": "https://svl.stanford.edu/igibson/challenge2021.html",
+      "note": "互动导航赛道的任务和评分，与社会导航赛道的区别。",
+      "type": "benchmark",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 6,
+      "id": "interactive-nav-6",
+      "title": "Llontop 等｜MessyNav: Zero-Shot Navigation via Manipulation in Messy Environments",
+      "url": "https://arxiv.org/abs/2611.07417",
+      "note": "物体可供性推理、动作原语与零样本任务规划。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 7,
+      "id": "interactive-nav-7",
+      "title": "MessyNav 作者项目页｜方法、数据与结果表",
+      "url": "https://messynav.github.io/",
+      "note": "对照四种方法的实机分母、离线完美执行假设和夜间子集。",
+      "type": "project_page",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 8,
+      "id": "interactive-nav-8",
+      "title": "Zhong 等｜Bench-Push: Benchmarking Pushing-based Navigation and Manipulation Tasks for Mobile Robots",
+      "url": "https://arxiv.org/html/2512.11736v1",
+      "note": "固定论文版。任务与计分、真机顶视定位条件、每个配置的回合数。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 9,
+      "id": "interactive-nav-9",
+      "title": "Zhang 等｜Learning to Open and Traverse Doors with a Legged Manipulator",
+      "url": "https://proceedings.mlr.press/v270/zhang25g.html",
+      "note": "会议论文与全文。推拉门、教师与学生训练、实验装置及 40 次重复试验。",
+      "type": "conference_paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 10,
+      "id": "interactive-nav-10",
+      "title": "Rosenthal 与 Veloso｜Mobile Robot Planning to Seek Help with Spatially-Situated Tasks",
+      "url": "https://cdn.aaai.org/ojs/8386/8386-13-11914-1-2-20201228.pdf",
+      "note": "AAAI 2012。求助策略、电梯协助及现场行为观察。",
+      "type": "conference_paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 11,
+      "id": "interactive-nav-11",
+      "title": "Open-RMF｜Programming Multiple Robots with ROS 2",
+      "url": "https://osrf.github.io/ros2multirobotbook/print.html#doors",
+      "note": "Doors 与 Lifts 集成章节，门与电梯的请求和状态接口。",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 12,
+      "id": "interactive-nav-12",
+      "title": "Nav2｜Behavior-Tree Navigator",
+      "url": "https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/",
+      "note": "导航任务接口、行为树组织方式与扩展点。",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 13,
+      "id": "interactive-nav-13",
+      "title": "Nav2｜Collision Monitor Node",
+      "url": "https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/",
+      "note": "传感器监控、运动干预和软件安全能力边界。",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 14,
+      "id": "interactive-nav-14",
+      "title": "MoveIt 2｜Pick and Place with MoveIt Task Constructor",
+      "url": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html",
+      "note": "阶段式规划、夹爪与物体接触、附着及释放。",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 15,
+      "id": "interactive-nav-15",
+      "title": "Nav2 Jazzy｜Obstacle Layer Parameters",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/obstacle/",
+      "note": "指定观测源的标记、射线清除和图层合并。",
+      "type": "official_documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 16,
+      "id": "interactive-nav-16",
+      "title": "Interactive Navigation Beyond Reachability: Benchmark and Agentic Framework",
+      "url": "https://arxiv.org/html/2610.17089v1",
+      "note": "MultINav-Bench 冻结评测，表 3 的总体对照、表 4 的子集消融与受限真值输入。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "reference_number": 17,
+      "id": "interactive-nav-17",
+      "title": "Bench-Push｜作者开源基准与运行说明",
+      "url": "https://github.com/IvanIZ/BenchPush",
+      "note": "复核任务、基线、执行和评测入口。",
+      "type": "software_repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-08"
+    }
+  ]
+}

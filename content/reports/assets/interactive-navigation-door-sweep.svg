@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="856" viewBox="0 0 800 856">
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(30)"><rect width="12" height="12" fill="#fbebd5"/><path d="M0 0V12" stroke="#e4bd85" stroke-width="2"/></pattern></defs>
+<rect width="800" height="856" fill="#fcfcf8"/>
+<g font-family="Noto Sans CJK SC, sans-serif">
+<text x="35" y="62" font-size="43" font-weight="700" fill="#18362f" text-anchor="start">门扇打开之后，车尾还要过线</text>
+<text x="37" y="105" font-size="24" font-weight="400" fill="#425e54" text-anchor="start">俯视图。两台车都从图下方向上接近门口。</text>
+<text x="37" y="167" font-size="31" font-weight="700" fill="#096e5b" text-anchor="start">推门</text>
+<text x="39" y="205" font-size="22" font-weight="400" fill="#18362f" text-anchor="start">扇形扫过门后空间</text>
+<text x="424" y="167" font-size="31" font-weight="700" fill="#096e5b" text-anchor="start">拉门</text>
+<text x="426" y="205" font-size="22" font-weight="400" fill="#18362f" text-anchor="start">门前要留退让空间</text>
+<line x1="399" y1="140" x2="399" y2="548" stroke="#d8dfd8" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<g transform="translate(36,222)">
+<path d="M80 153 H215 A135 135 0 0 0 80 18 Z" fill="url(#hatch)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="10" y1="153" x2="80" y2="153" stroke="#596a62" stroke-width="10" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="215" y1="153" x2="338" y2="153" stroke="#596a62" stroke-width="10" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="80" y1="153" x2="215" y2="153" stroke="#a5521c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M215 153 A135 135 0 0 0 80 18" fill="none" stroke="#a5521c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<line x1="80" y1="153" x2="80" y2="18" stroke="#a5521c" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="80" cy="153" r="7" fill="#fcfcf8" stroke="#a5521c" stroke-width="4"/>
+<path d="M151 257 V206" fill="none" stroke="#096e5b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M151.0 195.0 L158.9 210.0 L143.1 210.0 Z" fill="#096e5b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="123.5" y="233.0" width="55" height="66" rx="5" fill="#c5e8d8" stroke="#096e5b" stroke-width="3" stroke-dasharray="none"/>
+<path d="M140 258 L151 244 L162 258" fill="none" stroke="#096e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="165" y1="30" x2="88" y2="30" stroke="#a5521c" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="173" y="38" font-size="20" font-weight="500" fill="#a5521c" text-anchor="start">开启门扇</text>
+</g>
+<g transform="translate(426,222)">
+<path d="M80 153 H215 A135 135 0 0 1 80 288 Z" fill="url(#hatch)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="10" y1="153" x2="80" y2="153" stroke="#596a62" stroke-width="10" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="215" y1="153" x2="338" y2="153" stroke="#596a62" stroke-width="10" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="80" y1="153" x2="215" y2="153" stroke="#a5521c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M215 153 A135 135 0 0 1 80 288" fill="none" stroke="#a5521c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<line x1="80" y1="153" x2="80" y2="288" stroke="#a5521c" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="80" cy="153" r="7" fill="#fcfcf8" stroke="#a5521c" stroke-width="4"/>
+<rect x="148.5" y="240.0" width="55" height="66" rx="5" fill="#c5e8d8" stroke="#096e5b" stroke-width="3" stroke-dasharray="none"/>
+<path d="M165 265 L176 251 L187 265" fill="none" stroke="#096e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M203 273 Q242 285 273 258" fill="none" stroke="#096e5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M276.0 255.0 L271.7 269.1 L261.9 259.3 Z" fill="#096e5b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="315" font-size="20" font-weight="500" fill="#096e5b" text-anchor="start">退让方向</text>
+</g>
+<line x1="36" y1="555" x2="764" y2="555" stroke="#d8dfd8" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="37" y="607" font-size="30" font-weight="700" fill="#096e5b" text-anchor="start">过门验收</text>
+<text x="205" y="606" font-size="23" font-weight="400" fill="#18362f" text-anchor="start">用整车外廓检查最后越线的位置。</text>
+<line x1="67" y1="734" x2="152" y2="734" stroke="#596a62" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="276" y1="734" x2="361" y2="734" stroke="#596a62" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="152" y1="734" x2="276" y2="734" stroke="#425e54" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="180.0" y="675.5" width="68" height="89" rx="5" fill="#c5e8d8" stroke="#096e5b" stroke-width="3" stroke-dasharray="none"/>
+<path d="M203 712 L214 698 L225 712" fill="none" stroke="#096e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="183" y1="764.5" x2="245" y2="764.5" stroke="#a5521c" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="214" y="816" font-size="23" font-weight="500" fill="#425e54" text-anchor="middle">前缘通过，车尾仍在门内</text>
+<line x1="434" y1="734" x2="519" y2="734" stroke="#596a62" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="643" y1="734" x2="728" y2="734" stroke="#596a62" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<line x1="519" y1="734" x2="643" y2="734" stroke="#425e54" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="547.0" y="634.5" width="68" height="89" rx="5" fill="#c5e8d8" stroke="#096e5b" stroke-width="3" stroke-dasharray="none"/>
+<path d="M570 671 L581 657 L592 671" fill="none" stroke="#096e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="550" y1="723.5" x2="612" y2="723.5" stroke="#a5521c" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="581" y="816" font-size="23" font-weight="500" fill="#096e5b" text-anchor="middle">车尾也已越过门槛</text>
+</g></svg>

@@ -2,6 +2,55 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-interactive-navigation",
+      "slug": "interactive-navigation",
+      "title": "交互式导航中的绕行、移障与开门",
+      "subtitle": "从可移动障碍物规划到视觉判断、接触反馈与整机通行验收",
+      "summary": "同一只堵路的箱子，何时该绕，哪种情况下可以移动？结合推箱、弹簧门和电梯求助案例，比较规划、强化学习与视觉语言模型，核对真机试验的分母，并给出 ROS 2 集成及验证方法。",
+      "category": "具身导航与移动操作",
+      "topics": [
+        "交互式导航",
+        "NAMO",
+        "物体可供性",
+        "任务与运动规划",
+        "MessyNav",
+        "接触反馈",
+        "Nav2"
+      ],
+      "content_file": "interactive-navigation.md",
+      "sources_file": "interactive-navigation.sources.json",
+      "version": "1.0",
+      "series_number": 12,
+      "research_as_of": "2026-12-08",
+      "updated_at": "2026-12-08",
+      "content_completed_at": "2026-12-08T10:43:43+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 17,
+      "evidence": "原始论文、作者实验表、官方基准与工程文档",
+      "provenance_note": "研究结果采用作者报告。图示与耗时算例为原创整理，未独立复现实机试验。",
+      "related_items": [
+        "arxiv-2611-07417",
+        "isaac-sim-nav2"
+      ],
+      "related_reports": [
+        "report-mobile-manipulation",
+        "report-active-perception-exploration",
+        "report-dynamic-map-updates"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-08",
+          "version": "1.0",
+          "note": "整理物理交互、设施协作与状态复核，核对真机与离线证据，新增三幅原创图表。"
+        }
+      ]
+    },
+    {
       "id": "report-nvidia-simready-central",
       "slug": "nvidia-simready-central",
       "title": "NVIDIA SimReady Central 与仿真资产验证",
