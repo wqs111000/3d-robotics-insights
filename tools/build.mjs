@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { buildReports } from './reports.mjs';
 import { buildObservations } from './observations.mjs';
+import { buildBusiness } from './business.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const d=JSON.parse(read('content/articles.json'));
 for (const i of d.items) {
@@ -18,6 +19,7 @@ const html=read('template.html')
 fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');fs.cpSync('share','dist/share',{recursive:true});console.log(`Built ${d.items.length} publication-approved entries`);
 buildReports({siteData:d});
 buildObservations({data:d});
+buildBusiness({siteData:d,preview:process.env.INSIGHTS_PREVIEW==='1'});
 for (const script of ['tools/test-figures.py','tools/illustrate.py','tools/expand-observations.py','tools/source-titles.py','tools/presentation_checks.py','tools/test-observations.py','tools/verify-share.py']) {
  const result=spawnSync('python3',[script],{stdio:'inherit'});
  if(result.error || result.status!==0) throw new Error(`Site build stage failed: ${script}`);

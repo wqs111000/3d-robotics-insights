@@ -33,10 +33,15 @@ class Head(HTMLParser):
 data = json.loads(Path('content/articles.json').read_text(encoding='utf-8'))
 reports = json.loads(Path('content/reports/index.json').read_text(encoding='utf-8'))['reports']
 base = data['site']['public_url']
-paths = {'': 'website', 'reports/': 'website'}
+live = os.getenv('SITE_URL')
+business_file = Path('content/business/index.json' if live else 'dist/business/index.json')
+business = json.loads(business_file.read_text(encoding='utf-8'))
+business_issues = [issue for issue in business['issues'] if not live or issue.get('publish_approved') is True]
+business_preview = not live and business.get('preview') is True
+paths = {'': 'website', 'reports/': 'website', 'business/': 'website'}
 paths.update({f"reports/{r['slug']}/": 'article' for r in reports if r['publish_approved']})
 paths.update({f"observations/{r['id']}/": 'article' for r in data['items']})
-live = os.getenv('SITE_URL')
+paths.update({f"business/{issue['slug']}/": 'article' for issue in business_issues})
 square, wide = 'share/icon-512.png', 'share/cover-1200.png'
 
 def read(path, mime=None):
@@ -70,6 +75,17 @@ for path, kind in paths.items():
     assert urljoin(url, head.scripts[0]) == urljoin(base,'share/share.js'), path
     assert html.count('<!--actions:start-->') == (path != 'reports/'), path
     assert 'class="share-panel"' not in html and '在微信里' not in html, path
+    if path.startswith('business/'):
+        assert m.get('insights-preview') == (['true'] if business_preview else None), path
+        if business_preview:
+            assert m.get('robots') == ['noindex,nofollow'], path
+        else:
+            assert 'noindex' not in ','.join(m.get('robots', [])), path
+        if kind == 'article':
+            assert 'href="issue.md" download' in html, path
+            assert 'href="report.pdf"' not in html and 'href="report.md"' not in html, path
+            markdown = read(path+'issue.md').decode('utf-8')
+            assert markdown.startswith('# '), path
     if path.startswith('reports/') and kind == 'article':
         assert 'href="report.pdf" download' in html and 'href="report.md" download' in html, path
         if live:

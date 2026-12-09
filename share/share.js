@@ -1,6 +1,6 @@
 'use strict';
 for (const bar of document.querySelectorAll('.action-bar')) {
- const url=document.querySelector('link[rel=canonical]').href;
+ const url=document.querySelector('meta[name="insights-preview"]')?.content==='true'?location.href:document.querySelector('link[rel=canonical]').href;
  const title=document.querySelector('meta[property="og:title"]').content;
  const share=bar.querySelector('[data-system-share]');
  const copy=bar.querySelector('[data-copy-share]');

@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +21,8 @@ jobs:
           node-version: '22'
       - name: Test report build and publication boundaries
         run: node tools/test-reports.mjs
+      - name: Test business weekly publication boundaries
+        run: node tools/test-business.mjs
       - run: node tools/build.mjs
       - name: Install CJK fonts and PDF text validator
         run: |
@@ -33,6 +36,7 @@ jobs:
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

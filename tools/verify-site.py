@@ -98,8 +98,52 @@ for report in reports:
 for asset in ['reports/reports.css', 'reports/reports.js']:
     if not fetch(asset).strip():
         raise RuntimeError('Empty report asset: ' + asset)
+
+with open('content/business/index.json', 'r', encoding='utf-8') as stream:
+    business_source = json.load(stream)
+expected_issues = {issue['slug']: issue for issue in business_source['issues'] if issue.get('publish_approved') is True}
+if 'data-business-nav' not in home or 'href="business/"' not in home:
+    raise RuntimeError('Homepage business weekly entry is missing')
+business_listing = fetch('business/')
+if '<h1>' + html.escape(business_source['title']) + '</h1>' not in business_listing:
+    raise RuntimeError('Business weekly listing is missing')
+business_metadata = json.loads(fetch('business/index.json'))
+business_issues = business_metadata.get('issues', [])
+if business_metadata.get('preview') is True:
+    raise RuntimeError('Preview business metadata was deployed publicly')
+if len(business_issues) != len(expected_issues) or {issue['slug'] for issue in business_issues} != set(expected_issues):
+    raise RuntimeError('Public business issue set does not match publication approvals')
+for page_name, page in [('home', home), ('business listing', business_listing)]:
+    if re.search(r'<meta\b[^>]*name="insights-preview"', page):
+        raise RuntimeError('Preview page was deployed publicly: ' + page_name)
+if bool(expected_issues) != ('data-business-feature' in home):
+    raise RuntimeError('Homepage business feature is stale or missing')
+for issue in business_issues:
+    slug = issue['slug']
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', slug):
+        raise RuntimeError('Invalid business issue slug')
+    if issue.get('publish_approved') is not True or issue != expected_issues[slug]:
+        raise RuntimeError('Unapproved or changed business metadata is public: ' + slug)
+    page = fetch('business/' + slug + '/')
+    if '<h1>' + html.escape(issue['title']) + '</h1>' not in page:
+        raise RuntimeError('Business issue title missing: ' + slug)
+    if re.search(r'<meta\b[^>]*name="insights-preview"', page):
+        raise RuntimeError('Preview business issue was deployed publicly: ' + slug)
+    ids = set(re.findall(r'\bid="([^"]+)"', page))
+    if not all(target in ids for target in re.findall(r'href="#([^"]+)"', page)):
+        raise RuntimeError('Broken in-page reference in business issue: ' + slug)
+    if 'href="issue.md" download' not in page or 'href="report.pdf"' in page:
+        raise RuntimeError('Unexpected business issue downloads: ' + slug)
+    markdown = fetch('business/' + slug + '/issue.md')
+    if not markdown.startswith('# ') or '# ' + issue['title'] not in markdown.splitlines():
+        raise RuntimeError('Business Markdown export is missing: ' + slug)
+    for source in issue['sources']:
+        if source['url'] not in html.unescape(page):
+            raise RuntimeError('Business source link missing: ' + source['url'])
+    print('Verified business issue:', slug, flush=True)
 result = {'status': 'verified', 'commit': expected, 'site': base,
           'report_count': len(reports), 'observation_count': len(observation_data['items']), 'figure_count': len(figures),
+          'business_issue_count': len(business_issues),
           'verified_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
 print(json.dumps(result, ensure_ascii=False), flush=True)
 if os.environ.get('GITHUB_STEP_SUMMARY'):

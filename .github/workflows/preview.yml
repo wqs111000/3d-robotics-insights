@@ -1,0 +1,55 @@
+name: Build branch preview
+on:
+  push:
+    branches: [feat/embodied-business-weekly]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test report build and publication boundaries
+        run: node tools/test-reports.mjs
+      - name: Test business weekly publication boundaries
+        run: node tools/test-business.mjs
+      - name: Build preview including reviewed preview drafts
+        env:
+          INSIGHTS_PREVIEW: '1'
+        run: node tools/build.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test driver
+        run: python -m pip install playwright==1.57.0
+      - name: Install Chinese fonts for preview screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+      - name: Verify desktop and mobile interactions
+        run: python tools/test-business-browser.py
+      - name: Upload browser screenshots and verification results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: business-preview-evidence-${{ github.sha }}
+          path: test-artifacts/business
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload static preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-preview-${{ github.sha }}
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
