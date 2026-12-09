@@ -1,0 +1,48 @@
+{
+  "id": "report-robot-use-agent",
+  "slug": "robot-use-agent",
+  "title": "RUA 机器人使用智能体的控制接口与真机表现",
+  "subtitle": "从抓空后的纠错，到仿真成绩与真机验收",
+  "summary": "同一台机械臂，放积木入碗能成功 19/20 次，圆片嵌槽却只有 2/20。沿着感知、代码与运动控制的交接过程，对照两种 OpenRUA、JustRUA 和 Fast-RUA 的研究，拆解哪些改动真正提高了完成率。",
+  "category": "具身智能与机器人操作",
+  "topics": [
+    "Robot-Use Agent",
+    "OpenRUA",
+    "Fast-RUA",
+    "机器人控制",
+    "视觉语言动作模型",
+    "真机评测"
+  ],
+  "content_file": "robot-use-agent.md",
+  "sources_file": "robot-use-agent.sources.json",
+  "version": "1.0",
+  "series_number": 13,
+  "research_as_of": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "content_completed_at": "2026-12-09T10:33:11+08:00",
+  "page_published_at": null,
+  "timezone": "Asia/Shanghai",
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "figure_count": 3,
+  "reference_count": 17,
+  "evidence": "研究原文、作者实验表、第三方逐回合真机记录与官方技术文档",
+  "provenance_note": "研究数字来自所引团队，本站未独立复现实机。图表按原始计数重绘，蓝色积木场景与评测方案为编辑示例。",
+  "related_items": [
+    "arxiv-2611-26046",
+    "arxiv-2611-17163"
+  ],
+  "related_reports": [
+    "report-mobile-manipulation",
+    "report-interactive-navigation",
+    "report-active-perception-exploration"
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-09",
+      "version": "1.0",
+      "note": "梳理 RUA 接口与训练路线，核对仿真指标和实机逐项计数，加入三幅原创图表与上机评测设计。"
+    }
+  ]
+}

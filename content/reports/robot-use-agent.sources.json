@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "report_id": "report-robot-use-agent",
+  "title": "RUA 机器人使用智能体的控制接口与真机表现",
+  "research_checked_on": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "rua-1",
+      "title": "Phillip Isola｜Robot-Use Agents",
+      "url": "https://web.mit.edu/phillipi/www/writing/robot-use-agents.html",
+      "note": "2026 年 9 月 7 日的研究随笔，给出与 computer-use agent 的类比，讨论延迟与跨机器人的设想。",
+      "type": "research_essay",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 2,
+      "id": "rua-2",
+      "title": "SayCan｜Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "url": "https://say-can.github.io/",
+      "note": "项目页给出技能选择机制，分别报告计划正确与真机执行成功的结果。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 3,
+      "id": "rua-3",
+      "title": "Liang 等｜Code as Policies: Language Model Programs for Embodied Control",
+      "url": "https://code-as-policies.github.io/",
+      "note": "论文、项目演示与代码说明语言模型如何生成调用感知和运动接口的程序。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 4,
+      "id": "rua-4",
+      "title": "Chu 等｜OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+      "url": "https://arxiv.org/html/2610.02459v1",
+      "note": "原生 ROS 2 接口和交互式编程。实验设置说明仿真时钟推进条件，论文附有纠错轨迹。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 5,
+      "id": "rua-5",
+      "title": "uni-robot-agent｜Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+      "url": "https://arxiv.org/html/2611.01560v2",
+      "note": "统一工具层、仿真和真机评测条件，并与 GAP 等框架对照。与上一项为不同研究。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 6,
+      "id": "rua-6",
+      "title": "RoboProbe｜An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond",
+      "url": "https://arxiv.org/html/2609.24170v2",
+      "note": "第二版。表 1 区分进度综合分和完整成功率，表 3 给出固定子集的示范对照。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 7,
+      "id": "rua-7",
+      "title": "Wang 等｜JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+      "url": "https://arxiv.org/html/2611.16009v1",
+      "note": "111 个固定回合上的接口消融，列出任务权重、决策预算、深度估计和坐标求解条件。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 8,
+      "id": "rua-8",
+      "title": "RobotEra RUA Team｜Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+      "url": "https://arxiv.org/html/2612.06021v2",
+      "note": "2026 年 12 月 7 日修订。表 2、第 4.4 节与图 6 分别给出真机计数、训练适配与定性演示。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 9,
+      "id": "rua-9",
+      "title": "Kim 等｜OpenVLA: An Open-Source Vision-Language-Action Model",
+      "url": "https://openvla.github.io/",
+      "note": "开放 VLA 的动作表示、预训练回合数与不同机械臂演示的微调条件。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 10,
+      "id": "rua-10",
+      "title": "Galbot Team｜Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies",
+      "url": "https://arxiv.org/html/2609.38537v1",
+      "note": "比较直接控制、策略辅助和混合控制。图 5 展示圆盘堆叠中的有效纠正和无效介入。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 11,
+      "id": "rua-11",
+      "title": "RoboCurve｜GPT-6 Astra on robotic manipulation",
+      "url": "https://openai.robocurve.org/gpt-6-astra/",
+      "note": "第三方团队对 YAM 的两项真机任务评测。公开分阶段判据、120 次试验的得分、视频及运行记录。",
+      "type": "experiment_log",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 12,
+      "id": "rua-12",
+      "title": "Lai 等｜Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2611.34778v2",
+      "note": "八个仿真基准上的受控研究，比较视觉语言推理、感知工具和既有动作模型的组合。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 13,
+      "id": "rua-13",
+      "title": "RobotEra｜Fast-RUA 官方仓库",
+      "url": "https://github.com/roboterax/Fast-RUA",
+      "note": "模型、部署说明及操控工具，列出真机模型与仿真模型对应的训练配置。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 14,
+      "id": "rua-14",
+      "title": "ros2_control｜Controller Manager（Jazzy）",
+      "url": "https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html",
+      "note": "官方控制器管理文档，说明读硬件、更新控制器、写回命令的实时循环。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 15,
+      "id": "rua-15",
+      "title": "PyRUA-REAL｜Robot Exploration and Adaptive Learning through RSI in the Real World",
+      "url": "https://dagroup-pku.github.io/PyRUA-Lean/docs/papers/real/",
+      "note": "作者文档定义八项真机任务开发过程成功率与固定程序周期，列明复位及开发时间口径。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 16,
+      "id": "rua-16",
+      "title": "RobotWorld｜Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+      "url": "https://arxiv.org/abs/2610.10409",
+      "note": "84 项跨机体仿真任务、交互预算与执行裁决，附对错误判定任务完成的分析。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 17,
+      "id": "rua-17",
+      "title": "OpenRUA｜uni-robot-agent 项目说明",
+      "url": "https://openrua.ai/uni-robot-agent",
+      "note": "作者项目页区分论文评测与发布框架支持的 Direct、Hybrid 两种模式，并列出实机传感器差异。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-09"
+    }
+  ]
+}

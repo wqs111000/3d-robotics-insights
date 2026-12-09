@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [RUA 机器人使用智能体的控制接口与真机表现](https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/)
 - [交互式导航中的绕行、移障与开门](https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/)
 - [NVIDIA SimReady Central 与仿真资产验证](https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/)
 - [DALIO：退化感知激光惯性里程计深度解析](https://wqs111000.github.io/3d-robotics-insights/reports/dalio-degeneracy-aware-lio/)

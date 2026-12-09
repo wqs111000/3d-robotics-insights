@@ -694,6 +694,56 @@
           "https://proceedings.mlr.press/v270/zhang25g.html"
         ]
       }
+    ],
+    "robot-use-agent": [
+      {
+        "id": "rua-transfer",
+        "section": "field-example",
+        "title": "同一套 YAM 机械臂上的两种放置任务",
+        "alt": "同一模型在 YAM 平台把积木放入碗中 19/20 次，把圆形拼片嵌入圆槽 2/20 次。",
+        "local_file": "content/reports/assets/rua-transfer.png",
+        "vector_file": "content/reports/assets/rua-transfer.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/rua-transfer.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/#field-example",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "caption": "据 RoboCurve 的逐回合记录重绘。每种任务各试 20 次，物体、抓取方式与完成标准一同变化。",
+        "rights_note": "本站原创示意或依据公开计数重绘。",
+        "checked_on": "2026-12-09",
+        "evidence_status": "secondary_plot_of_reported_data"
+      },
+      {
+        "id": "rua-loop",
+        "section": "loop",
+        "title": "指令如何变成下一步动作",
+        "alt": "任务指令与新观测进入上层决策，工具请求交由下层校验、执行和监测，实际结果返回上层。",
+        "local_file": "content/reports/assets/rua-loop.png",
+        "vector_file": "content/reports/assets/rua-loop.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/rua-loop.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/#loop",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "caption": "语言模型根据反馈决定下一步。控制器在动作执行期间持续读取硬件状态，及时停止和重观测各有不同的触发条件。",
+        "rights_note": "本站原创示意或依据公开计数重绘。",
+        "checked_on": "2026-12-09",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "rua-hardware",
+        "section": "hardware",
+        "title": "Fast-RUA 与同工具基础模型的五项实机成绩",
+        "alt": "Franka 单臂五项任务每种方法各试十次，基础模型成功 9/50 次，Fast-RUA 成功 35/50 次。",
+        "local_file": "content/reports/assets/rua-hardware.png",
+        "vector_file": "content/reports/assets/rua-hardware.svg",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/rua-hardware.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/#hardware",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "caption": "按 Fast-RUA 第二版表 2 重绘。每项十次，抽屉操作完成 5 次，试管分类和数字牌算式各完成 8 次。",
+        "rights_note": "本站原创示意或依据公开计数重绘。",
+        "checked_on": "2026-12-09",
+        "evidence_status": "secondary_plot_of_reported_data"
+      }
     ]
   }
 }
