@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "report_id": "report-habitat-indoor-scene-datasets",
+  "title": "Habitat 室内三维仿真场景是如何构建的？",
+  "research_checked_on": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "habitat-1",
+      "title": "Savva 等｜Habitat: A Platform for Embodied AI Research（ICCV 2019）",
+      "url": "https://arxiv.org/abs/1904.01201",
+      "note": "平台架构、视觉导航与跨数据集实验。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 2,
+      "id": "habitat-2",
+      "title": "Habitat-Sim｜官方支持的数据集与导入说明",
+      "url": "https://github.com/facebookresearch/habitat-sim/blob/main/DATASETS.md",
+      "note": "数据集访问、场景配置、ScanNet PLY 转 GLB 与 NavMesh 注意事项。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 3,
+      "id": "habitat-3",
+      "title": "Chang 等｜Matterport3D: Learning from RGB-D Data in Indoor Environments（3DV 2017）",
+      "url": "https://arxiv.org/abs/1709.06158",
+      "note": "第 3 节、图 2–4：采集、全局配准、重建及语义；正文与图注的站点间距口径。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 4,
+      "id": "habitat-4",
+      "title": "Dai 等｜ScanNet: Richly-annotated 3D Reconstructions of Indoor Scenes（CVPR 2017）",
+      "url": "https://arxiv.org/abs/1702.04405",
+      "note": "第 3 节及图 2–3：手持采集、BundleFusion、体素融合和众包标注。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 5,
+      "id": "habitat-5",
+      "title": "Dai 等｜BundleFusion: Real-time Globally Consistent 3D Reconstruction using Online Surface Re-integration（TOG 2017）",
+      "url": "https://graphics.stanford.edu/projects/bundlefusion/",
+      "note": "多层全局优化、在线表面再融合及原始实现。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 6,
+      "id": "habitat-6",
+      "title": "Xia 等｜Gibson Env: Real-World Perception for Embodied Agents（CVPR 2018）",
+      "url": "https://gibsonenv.github.io/database/",
+      "note": "真实扫描空间库及公开场景规模。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 7,
+      "id": "habitat-7",
+      "title": "Straub 等｜The Replica Dataset: A Digital Replica of Indoor Spaces（2019）",
+      "url": "https://arxiv.org/abs/1906.05797",
+      "note": "第 III 节、图 4–6：定制设备、TSDF、HDR、PTex 式纹理、修补与标注。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 8,
+      "id": "habitat-8",
+      "title": "Replica Dataset｜官方 SDK 与数据说明",
+      "url": "https://github.com/facebookresearch/Replica-Dataset",
+      "note": "模态、场景资产、SDK、Habitat 导出和使用条款入口。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 9,
+      "id": "habitat-9",
+      "title": "Ramakrishnan 等｜Habitat-Matterport 3D Dataset (HM3D): 1000 Large-scale 3D Environments for Embodied AI（NeurIPS 2021）",
+      "url": "https://arxiv.org/abs/2109.08238",
+      "note": "场景规模、质量评估及 PointNav 跨数据集实验。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 10,
+      "id": "habitat-10",
+      "title": "Matterport｜Habitat-Matterport 3D Research Dataset 数据获取",
+      "url": "https://matterport.com/partners/meta",
+      "note": "OBJ、GLB、纹理文件及学术非商业使用条款。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 11,
+      "id": "habitat-11",
+      "title": "Yadav 等｜Habitat-Matterport 3D Semantics Dataset（CVPR 2023）",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yadav_Habitat-Matterport_3D_Semantics_Dataset_CVPR_2023_paper.html",
+      "note": "纹理层语义与 ObjectNav。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 12,
+      "id": "habitat-12",
+      "title": "HM3DSem｜v0.2 官方数据页",
+      "url": "https://aihabitat.org/datasets/hm3d-semantics/",
+      "note": "216 空间、3,100 房间、142,646 实例及人工成本。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 13,
+      "id": "habitat-13",
+      "title": "Szot 等｜Habitat 2.0: Training Home Assistants to Rearrange their Habitat（NeurIPS 2021）",
+      "url": "https://arxiv.org/abs/2106.14405",
+      "note": "ReplicaCAD、动力学与 Home Assistant Benchmark。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 14,
+      "id": "habitat-14",
+      "title": "Meta｜Habitat 2.0 官方技术介绍",
+      "url": "https://ai.meta.com/blog/habitat-20-training-home-assistant-robots-with-faster-simulation-and-new-benchmarks/",
+      "note": "艺术家制作、111 布局、92 物体与授权说明。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 15,
+      "id": "habitat-15",
+      "title": "Khanna 等｜Habitat Synthetic Scene Dataset (HSSD)（CVPR 2024）",
+      "url": "https://3dlg-hcvc.github.io/hssd/",
+      "note": "人类设计场景、18,656 物体模型、规模与真实性对照。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 16,
+      "id": "habitat-16",
+      "title": "HSSD-Habitat｜Habitat-ready 资产组织",
+      "url": "https://huggingface.co/datasets/hssd/hssd-hab",
+      "note": "stage、对象、碰撞体、支撑面和 scene instance 文件。",
+      "type": "dataset",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 17,
+      "id": "habitat-17",
+      "title": "Deitke 等｜ProcTHOR: Large-Scale Embodied AI Using Procedural Generation（NeurIPS 2022）",
+      "url": "https://arxiv.org/abs/2206.06994",
+      "note": "程序化房屋生成及 10K 房屋实验。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 18,
+      "id": "habitat-18",
+      "title": "Habitat-Sim｜Using JSON Files to configure Attributes",
+      "url": "https://aihabitat.org/docs/habitat-sim/attributesJSON",
+      "note": "Stage、Object、SceneInstance 与物理属性配置。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 19,
+      "id": "habitat-19",
+      "title": "Habitat-Sim｜PathFinder 官方文档",
+      "url": "https://aihabitat.org/docs/habitat-sim/classesp_1_1nav_1_1PathFinder.html",
+      "note": "Recast/Detour、圆柱代理与可通行空间计算。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 20,
+      "id": "habitat-20",
+      "title": "Habitat-Lab｜数据集与任务组织",
+      "url": "https://github.com/facebookresearch/habitat-lab/blob/main/DATASETS.md",
+      "note": "场景资产与独立任务 episode 的目录和配置。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 21,
+      "id": "habitat-21",
+      "title": "Open3D｜Reconstruction system",
+      "url": "https://www.open3d.org/docs/latest/tutorial/reconstruction_system/",
+      "note": "RGB-D 分片、全局配准、细化与融合的可复现实现。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 22,
+      "id": "habitat-22",
+      "title": "Waechter 等｜Let There Be Color! Large-Scale Texturing of 3D Reconstructions（ECCV 2014）",
+      "url": "https://github.com/nmoehrle/mvs-texturing",
+      "note": "多视图 Mesh 纹理化开源实现。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 23,
+      "id": "habitat-23",
+      "title": "Khronos｜glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "note": "坐标轴、米制单位、节点与材质规范。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 24,
+      "id": "habitat-24",
+      "title": "Puig 等｜Habitat 3.0: A Co-Habitat for Humans, Avatars and Robots（2023）",
+      "url": "https://arxiv.org/abs/2310.13724",
+      "note": "人机共居与交互评测扩展。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    }
+  ]
+}

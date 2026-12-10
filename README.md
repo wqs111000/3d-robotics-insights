@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [Habitat 室内三维仿真场景是如何构建的？](https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/)
 - [RUA：机器人使用智能体技术深度研究](https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/)
 - [交互式导航中的绕行、移障与开门](https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/)
 - [NVIDIA SimReady Central 与仿真资产验证](https://wqs111000.github.io/3d-robotics-insights/reports/nvidia-simready-central/)

@@ -856,6 +856,53 @@
         "checked_on": "2026-12-10",
         "evidence_status": "editorial_schematic_not_experiment"
       }
+    ],
+    "habitat-indoor-scene-datasets": [
+      {
+        "id": "habitat-capture-patterns",
+        "section": "matterport",
+        "title": "定点全景与连续手持：两种 RGB-D 采集拓扑",
+        "alt": "左图离散站点及不同朝向，右图连续相机轨迹与回环；两者都要求跨视角重叠。",
+        "caption": "左侧借鉴 Matterport 多站点全景采集，右侧借鉴 ScanNet 的连续扫描。图为原创平面示意，站点和路径无实际比例。",
+        "local_file": "content/reports/assets/habitat-capture-patterns.png",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/habitat-capture-patterns.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/#matterport",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "rights_note": "本站原创技术概念示意，非原论文图片或实测结果。",
+        "checked_on": "2026-12-10",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "habitat-tsdf-reintegration",
+        "section": "scannet",
+        "title": "全局位姿修正为什么需要重新融合",
+        "alt": "初始两帧深度投影形成错位表面，修正轨迹后从原始深度重新融合得到一致表面。",
+        "caption": "局部位姿漂移会把同一表面融为两层。优化轨迹后应撤销旧贡献并重新整合，或离线从头融合。图为概念示意，并非实测。",
+        "local_file": "content/reports/assets/habitat-tsdf-reintegration.png",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/habitat-tsdf-reintegration.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/#scannet",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "rights_note": "本站原创技术概念示意，非原论文图片或实测结果。",
+        "checked_on": "2026-12-10",
+        "evidence_status": "editorial_schematic_not_experiment"
+      },
+      {
+        "id": "habitat-asset-contract",
+        "section": "assets",
+        "title": "从静态扫描到物理交互的资产契约",
+        "alt": "同一房间分别以视觉网格、碰撞几何和导航区域表达；独立可移动物体与场景状态组成可交互资产。",
+        "caption": "视觉网格服务观测，碰撞几何服务接触，NavMesh 服务特定代理的静态可通行查询；独立对象和任务初态是交互仿真的额外条件。",
+        "local_file": "content/reports/assets/habitat-asset-contract.png",
+        "source_url": "https://wqs111000.github.io/3d-robotics-insights/reports/assets/habitat-asset-contract.png",
+        "source_page": "https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/#assets",
+        "credit": "3D & Robotics Insights · 原创图表",
+        "credit_short": "原创图表",
+        "rights_note": "本站原创技术概念示意，非原论文图片或实测结果。",
+        "checked_on": "2026-12-10",
+        "evidence_status": "editorial_schematic_not_experiment"
+      }
     ]
   }
 }

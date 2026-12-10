@@ -2,6 +2,57 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-habitat-indoor-scene-datasets",
+      "slug": "habitat-indoor-scene-datasets",
+      "title": "Habitat 室内三维仿真场景是如何构建的？",
+      "subtitle": "从真实空间扫描、全局重建与纹理语义，到可交互物理资产和具身智能评测",
+      "summary": "从 Matterport3D、ScanNet、Replica、Gibson 与 HM3D 的真实扫描重建，到 ReplicaCAD、HSSD、ProcTHOR 的独立物体与程序化场景，系统分析采集、全局优化、TSDF、HDR 纹理、语义、碰撞、NavMesh、任务数据与可复现资产管线。",
+      "category": "三维重建与机器人仿真",
+      "topics": [
+        "Habitat-Sim",
+        "Habitat-Lab",
+        "Matterport3D",
+        "ScanNet",
+        "Replica",
+        "HM3D / HM3DSem",
+        "ReplicaCAD / HSSD",
+        "TSDF",
+        "Real-to-Sim",
+        "NavMesh"
+      ],
+      "content_file": "habitat-indoor-scene-datasets.md",
+      "sources_file": "habitat-indoor-scene-datasets.sources.json",
+      "version": "1.0",
+      "series_number": 14,
+      "research_as_of": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "content_completed_at": "2026-12-10T15:27:00+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 3,
+      "reference_count": 24,
+      "evidence": "原始论文、作者数据集页面、官方仿真器文档与公开实现",
+      "provenance_note": "数据规模与研究结果为作者报告；三幅原创示意与工程流程为编辑综合；未独立采集或运行训练，不打包第三方扫描素材。",
+      "related_items": [],
+      "related_reports": [
+        "report-real-to-sim-scene-construction",
+        "report-scene-representation-semantic-memory",
+        "report-geometry-foundation-models-slam",
+        "report-interactive-navigation",
+        "report-nvidia-simready-central"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-10",
+          "version": "1.0",
+          "note": "核查典型室内数据集采集和重建流程，梳理语义、物理、导航与训练资产契约，加入原创示意、公式及 24 条资料。"
+        }
+      ]
+    },
+    {
       "id": "report-robot-use-agent",
       "slug": "robot-use-agent",
       "title": "RUA：机器人使用智能体技术深度研究",
