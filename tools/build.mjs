@@ -5,12 +5,16 @@ import { buildReports } from './reports.mjs';
 import { buildObservations } from './observations.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const d=JSON.parse(read('content/articles.json'));
+const editorial=JSON.parse(read('content/observations/editorial-review.json'));
+const ids=new Set(d.items.map(i=>i.id));
+for(const [id,card] of Object.entries(editorial.cards)){if(!ids.has(id)||typeof card.summary!=='string'||card.summary.length<70||card.summary.length>180)throw Error('Invalid editorial card: '+id);}
+for(const id of Object.keys(editorial.legacy)){if(!ids.has(id))throw Error('Invalid historical review: '+id);}
 for (const i of d.items) {
  if(i.publish_approved!==true) throw Error('Content requires publish_approved: true');
  if(!i.sources?.length || i.sources.some(s=>{try{return new URL(s.url).protocol!=='https:'}catch{return true}})) throw Error('Valid HTTPS source required');
 }
 for(const issue of d.issues){if(issue.snapshots?.some(i=>i.publish_approved!==true))throw Error('Archive snapshot requires publication approval');}
-const json=JSON.stringify(d).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+const json=JSON.stringify({...d,editorial_cards:editorial.cards}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 const html=read('template.html')
  .replace('<!--__SHARE_HEAD__-->',()=>shareHead({base:d.site.public_url||publicBase,title:homeTitle,description:homeDescription}))
  .replace('<!--__SHARE_PANEL__-->',()=>actionBar())

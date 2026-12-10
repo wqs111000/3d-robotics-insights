@@ -29,6 +29,11 @@ for entry in manifest['articles']:
     parser=Text();parser.feed(page);text=''.join(parser.words)
     assert 'GPT 辅助整理' not in text and '修订记录' not in text
     assert page.count('class="step-label"')>=3
+    if entry.get('reader_layout')=='v2-expanded':
+        assert 'data-reader-layout="v2"' in page,slug
+        assert all('id="'+k+'"' in page for k in ['overview','problem','difference','mechanism','evidence','limitations','experiment','judgment','sources'])
+        assert get(entry['path']+'article.md').decode().startswith('# ')
+        if entry.get('result_chart'): assert 'class="results-figure"' in page
 for fig in manifest['figures']:
     assert re.fullmatch(r'observations/assets/[a-z0-9-]+\.(?:png|jpg|gif)',fig['path'])
     assert hashlib.sha256(get(fig['path'])).hexdigest()==fig['sha256']
@@ -48,9 +53,10 @@ for entry in v2['articles']:
 
 home=get('').decode()
 assert all(marker in home for marker in ['card card-v2','card-tags','card-footer','card-read','阅读技术详情','论文补录','.card.card-v2'])
+assert 'editorial_cards' in home and 'cardSummary(i)' in home
 assert '<h1>技术观察</h1>' in home
 assert 'location.replace(articleURL(id))' in home and 'dialog.showModal' not in home
-result={'status':'verified','commit':sha,'enriched_articles':len(manifest['articles']),'v2_articles':len(v2['articles']),'source_images':len(manifest['figures']),'image_warnings':manifest['image_warnings']}
+result={'status':'verified','commit':sha,'enriched_articles':len(manifest['articles']),'historical_reviews':sum(a.get('reader_layout')=='v2-expanded' for a in manifest['articles']),'v2_articles':len(v2['articles']),'source_images':len(manifest['figures']),'image_warnings':manifest['image_warnings']}
 print(json.dumps(result,ensure_ascii=False),flush=True)
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n## Observation reader verification\n\n```json\n'+json.dumps(result,ensure_ascii=False,indent=2)+'\n```\n')

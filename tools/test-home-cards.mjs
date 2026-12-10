@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const data=JSON.parse(fs.readFileSync('content/articles.json','utf8'));
+const editorial=JSON.parse(fs.readFileSync('content/observations/editorial-review.json','utf8'));
+data.editorial_cards=editorial.cards;
 const source=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('styles.css','utf8');
 function render(issue,query=''){
@@ -27,7 +29,7 @@ for(const issue of data.issues){
  for(const i of expected){
   const card=cards.find(m=>m[1]===i.id)?.[2];
   assert.ok(card,i.id);
-  assert.ok(card.includes(esc(i.title))&&card.includes(esc(i.summary))&&card.includes(esc(i.name)),i.id);
+  assert.ok(card.includes(esc(i.title))&&card.includes(esc(editorial.cards[i.id]?.summary||i.summary))&&card.includes(esc(i.name)),i.id);
   assert.ok(card.includes(esc((i.event_date||'日期未注明').replaceAll('-','.'))),i.id);
   assert.ok(card.includes('class="card-tags"')&&card.includes('class="card-footer"'),i.id);
   assert.equal((card.match(/class="card-tag"/g)||[]).length,Math.min(4,i.tags.length),i.id);
@@ -38,6 +40,7 @@ for(const issue of data.issues){
   total++;
  }
 }
+for(const [id,c] of Object.entries(editorial.cards)){assert.ok(c.summary.length>=70&&c.summary.length<=180,id);assert.ok(/[。；]/.test(c.summary),id);}
 const all=render('all');
 assert.equal((all.match(/data-card-id=/g)||[]).length,data.items.filter(i=>i.publish_approved===true).length);
 assert.ok(render('all','MessyNav').includes('data-card-id="arxiv-2611-07417"'));

@@ -22,3 +22,8 @@
 .card-read span{font-size:16px;line-height:1}
 @media(max-width:700px){.cards{gap:12px}.card.card-v2{padding:17px 17px 0;border-radius:10px}.card-v2 .card-top{font-size:11px}.card-v2 .project{margin-top:12px}.card-v2 h3{font-size:18px;line-height:1.5}.card-v2 .card-summary{font-size:14px;line-height:1.75;margin-top:7px}.card-tags{margin:12px 0 13px;gap:5px}.card-footer{min-height:49px;padding:7px 0 8px}.card-read{min-height:36px}}
 @media(prefers-reduced-motion:reduce){.card.card-v2{transition:none}}
+
+/* Longer editorial abstracts remain readable without clipping on narrow screens. */
+.card-v2 .card-summary{font-size:14px;line-height:1.85;color:#425a4e;overflow-wrap:anywhere;margin-top:10px}
+.card-v2 .card-tags{margin-top:14px}
+@media(max-width:700px){.card-v2 .card-summary{font-size:14px;line-height:1.85}.card-v2 .card-footer{gap:10px}}

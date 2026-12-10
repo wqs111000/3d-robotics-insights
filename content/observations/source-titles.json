@@ -92,6 +92,11 @@
       "kind": "项目主页",
       "title_source": "https://ai4ce.github.io/DejaVenu/",
       "status_note": "项目页注明代码和数据集暂为私有。"
+    },
+    "https://messynav.github.io": {
+      "title": "MessyNav: Zero-Shot Navigation via Manipulation in Messy Environments",
+      "kind": "作者项目页",
+      "title_source": "https://messynav.github.io/"
     }
   }
 }
