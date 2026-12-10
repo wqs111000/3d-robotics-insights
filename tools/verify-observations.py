@@ -47,6 +47,7 @@ for entry in v2['articles']:
     assert get(entry['path']+'article.md').decode().startswith('# ')
 
 home=get('').decode()
+assert all(marker in home for marker in ['card card-v2','card-tags','card-footer','card-read','阅读技术详情','论文补录','.card.card-v2'])
 assert '<h1>技术观察</h1>' in home
 assert 'location.replace(articleURL(id))' in home and 'dialog.showModal' not in home
 result={'status':'verified','commit':sha,'enriched_articles':len(manifest['articles']),'v2_articles':len(v2['articles']),'source_images':len(manifest['figures']),'image_warnings':manifest['image_warnings']}

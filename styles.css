@@ -2,3 +2,23 @@
 .section-title h1{font-size:25px;font-weight:700;color:var(--ink);line-height:1.35;white-space:normal}.issue-subheading{font-size:12px;color:var(--muted);margin:7px 0 0}.card-title{text-decoration:none;display:inline-block}@media(max-width:700px){.section-title h1{font-size:23px}.issue-subheading{font-size:12px}}
 
 .site-footer{border-top:1px solid rgba(39,98,82,.18);padding:1.5rem 0 2rem;font-size:.9rem}.site-footer p{margin:.45rem 0}.site-footer a{color:inherit;text-underline-offset:.2em}
+
+/* Observation cards v2: presentation only; all historical snapshots are read unchanged. */
+.cards{gap:16px;align-items:stretch}
+.card.card-v2{display:flex;flex-direction:column;min-height:0;padding:22px 22px 0;border-radius:12px;border-color:#dde5dc;transition:border-color .16s ease,box-shadow .16s ease}
+.card.card-v2:hover{border-color:#a7c2b0;box-shadow:0 4px 16px #182c2909}
+.card-v2 .card-top{font-size:12px;align-items:baseline;gap:12px}
+.card-v2 .card-category{font-weight:650}
+.card-v2 .project{font-size:13px;font-weight:500;margin:15px 0 4px}
+.card-v2 h3{font-size:19px;line-height:1.48;letter-spacing:-.02em}
+.card-v2 .card-title{padding:0}
+.card-v2 .card-summary{font-size:14px;line-height:1.8;margin:9px 0 0}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 16px;align-items:center}
+.card-tag{display:inline-block;color:#4f675b;background:#f2f5f0;border:1px solid #e4ebe2;font-size:11px;line-height:1.5;padding:3px 8px;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #e7ece5;margin-top:auto;padding:10px 0 11px;min-height:53px}
+.card-kind{font-size:12px;color:var(--muted)}
+.card-read{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:600;text-decoration:none;min-height:32px;white-space:nowrap}
+.card-read:hover{text-decoration:underline;text-underline-offset:3px}
+.card-read span{font-size:16px;line-height:1}
+@media(max-width:700px){.cards{gap:12px}.card.card-v2{padding:17px 17px 0;border-radius:10px}.card-v2 .card-top{font-size:11px}.card-v2 .project{margin-top:12px}.card-v2 h3{font-size:18px;line-height:1.5}.card-v2 .card-summary{font-size:14px;line-height:1.75;margin-top:7px}.card-tags{margin:12px 0 13px;gap:5px}.card-footer{min-height:49px;padding:7px 0 8px}.card-read{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.card.card-v2{transition:none}}

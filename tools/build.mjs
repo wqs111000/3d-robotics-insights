@@ -18,6 +18,8 @@ const html=read('template.html')
 fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');fs.cpSync('share','dist/share',{recursive:true});console.log(`Built ${d.items.length} publication-approved entries`);
 buildReports({siteData:d});
 buildObservations({data:d});
+const cardTest=spawnSync(process.execPath,['tools/test-home-cards.mjs'],{stdio:'inherit'});
+if(cardTest.error||cardTest.status!==0)throw new Error('Home card regression failed');
 for (const script of ['tools/test-figures.py','tools/illustrate.py','tools/expand-observations.py','tools/source-titles.py','tools/presentation_checks.py','tools/test-observations.py','tools/verify-share.py']) {
  const result=spawnSync('python3',[script],{stdio:'inherit'});
  if(result.error || result.status!==0) throw new Error(`Site build stage failed: ${script}`);

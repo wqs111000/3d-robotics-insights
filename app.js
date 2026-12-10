@@ -37,13 +37,22 @@
   if (state.topic !== 'all' && !available.some(t => t.id === state.topic)) state.topic = 'all';
   $('#topics').innerHTML = [{id:'all',label:'全部'}, ...available].map(t => `<button class="topic ${t.id === state.topic ? 'active' : ''}" data-topic="${esc(t.id)}" aria-pressed="${t.id === state.topic}">${esc(t.label)}</button>`).join('');
  }
+ function cardKind(item) {
+  const kinds={baseline:'技术基线',new_paper:'论文解析',previous_period_addendum:'论文补录',code_update:'代码更新',new_release:'版本发布',update:'技术进展',new_project:'开源项目'};
+  return Object.hasOwn(kinds,item.change_kind)?kinds[item.change_kind]:'技术观察';
+ }
+ function renderCard(i) {
+  const tags=(Array.isArray(i.tags)?i.tags:[]).filter(t=>typeof t==='string'&&t.trim()).slice(0,4);
+  const tagMarkup=tags.length?`<div class="card-tags" aria-label="技术关键词">${tags.map(t=>`<span class="card-tag">${esc(t)}</span>`).join('')}</div>`:'';
+  return `<article class="card card-v2" data-card-id="${esc(i.id)}"><div class="card-top"><span class="card-category">${esc(topics[i.topic]?.label || '技术观察')}</span><span class="card-date">${esc((i.event_date || '日期未注明').replaceAll('-','.'))}</span></div><p class="project">${esc(i.name)}</p><h3><a class="card-title" style="display:block;text-decoration:none" href="${articleURL(i.id)}">${esc(i.title)}</a></h3><p class="card-summary">${esc(i.summary)}</p>${tagMarkup}<div class="card-footer"><span class="card-kind">${esc(cardKind(i))}</span><a class="card-read" href="${articleURL(i.id)}" aria-label="阅读 ${esc(i.name)} 技术详情">阅读技术详情 <span aria-hidden="true">→</span></a></div></article>`;
+ }
  function renderCards() {
   const query = state.query.trim().toLowerCase();
   const items = selected().filter(i => (state.topic === 'all' || i.topic === state.topic) && (!query || [i.name,i.title,i.summary,i.judgment,...(i.tags || [])].join(' ').toLowerCase().includes(query))).sort((a,b) => (b.event_date || '').localeCompare(a.event_date || '') || (a.order || 0) - (b.order || 0));
   const issue = issueData();
   $('#issue-heading').textContent = issue ? `第 ${issue.number || issue.id.split('-').pop()} 期 · ${issue.date.replaceAll('-','.')}` : '全部内容';
   $('#result-count').textContent = `${items.length} 篇`;
-  $('#cards').innerHTML = items.map(i => `<article class="card"><div class="card-top"><span class="card-category">${esc(topics[i.topic]?.label || '技术观察')}</span><span class="card-date">${esc((i.event_date || '日期未注明').replaceAll('-','.'))}</span></div><p class="project">${esc(i.name)}</p><h3><a class="card-title" style="display:block;text-decoration:none" href="${articleURL(i.id)}">${esc(i.title)}</a></h3><p class="card-summary">${esc(i.summary)}</p></article>`).join('');
+  $('#cards').innerHTML = items.map(renderCard).join('');
   $('#empty').hidden = items.length > 0;
   $('#show-all').hidden = state.issue === null;
  }
