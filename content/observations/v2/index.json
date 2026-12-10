@@ -1,0 +1,774 @@
+{
+  "schema_version": 2,
+  "edited_on": "2026-12-10",
+  "scope": "第009期新增文章使用新版；既有详情页仍走 v1。所有示意与数据图均原创，数据图采用作者报告。",
+  "items": {
+    "arxiv-2612-05911": {
+      "paper_title": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
+      "related": [
+        "geometry-foundation-models-slam",
+        "real-to-sim-scene-construction"
+      ],
+      "diagram": {
+        "title": "图 1 · SLAM3R-V2：局部重建与回环的双路径",
+        "alt": "RGB 图像初始化 I2P，后续图像经检索选择锚帧，L2W 产生相机和深度，关键帧缓存触发 G2C，修正后回到 L2W 重建非关键帧。",
+        "caption": "I2P 初始化固定空间参照；L2W 在已有锚帧下重建；回环触发时 G2C 改写关键帧，再用修正后的锚帧细化非关键帧。虚线表示回环后重新对齐，不是每帧都执行 G2C。",
+        "height": 370,
+        "nodes": [
+          {
+            "id": "rgb",
+            "x": 18,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "RGB 图像流",
+              "相机与深度输入待估"
+            ],
+            "accent": false
+          },
+          {
+            "id": "i2p",
+            "x": 256,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "I2P 初始化",
+              "冻结几何底座"
+            ],
+            "accent": false
+          },
+          {
+            "id": "anchors",
+            "x": 494,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "关键帧缓存",
+              "图像 / 相机 / 深度"
+            ],
+            "accent": true
+          },
+          {
+            "id": "retrieval",
+            "x": 18,
+            "y": 128,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "检索历史图像",
+              "选择锚帧"
+            ],
+            "accent": false
+          },
+          {
+            "id": "l2w",
+            "x": 256,
+            "y": 128,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "L2W 增量重建",
+              "固定锚帧参照"
+            ],
+            "accent": true
+          },
+          {
+            "id": "g2c",
+            "x": 494,
+            "y": 128,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "G2C 回环修正",
+              "联合细化关键帧"
+            ],
+            "accent": true
+          },
+          {
+            "id": "output",
+            "x": 256,
+            "y": 270,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "稠密点云 + 轨迹",
+              "非关键帧再对齐"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "rgb",
+            "to": "i2p",
+            "points": [
+              [
+                226,
+                44
+              ],
+              [
+                256,
+                44
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "i2p",
+            "to": "anchors",
+            "points": [
+              [
+                464,
+                44
+              ],
+              [
+                494,
+                44
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "rgb",
+            "to": "retrieval",
+            "points": [
+              [
+                122,
+                77
+              ],
+              [
+                122,
+                128
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "anchors",
+            "to": "l2w",
+            "points": [
+              [
+                598,
+                77
+              ],
+              [
+                598,
+                100
+              ],
+              [
+                360,
+                100
+              ],
+              [
+                360,
+                128
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "retrieval",
+            "to": "l2w",
+            "points": [
+              [
+                226,
+                161
+              ],
+              [
+                256,
+                161
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "anchors",
+            "to": "g2c",
+            "points": [
+              [
+                648,
+                77
+              ],
+              [
+                648,
+                128
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "l2w",
+            "to": "output",
+            "points": [
+              [
+                360,
+                193
+              ],
+              [
+                360,
+                270
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "g2c",
+            "to": "output",
+            "points": [
+              [
+                598,
+                193
+              ],
+              [
+                598,
+                306
+              ],
+              [
+                464,
+                306
+              ]
+            ],
+            "dashed": true
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · G2C 模块消融：平均 ATE-RMSE",
+        "alt": "完整方法 3.09 厘米，移除 G2C 6.11 厘米，I2P 替代 G2C 4.24 厘米，I2P 同时替代 4.63 厘米，ORB 词袋 3.96 厘米。",
+        "caption": "原论文表 4 四个采样场景平均值，单位 cm，越低越好；不是全数据集平均。",
+        "max": 7,
+        "axis": "7 cm",
+        "rows": [
+          {
+            "label": "完整方法",
+            "value": 3.09,
+            "display": "3.09",
+            "highlight": true
+          },
+          {
+            "label": "去掉 G2C",
+            "value": 6.11,
+            "display": "6.11"
+          },
+          {
+            "label": "I2P 替代 G2C",
+            "value": 4.24,
+            "display": "4.24"
+          },
+          {
+            "label": "I2P 替代两模块",
+            "value": 4.63,
+            "display": "4.63"
+          },
+          {
+            "label": "ORB 词袋检索",
+            "value": 3.96,
+            "display": "3.96"
+          }
+        ]
+      }
+    },
+    "arxiv-2612-06469": {
+      "paper_title": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
+      "related": [
+        "memory-driven-objectnav-vln",
+        "dynamic-map-updates",
+        "scene-representation-semantic-memory"
+      ],
+      "diagram": {
+        "title": "图 1 · DejaVenu：地点识别、物体更新与检索",
+        "alt": "RGB 图像经地点识别匹配或新增地点，物体分割与语义特征在地点内合并，访问历史记录见到或未见，查询返回图节点和图像路标。",
+        "caption": "地点图只记录拓扑邻接，不要求全局度量坐标；物体访问历史写入所在地点的条目。导航仍需独立的视觉或度量运动策略。",
+        "height": 380,
+        "nodes": [
+          {
+            "id": "rgb",
+            "x": 18,
+            "y": 12,
+            "w": 208,
+            "h": 66,
+            "lines": [
+              "RGB 多次遍历",
+              "连续图像观测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "place",
+            "x": 256,
+            "y": 12,
+            "w": 208,
+            "h": 66,
+            "lines": [
+              "地点特征匹配",
+              "重访或新增节点"
+            ],
+            "accent": true
+          },
+          {
+            "id": "graph",
+            "x": 494,
+            "y": 12,
+            "w": 208,
+            "h": 66,
+            "lines": [
+              "语义地点图",
+              "拓扑邻接关系"
+            ],
+            "accent": true
+          },
+          {
+            "id": "objects",
+            "x": 18,
+            "y": 136,
+            "w": 208,
+            "h": 68,
+            "lines": [
+              "SAM 2 / SigLIP",
+              "物体分割与特征"
+            ],
+            "accent": false
+          },
+          {
+            "id": "bank",
+            "x": 256,
+            "y": 136,
+            "w": 208,
+            "h": 68,
+            "lines": [
+              "地点内物体整合",
+              "特征 + 图像出处"
+            ],
+            "accent": true
+          },
+          {
+            "id": "history",
+            "x": 494,
+            "y": 136,
+            "w": 208,
+            "h": 68,
+            "lines": [
+              "访问历史",
+              "本次看见 1 / 0"
+            ],
+            "accent": true
+          },
+          {
+            "id": "query",
+            "x": 256,
+            "y": 280,
+            "w": 208,
+            "h": 68,
+            "lines": [
+              "文本检索 / 导航",
+              "目标地点 + 视觉路标"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "rgb",
+            "to": "place",
+            "points": [
+              [
+                226,
+                45
+              ],
+              [
+                256,
+                45
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "place",
+            "to": "graph",
+            "points": [
+              [
+                464,
+                45
+              ],
+              [
+                494,
+                45
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "rgb",
+            "to": "objects",
+            "points": [
+              [
+                122,
+                78
+              ],
+              [
+                122,
+                136
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "place",
+            "to": "bank",
+            "points": [
+              [
+                360,
+                78
+              ],
+              [
+                360,
+                136
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "objects",
+            "to": "bank",
+            "points": [
+              [
+                226,
+                170
+              ],
+              [
+                256,
+                170
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "bank",
+            "to": "history",
+            "points": [
+              [
+                464,
+                170
+              ],
+              [
+                494,
+                170
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "graph",
+            "to": "history",
+            "points": [
+              [
+                598,
+                78
+              ],
+              [
+                598,
+                136
+              ]
+            ],
+            "dashed": true
+          },
+          {
+            "from": "bank",
+            "to": "query",
+            "points": [
+              [
+                360,
+                204
+              ],
+              [
+                360,
+                280
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "history",
+            "to": "query",
+            "points": [
+              [
+                598,
+                204
+              ],
+              [
+                598,
+                314
+              ],
+              [
+                464,
+                314
+              ]
+            ],
+            "dashed": true
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 访问历史如何影响变化感知",
+        "alt": "DejaVenu 宏 F1 74.06%，去掉访问历史 55.17%，全局时间衰减 63.04%，最强整体基线 59.72%。",
+        "caption": "DejaZoo 测试集 Macro-F1。前三项是作者表 3 更新规则消融，最后一项是项目页最强整体对照 DepthAnything3；高者较好。",
+        "max": 100,
+        "axis": "100%",
+        "rows": [
+          {
+            "label": "完整 DejaVenu",
+            "value": 74.06,
+            "display": "74.06%",
+            "highlight": true
+          },
+          {
+            "label": "无访问历史",
+            "value": 55.17,
+            "display": "55.17%"
+          },
+          {
+            "label": "全局时间衰减",
+            "value": 63.04,
+            "display": "63.04%"
+          },
+          {
+            "label": "最强整体基线",
+            "value": 59.72,
+            "display": "59.72%"
+          }
+        ]
+      }
+    },
+    "arxiv-2612-11007": {
+      "paper_title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+      "related": [
+        "real-to-sim-scene-construction",
+        "robot-use-agent",
+        "mobile-manipulation"
+      ],
+      "diagram": {
+        "title": "图 1 · ReEmbody：源交互到目标本体训练数据",
+        "alt": "真实源机器人示范经源场景重建与重放，关系契约与接触证据指导目标控制器迭代，物理验收通过后用目标相机渲染并输出训练数据，供策略微调。",
+        "caption": "前两阶段保留任务关系并改写目标动作；物理验收与独立重放位于渲染之前。失败反馈回到控制程序迭代。最终策略微调属于论文流程，但不包含在当前仓库发布内容内。",
+        "height": 380,
+        "nodes": [
+          {
+            "id": "real1",
+            "x": 18,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "Real1 源示范",
+              "图像 / 动作 / 接触"
+            ],
+            "accent": false
+          },
+          {
+            "id": "sim1",
+            "x": 256,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "Sim1 源场景重放",
+              "关系契约 + 时序"
+            ],
+            "accent": true
+          },
+          {
+            "id": "controller",
+            "x": 494,
+            "y": 12,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "Sim2 目标控制器",
+              "LLM 程序修订"
+            ],
+            "accent": true
+          },
+          {
+            "id": "accept",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "目标物理验收",
+              "关系 / 碰撞 / 重放"
+            ],
+            "accent": true
+          },
+          {
+            "id": "render",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "Real2 目标数据",
+              "同步相机 / 状态 / 动作"
+            ],
+            "accent": true
+          },
+          {
+            "id": "train",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "策略微调",
+              "目标机器人策略"
+            ],
+            "accent": false
+          },
+          {
+            "id": "robot",
+            "x": 18,
+            "y": 283,
+            "w": 208,
+            "h": 65,
+            "lines": [
+              "目标真机测试",
+              "独立任务裁决"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "real1",
+            "to": "sim1",
+            "points": [
+              [
+                226,
+                44
+              ],
+              [
+                256,
+                44
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "sim1",
+            "to": "controller",
+            "points": [
+              [
+                464,
+                44
+              ],
+              [
+                494,
+                44
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "controller",
+            "to": "accept",
+            "points": [
+              [
+                598,
+                77
+              ],
+              [
+                598,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "accept",
+            "to": "controller",
+            "points": [
+              [
+                680,
+                145
+              ],
+              [
+                680,
+                77
+              ]
+            ],
+            "dashed": true
+          },
+          {
+            "from": "accept",
+            "to": "render",
+            "points": [
+              [
+                494,
+                180
+              ],
+              [
+                464,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "render",
+            "to": "train",
+            "points": [
+              [
+                256,
+                180
+              ],
+              [
+                226,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "train",
+            "to": "robot",
+            "points": [
+              [
+                122,
+                215
+              ],
+              [
+                122,
+                283
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 三项真机任务的合计成功率",
+        "alt": "Astribot S1 完成 47/60 次，78.3%，Franka 完成 51/60 次，85.0%。",
+        "caption": "作者表 1，两种目标本体各 60 次；每个机器人、每项任务 20 次。真实任务成功率并非合成轨迹通过率。",
+        "max": 100,
+        "axis": "100%",
+        "rows": [
+          {
+            "label": "Astribot S1",
+            "value": 78.3,
+            "display": "47/60",
+            "highlight": true
+          },
+          {
+            "label": "双臂 Franka",
+            "value": 85,
+            "display": "51/60",
+            "highlight": true
+          }
+        ]
+      }
+    }
+  }
+}

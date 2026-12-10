@@ -31,7 +31,10 @@
     "2612.06255": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
     "2612.06201": "RealRecon: Learning 3D Reconstruction on Real-World Data",
     "2612.05553": "World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds",
-    "2612.06124": "PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation"
+    "2612.06124": "PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation",
+    "2612.05911": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
+    "2612.06469": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
+    "2612.11007": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -83,6 +86,12 @@
       "title": "World as Interface · 3DWorld-Nav",
       "kind": "项目页",
       "title_source": "https://alexhf825.github.io/world-as-interface/"
+    },
+    "https://ai4ce.github.io/DejaVenu": {
+      "title": "DejaVenu · AI4CE Lab",
+      "kind": "项目主页",
+      "title_source": "https://ai4ce.github.io/DejaVenu/",
+      "status_note": "项目页注明代码和数据集暂为私有。"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { shareHead, actionBar, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import {buildObservationV2} from './observation-v2.mjs';
 
 // Editorial mechanism diagrams, not images copied from papers.
 const flows={
@@ -65,10 +66,11 @@ article p{margin:13px 0}.fact{padding:10px 0;border-bottom:1px solid #e5e9e1}.fa
 export function buildObservations({data,outDir='dist'}={}){
  const dir=path.join(outDir,'observations');fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
  const topics=Object.fromEntries(data.topics.map(t=>[t.id,t.label]));
- const ids=new Set();
+ const ids=new Set(), v2=[];
  for(const i of data.items){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(i.id)||ids.has(i.id))throw Error('Bad observation ID: '+i.id);ids.add(i.id);
   if(i.publish_approved!==true||i.owner_reviewed!==false||i.independently_tested!==false)throw Error('Evidence must be truthful: '+i.id);
+  if(i.detail_version===2){v2.push(buildObservationV2({item:i,topic:topics[i.topic],data,dir}));continue;}
   if(!flows[i.id]||flows[i.id].length!==4)throw Error('Missing research mechanism: '+i.id);
   const sourceMap=Object.fromEntries((i.sources||[]).map(s=>[s.id,s]));
   const facts=(i.facts||[]).map(f=>{
@@ -89,6 +91,7 @@ export function buildObservations({data,outDir='dist'}={}){
   const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+escape(i.summary)+'"><title>'+escape(i.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:i.title,description:i.summary,article:true,root:'../../'})+'<style>'+css+'</style></head><body><header class="site-header"><div class="header-inner"><a href="../../" class="brand"><span class="obs-logo" aria-hidden="true"></span><span>3D &amp; Robotics<small>Insights</small></span></a><nav><a href="../../#articles">技术观察</a><a href="../../reports/">深度报告</a></nav></div></header><main><article>'+body+'</article></main></body></html>';
   const target=path.join(dir,i.id);fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,'index.html'),html);
  }
+ fs.writeFileSync(path.join(dir,'v2-manifest.json'),JSON.stringify({schema_version:2,articles:v2},null,2)+'\n');
  console.log('Built '+ids.size+' static observation articles with original technical mechanism diagrams');
  return ids.size;
 }

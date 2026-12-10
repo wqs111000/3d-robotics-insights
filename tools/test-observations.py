@@ -51,6 +51,26 @@ for item in data['items']:
 for fig in manifest['figures']:
     assert hashlib.sha256((ROOT/'dist'/fig['path']).read_bytes()).hexdigest()==fig['sha256']
     checks+=1
+# v2 articles use an independent renderer; legacy enrichment is unchanged.
+v2=json.loads((ROOT/'dist/observations/v2-manifest.json').read_text())
+expected_v2={i['id'] for i in data['items'] if i.get('detail_version')==2}
+assert expected_v2=={a['id'] for a in v2['articles']}
+assert expected.isdisjoint(expected_v2)
+for entry in v2['articles']:
+    folder=ROOT/'dist'/entry['path']
+    raw=(folder/'index.html').read_text()
+    page=Page(); page.feed(raw)
+    assert 'data-observation-version="2"' in raw,entry['id']
+    assert all(s in page.ids for s in entry['sections']+['references','main'])
+    assert len(entry['sections'])==8 and entry['figures']==2
+    assert page.figures==2 and 'class="mechanism"' in raw and 'class="results-figure"' in raw
+    assert '<table>' in raw and 'class="math-display"' in raw and 'katex.min.css' in raw
+    assert all(a['href'][1:] in page.ids for a in page.anchors if a.get('href','').startswith('#'))
+    assert all('source-'+str(n) in page.ids for n in range(1,entry['source_count']+1))
+    assert entry['han']>=2000,entry['id']
+    assert (folder/'article.md').is_file()
+    checks+=10
+
 home=(ROOT/'dist/index.html').read_text()
 assert '<h1>技术观察</h1>' in home
 js=(ROOT/'app.js').read_text()
@@ -58,4 +78,4 @@ assert 'location.replace(articleURL(id))' in js
 assert 'dialog.showModal' not in js
 assert 'href="${articleURL(i.id)}"' in js
 checks+=4
-print(json.dumps({'status':'passed','articles':len(expected),'figures':len(manifest['figures']),'checks':checks},ensure_ascii=False))
+print(json.dumps({'status':'passed','articles':len(expected),'v2_articles':len(expected_v2),'figures':len(manifest['figures']),'checks':checks},ensure_ascii=False))

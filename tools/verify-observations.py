@@ -32,10 +32,24 @@ for entry in manifest['articles']:
 for fig in manifest['figures']:
     assert re.fullmatch(r'observations/assets/[a-z0-9-]+\.(?:png|jpg|gif)',fig['path'])
     assert hashlib.sha256(get(fig['path'])).hexdigest()==fig['sha256']
+v2=json.loads(get('observations/v2-manifest.json'))
+for entry in v2['articles']:
+    slug=entry['id']
+    assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug)
+    assert entry['path']=='observations/'+slug+'/'
+    page=get(entry['path']).decode()
+    for marker in ['data-observation-version="2"','class="mechanism"','class="results-figure"','class="math-display"','<table>','katex.min.css']:
+        assert marker in page,(slug,marker)
+    assert len(entry['sections'])==8 and entry['figures']==2
+    assert all('id="'+s+'"' in page for s in entry['sections'])
+    assert 'id="references"' in page and 'id="source-1"' in page
+    assert all('id="source-'+str(n)+'"' in page for n in range(1,entry['source_count']+1))
+    assert get(entry['path']+'article.md').decode().startswith('# ')
+
 home=get('').decode()
 assert '<h1>技术观察</h1>' in home
 assert 'location.replace(articleURL(id))' in home and 'dialog.showModal' not in home
-result={'status':'verified','commit':sha,'enriched_articles':len(manifest['articles']),'source_images':len(manifest['figures']),'image_warnings':manifest['image_warnings']}
+result={'status':'verified','commit':sha,'enriched_articles':len(manifest['articles']),'v2_articles':len(v2['articles']),'source_images':len(manifest['figures']),'image_warnings':manifest['image_warnings']}
 print(json.dumps(result,ensure_ascii=False),flush=True)
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n## Observation reader verification\n\n```json\n'+json.dumps(result,ensure_ascii=False,indent=2)+'\n```\n')
