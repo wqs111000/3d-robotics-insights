@@ -4,34 +4,36 @@
     {
       "id": "report-robot-use-agent",
       "slug": "robot-use-agent",
-      "title": "RUA 机器人使用智能体的控制接口与真机表现",
-      "subtitle": "从抓空后的纠错，到仿真成绩与真机验收",
-      "summary": "同一台机械臂，放积木入碗能成功 19/20 次，圆片嵌槽却只有 2/20。沿着感知、代码与运动控制的交接过程，对照两种 OpenRUA、JustRUA 和 Fast-RUA 的研究，拆解哪些改动真正提高了完成率。",
+      "title": "RUA：机器人使用智能体技术深度研究",
+      "subtitle": "技术原理、架构演进、代表项目、自进化与工程复现",
+      "summary": "系统梳理 RUA 四类控制接口与三类能力提升机制，深入分析 PEAR、Fast-RUA、JustRUA、EmbodiedEvo、PyRUA-REAL 等研究，讨论三维空间感知、模型后训练、仿真迁移与真机评测。",
       "category": "具身智能与机器人操作",
       "topics": [
         "Robot-Use Agent",
-        "OpenRUA",
+        "VLA / VLM",
+        "Harness",
+        "Self-Evolving RUA",
+        "PEAR",
         "Fast-RUA",
-        "机器人控制",
-        "视觉语言动作模型",
-        "真机评测"
+        "三维空间感知",
+        "Sim-to-Real"
       ],
       "content_file": "robot-use-agent.md",
       "sources_file": "robot-use-agent.sources.json",
-      "version": "1.0",
+      "version": "2.0",
       "series_number": 13,
-      "research_as_of": "2026-12-09",
-      "updated_at": "2026-12-09",
-      "content_completed_at": "2026-12-09T10:33:11+08:00",
+      "research_as_of": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "content_completed_at": "2026-12-10T01:59:44.549Z",
       "page_published_at": null,
       "timezone": "Asia/Shanghai",
       "publish_approved": true,
       "owner_reviewed": false,
       "independently_tested": false,
-      "figure_count": 3,
-      "reference_count": 17,
-      "evidence": "研究原文、作者实验表、第三方逐回合真机记录与官方技术文档",
-      "provenance_note": "研究数字来自所引团队，本站未独立复现实机。图表按原始计数重绘，蓝色积木场景与评测方案为编辑示例。",
+      "figure_count": 10,
+      "reference_count": 36,
+      "evidence": "研究论文、作者项目页与仓库、基准评测协议和第三方真机记录",
+      "provenance_note": "原始实验数据来自所引团队。架构与复现方案为编辑综合；7 幅新增原创概念图采用英文短标签、中文标题与图注；保留 3 幅原版原创图。本站未独立复现实机。",
       "related_items": [
         "arxiv-2611-26046",
         "arxiv-2611-17163"
@@ -46,6 +48,11 @@
           "date": "2026-12-09",
           "version": "1.0",
           "note": "梳理 RUA 接口与训练路线，核对仿真指标和实机逐项计数，加入三幅原创图表与上机评测设计。"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "2.0",
+          "note": "按十二章技术综述架构重写，补充 PEAR、Fast-RUA、RoboDawn、RoboICL、HexaShell、自进化 RUA，强化数学原理、空间感知、复现和证据边界；扩展至 36 项资料、10 幅原创图表。"
         }
       ]
     },

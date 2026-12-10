@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "report_id": "report-robot-use-agent",
-  "title": "RUA 机器人使用智能体的控制接口与真机表现",
-  "research_checked_on": "2026-12-09",
+  "title": "RUA：机器人使用智能体技术深度研究",
+  "research_checked_on": "2026-12-10",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
@@ -174,6 +174,196 @@
       "type": "project",
       "primary_source": true,
       "last_checked_on": "2026-12-09"
+    },
+    {
+      "reference_number": 18,
+      "id": "rua-18",
+      "title": "Tang 等｜Training Reasoning Models in Simulation to Natively Use Real Robots",
+      "url": "https://arxiv.org/abs/2611.18562",
+      "note": "PEAR 原始论文；仿真 RURL、真实双臂与跨任务评测。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 19,
+      "id": "rua-19",
+      "title": "MIT Han Lab｜PEAR 项目主页",
+      "url": "https://mit-han-lab.github.io/pear-blog/",
+      "note": "原始训练曲线、消融、训练设置与推理效率。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 20,
+      "id": "rua-20",
+      "title": "MIT Han Lab｜PEAR 训练与部署仓库",
+      "url": "https://github.com/mit-han-lab/pear",
+      "note": "仿真、权重、异步 RL、模型服务和机器人站支持列表。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 21,
+      "id": "rua-21",
+      "title": "Li 等｜EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence",
+      "url": "https://arxiv.org/abs/2610.18867",
+      "note": "Playground / Test 分离、技能与经验迁移实验。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 22,
+      "id": "rua-22",
+      "title": "EmbodiedEvo｜项目主页",
+      "url": "https://lab.einsia.ai/embodiedevo/",
+      "note": "作者图表、轨迹和分组结果。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 23,
+      "id": "rua-23",
+      "title": "Einsia｜EmbodiedEvo 源码",
+      "url": "https://github.com/Einsia/EmbodiedEvo",
+      "note": "持久仿真会话、skills 与 lessons、冻结测试流程。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 24,
+      "id": "rua-24",
+      "title": "Guo 等｜Transferring the Intelligence of VLMs to Robotic Control",
+      "url": "https://arxiv.org/abs/2609.22966",
+      "note": "RoboDawn 的离散动作、上下文示范及仿真和真机。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 25,
+      "id": "rua-25",
+      "title": "RoboDawn｜项目主页",
+      "url": "https://robodawn.top/",
+      "note": "原始项目、演示与代码入口。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 26,
+      "id": "rua-26",
+      "title": "Liu 等｜RoboICL: Embodied In-Context Learning with GPT-6 Astra",
+      "url": "https://arxiv.org/abs/2609.34261",
+      "note": "示范上下文、锚定记忆与评分协议。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 27,
+      "id": "rua-27",
+      "title": "Mosi-AI｜RoboICL 官方仓库",
+      "url": "https://github.com/Mosi-AI/RoboICL",
+      "note": "作者开放实现入口。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 28,
+      "id": "rua-28",
+      "title": "Gao 等｜HexaShell: A Thin Harness for Exploring the Limits of VLM Agents as Robot Coding Agents",
+      "url": "https://arxiv.org/abs/2610.23479",
+      "note": "轻量机器人接口与程序修订。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 29,
+      "id": "rua-29",
+      "title": "HexaFuture｜HexaShell 官方仓库",
+      "url": "https://github.com/HexaFuture/HexaShell",
+      "note": "12 月 4 日适配更新、通用工具、技能开关和实机协议。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 30,
+      "id": "rua-30",
+      "title": "Wang 等｜PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World",
+      "url": "https://arxiv.org/abs/2611.06768",
+      "note": "实机递归自改进、程序冻结及探索实验。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 31,
+      "id": "rua-31",
+      "title": "RobotEra｜Fast-RUA 官方项目主页",
+      "url": "https://roboterax.github.io/Fast-RUA/",
+      "note": "SFT 数据表、GRPO、训练曲线、真机任务与局限。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 32,
+      "id": "rua-32",
+      "title": "OpenRUA｜Research / Revisiting RUA",
+      "url": "https://openrua.ai/research",
+      "note": "讨论不公平预算、特权反馈与测试任务预置方案。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 33,
+      "id": "rua-33",
+      "title": "RoboDojo Benchmark｜官方网站",
+      "url": "https://robodojo-benchmark.com/",
+      "note": "42 个仿真任务、18 个真机任务与五类能力。",
+      "type": "benchmark",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 34,
+      "id": "rua-34",
+      "title": "RoboDojo Benchmark｜官方仿真榜与规则",
+      "url": "https://robodojo-benchmark.com/leaderboard?bench=sim",
+      "note": "2026-11-29 规则；星号标识非完全合规提交。",
+      "type": "benchmark",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 35,
+      "id": "rua-35",
+      "title": "RoboDojo Benchmark｜官方仓库",
+      "url": "https://github.com/robodojo-benchmark/RoboDojo",
+      "note": "12 月 1 日审计修复、评测与策略接口分离。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "reference_number": 36,
+      "id": "rua-36",
+      "title": "Zhou 等｜LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models",
+      "url": "https://arxiv.org/abs/2610.24587",
+      "note": "静态及运行时分布变化与鲁棒性评估。",
+      "type": "preprint",
+      "primary_source": true,
+      "last_checked_on": "2026-12-10"
     }
   ]
 }
