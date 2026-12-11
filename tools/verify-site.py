@@ -8,6 +8,7 @@ import time
 import urllib.request
 from urllib.parse import urljoin, urlsplit
 from illustrate import image_info
+from article_navigation import navigation_manifest, check_navigation
 
 base = os.environ['SITE_URL'].rstrip('/') + '/'
 expected = os.environ['GITHUB_SHA']
@@ -45,10 +46,17 @@ if '<h1>技术观察</h1>' not in home:
 
 with open('content/articles.json', 'r', encoding='utf-8') as stream:
     observation_data = json.load(stream)
+navigation = json.loads(fetch('article-navigation.json'))
+public_reports = json.loads(fetch('reports/index.json'))
+if navigation != navigation_manifest(observation_data, public_reports):
+    raise RuntimeError('Public article navigation order differs from published archive/listing')
+obs_navigation = {e['id']: e for e in navigation['collections']['observations']}
+report_navigation = {e['id']: e for e in navigation['collections']['reports']}
 for item in observation_data['items']:
     if item.get('publish_approved') is not True:
         raise RuntimeError('Unapproved observation in public build')
     page = fetch('observations/' + item['id'] + '/')
+    check_navigation(page, obs_navigation[item['id']])
     if '<h1>' + html.escape(item['title']) + '</h1>' not in page:
         raise RuntimeError('Observation title missing: ' + item['id'])
     if '<figure class="mechanism"' not in page:
@@ -59,7 +67,7 @@ if 'data-reports-nav' not in home or 'href="reports/"' not in home:
     raise RuntimeError('Homepage report entry is missing')
 if '<h1>深度报告</h1>' not in fetch('reports/'):
     raise RuntimeError('Report listing is missing')
-metadata = json.loads(fetch('reports/index.json'))
+metadata = public_reports
 reports = metadata.get('reports', [])
 figures = json.loads(fetch('reports/figures.json'))['figures']
 for report in reports:
@@ -69,6 +77,7 @@ for report in reports:
     if report.get('publish_approved') is not True:
         raise RuntimeError('Unapproved metadata is public')
     page = fetch('reports/' + slug + '/')
+    check_navigation(page, report_navigation[slug])
     if '<h1>' + html.escape(report['title']) + '</h1>' not in page:
         raise RuntimeError('Unexpected report page: ' + slug)
     ids = set(re.findall(r'\bid="([^"]+)"', page))
@@ -99,7 +108,7 @@ for asset in ['reports/reports.css', 'reports/reports.js']:
     if not fetch(asset).strip():
         raise RuntimeError('Empty report asset: ' + asset)
 result = {'status': 'verified', 'commit': expected, 'site': base,
-          'report_count': len(reports), 'observation_count': len(observation_data['items']), 'figure_count': len(figures),
+          'report_count': len(reports), 'observation_count': len(observation_data['items']), 'figure_count': len(figures), 'article_navigation_count': len(obs_navigation)+len(report_navigation),
           'verified_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
 print(json.dumps(result, ensure_ascii=False), flush=True)
 if os.environ.get('GITHUB_STEP_SUMMARY'):
