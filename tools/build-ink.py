@@ -1,5 +1,6 @@
 """Build the no-script reader from the same approved content as the public site."""
 import json
+from ink_books import edition
 import re
 from html import escape
 from pathlib import Path
@@ -56,6 +57,7 @@ def build(data, dest):
         issues.append(issue)
         toc = f'<p><span class="tag">第 {n} 期</span>　{escape(issue["date"])}</p>'
         toc += f'<h1>{escape(issue["focus_title"])}</h1><p>{escape(issue["focus_summary"])}</p>'
+        toc += f'<p>{link("Insights-"+n+".mobi", "下载本期到 Kindle · MOBI")}</p>'
         for k, a in enumerate(articles, 1):
             if not re.fullmatch(r"[a-z0-9-]+", a["id"]):
                 raise ValueError("Invalid observation id")
@@ -89,6 +91,9 @@ def build(data, dest):
         f'<a class="item" href="{i["number"]}.html"><small>{escape(i["date"])}</small><b>{escape(i["title"])}</b></a>'
         for i in issues))
     dest.mkdir(parents=True, exist_ok=True)
+    for issue in issues:
+        num = issue["number"]
+        (dest/f"Insights-{num}.mobi").write_bytes(edition([issue], "技术观察 · 第 "+num+" 期"))
     for name, html in pages.items():
         (dest/name).write_text(html, encoding="utf-8")
     print(f"Ink: {len(issues)} issues, {len(pages)} pages")
