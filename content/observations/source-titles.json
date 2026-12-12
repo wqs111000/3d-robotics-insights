@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-12-05",
+  "title_checked_on": "2026-12-12",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -34,7 +34,10 @@
     "2612.06124": "PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation",
     "2612.05911": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
     "2612.06469": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
-    "2612.11007": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer"
+    "2612.11007": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+    "2612.16950": "Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs",
+    "2612.16977": "Learning Vacancy Flow Fields for Clearance-Aware Online 3D Navigation with Directional Continuity",
+    "2612.17206": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "edited_on": "2026-12-10",
-  "scope": "第009期新增文章使用新版；既有详情页仍走 v1。所有示意与数据图均原创，数据图采用作者报告。",
+  "edited_on": "2026-12-12",
+  "scope": "新版独立技术观察；历史详情保留原有扩充层。原创示意图及作者结果重绘。",
   "items": {
     "arxiv-2612-05911": {
       "paper_title": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
@@ -765,6 +765,662 @@
             "label": "双臂 Franka",
             "value": 85,
             "display": "51/60",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    "arxiv-2612-16950": {
+      "paper_title": "Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs",
+      "related": [
+        "scene-representation-semantic-memory",
+        "dynamic-map-updates",
+        "active-perception-exploration"
+      ],
+      "diagram": {
+        "title": "图 1 · Scenic 技术机制",
+        "alt": "俯视 RGB / IMU / GPS：带时间戳的原始观测；异步语义分割：掩码与类别；GVIO 稀疏几何：局部平面与位姿；图像节点离散：地点格点与物体；多帧定位：地面交点与不确定性；持久场景图：地点 / 物体 / 区域",
+        "caption": "语义与位姿估计并行，节点在多帧几何中定位并进入持久图；不要求在线稠密重建。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "俯视 RGB / IMU / GPS",
+              "带时间戳的原始观测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "异步语义分割",
+              "掩码与类别"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "GVIO 稀疏几何",
+              "局部平面与位姿"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "图像节点离散",
+              "地点格点与物体"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "多帧定位",
+              "地面交点与不确定性"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "持久场景图",
+              "地点 / 物体 / 区域"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n0",
+            "to": "n2",
+            "points": [
+              [
+                122,
+                18
+              ],
+              [
+                122,
+                5
+              ],
+              [
+                598,
+                5
+              ],
+              [
+                598,
+                18
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "points": [
+              [
+                360,
+                88
+              ],
+              [
+                360,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                120
+              ],
+              [
+                360,
+                120
+              ],
+              [
+                360,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 五处场地真阳性物体定位误差",
+        "alt": "Scenic 平均误差 0.72 米，对照 4.23 米。",
+        "caption": "作者表 III 汇总；真阳性节点到标注物体的距离，落入标注区域记为零，不是所有检测或绝对 GPS 误差。",
+        "max": 5,
+        "axis": "5 m",
+        "rows": [
+          {
+            "label": "Scenic",
+            "value": 0.72,
+            "display": "0.72 m",
+            "highlight": true
+          },
+          {
+            "label": "Cladera 等",
+            "value": 4.23,
+            "display": "4.23 m"
+          }
+        ]
+      }
+    },
+    "arxiv-2612-16977": {
+      "paper_title": "Learning Vacancy Flow Fields for Clearance-Aware Online 3D Navigation with Directional Continuity",
+      "related": [
+        "active-perception-exploration",
+        "mobile-manipulation",
+        "dynamic-map-updates"
+      ],
+      "diagram": {
+        "title": "图 1 · VacFlow-Net 技术机制",
+        "alt": "占据地图与目标：自由区域连通性；源汇散度约束：边界与压力修正；数值流场教师：离线仿真样本；3D U-Net：几何条件特征；稠密 / 连续查询：速度向量预测；规划与运动检查：积分或局部控制",
+        "caption": "虚线表示离线数值教师的监督；在线利用几何与目标条件预测速度，仍须独立验证执行可行性。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "占据地图与目标",
+              "自由区域连通性"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "源汇散度约束",
+              "边界与压力修正"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "数值流场教师",
+              "离线仿真样本"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "3D U-Net",
+              "几何条件特征"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "稠密 / 连续查询",
+              "速度向量预测"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "规划与运动检查",
+              "积分或局部控制"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                112
+              ],
+              [
+                122,
+                112
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": true
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 3000 个已知地图样本的计算时间",
+        "alt": "数值流场 69.1 毫秒；VacFlow-Net 3.6 毫秒；A* 1.1 毫秒；Eikonal 17 毫秒。",
+        "caption": "作者表 I，0.2 m 网格；仅比较计算时间，不代表相同路径质量。数值解与网络 FPR0.10 分别为 73.7% 和 65.5%。",
+        "max": 75,
+        "axis": "75 ms",
+        "rows": [
+          {
+            "label": "数值 Vacancy Flow",
+            "value": 69.1,
+            "display": "69.1 ms"
+          },
+          {
+            "label": "VacFlow-Net",
+            "value": 3.6,
+            "display": "3.6 ms",
+            "highlight": true
+          },
+          {
+            "label": "A* 无膨胀",
+            "value": 1.1,
+            "display": "1.1 ms"
+          },
+          {
+            "label": "Eikonal",
+            "value": 17,
+            "display": "17.0 ms"
+          }
+        ]
+      }
+    },
+    "arxiv-2612-17206": {
+      "paper_title": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
+      "related": [
+        "geometry-foundation-models-slam",
+        "vision-language-navigation",
+        "real-to-sim-scene-construction"
+      ],
+      "diagram": {
+        "title": "图 1 · WarpGeo-VLA 技术机制",
+        "alt": "RGB / 指令 / 状态：语言条件观测；VLA 动作提议：候选末端相机位姿；当前深度估计：共享几何底座；未来视图重投影：覆盖与空洞掩码；动作 token 融合：未来几何分支；细化动作序列：执行后重新观察",
+        "caption": "候选动作和当前深度共同决定未来候选图像，未来几何分支细化动作；掩码表示重投影的未知区域。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "RGB / 指令 / 状态",
+              "语言条件观测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "VLA 动作提议",
+              "候选末端相机位姿"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "当前深度估计",
+              "共享几何底座"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "未来视图重投影",
+              "覆盖与空洞掩码"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "动作 token 融合",
+              "未来几何分支"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "细化动作序列",
+              "执行后重新观察"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n0",
+            "to": "n2",
+            "points": [
+              [
+                122,
+                18
+              ],
+              [
+                122,
+                5
+              ],
+              [
+                598,
+                5
+              ],
+              [
+                598,
+                18
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "points": [
+              [
+                360,
+                88
+              ],
+              [
+                360,
+                112
+              ],
+              [
+                122,
+                112
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                125
+              ],
+              [
+                122,
+                125
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · UAV-Flow-Sim 总体成功率消融",
+        "alt": "仅 VLA 79.49%，当前几何 79.12%，完整方案 83.88%。",
+        "caption": "作者表 3 同一 UAV-Flow-Sim 评测的 overall SR，不表示真实飞行安全率。",
+        "max": 100,
+        "axis": "100%",
+        "rows": [
+          {
+            "label": "仅 VLA",
+            "value": 79.49,
+            "display": "79.49%"
+          },
+          {
+            "label": "VLA + 当前几何",
+            "value": 79.12,
+            "display": "79.12%"
+          },
+          {
+            "label": "WarpGeo-VLA",
+            "value": 83.88,
+            "display": "83.88%",
             "highlight": true
           }
         ]
