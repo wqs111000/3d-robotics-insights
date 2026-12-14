@@ -2,6 +2,7 @@ import { shareHead, actionBar } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMath, inlineMathAt, copyMathAssets, mathCSS } from './math.mjs';
+import { richKinds, renderRichBlock, richCSS, richRuntime } from './rich-reports.mjs';
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeHref(value) {
@@ -93,11 +94,12 @@ export function renderMarkdown(markdown) {
   const s = lines[i].trim();
   if (!s) { i++; continue; }
   if (s.startsWith('```')) {
-   const isFlow=s==='```flow';
+   const kind=s.slice(3).trim(), isFlow=kind==='flow';
+   if(kind.startsWith('insight-')&&!richKinds.has(kind))throw new Error('Unknown report component: '+kind);
    const body = []; i++;
    while (i < lines.length && !lines[i].trim().startsWith('```')) body.push(lines[i++]);
    if (i === lines.length) throw new Error('Unclosed code fence');
-   i++; out.push(isFlow?renderFlow(body):`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
+   i++; out.push(isFlow?renderFlow(body):richKinds.has(kind)?renderRichBlock(kind,body):`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
   }
   if (s === '$$' || s === '\\[') {
    const closing = s === '$$' ? '$$' : '\\]', start = i + 1, body = []; i++;
@@ -162,7 +164,7 @@ export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const slugs=new Set();
  fs.rmSync(path.join(rootDir,outDir,'reports'),{recursive:true,force:true});
  const write=(p,body)=>{const full=path.join(rootDir,outDir,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body)};
- write('reports/reports.css',css+mathCSS+flowCSS);write('reports/reports.js',js);
+ write('reports/reports.css',css+mathCSS+flowCSS+richCSS);write('reports/reports.js',js+'\n'+richRuntime);
  copyMathAssets(path.join(rootDir,outDir,'reports/katex'));
  for(const r of reports){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)||slugs.has(r.slug))throw Error('Invalid/duplicate report slug');
