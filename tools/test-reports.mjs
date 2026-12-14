@@ -23,6 +23,23 @@ const parsed=renderMarkdown(fs.readFileSync('content/reports/mobile-manipulation
 test('citation anchors',()=>assert.match(parsed.html,/href="#ref-21"/));
 test('reference targets',()=>assert.match(parsed.html,/id="ref-32"/));
 test('tables accessible',()=>assert.match(parsed.html,/role="region" tabindex="0"/));
+test('declarative flow diagrams are static, accessible and escaped',()=>{
+ const fence=String.fromCharCode(96).repeat(3);
+ const html=renderMarkdown(fence+'flow\ntitle: Example\nstep: Input | Data\nstep: Verify | <script>alert(1)</script>\nfeedback: Retry\nnote: Schematic\n'+fence).html;
+ assert.match(html,/<figure class="report-flow">/);
+ assert.match(html,/<figcaption>Example<\/figcaption>/);
+ assert.match(html,/<ol class="flow-steps">/);
+ assert.match(html,/&lt;script&gt;/);
+ assert.doesNotMatch(html,/<script>/);
+ assert.match(html,/class="flow-feedback"/);
+ assert.throws(()=>renderMarkdown(fence+'flow\ntitle: Invalid\nstep: Only one | Data\n'+fence),/Flow needs/);
+});
+test('agentic report includes all seven flow diagrams',()=>{
+ const parsed=renderMarkdown(fs.readFileSync('content/reports/agentic-problem-solving.md','utf8'));
+ assert.equal((parsed.html.match(/class="report-flow"/g)||[]).length,7);
+ assert.equal(parsed.headings.length,16);
+ assert.equal(parsed.referenceCount,18);
+});
 test('raw HTML escaped',()=>assert.match(renderMarkdown('<img src=x onerror=alert(1)>').html,/&lt;img/));
 test('unsafe URL rejected',()=>assert.throws(()=>renderMarkdown('[bad](javascript:alert)')));
 test('missing citation rejected',()=>assert.throws(()=>renderMarkdown('example [999]')));
