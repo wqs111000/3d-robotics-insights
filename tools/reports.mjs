@@ -155,6 +155,34 @@ function frame({title,description,canonical,root,body,article=false}) {
  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5f0"><title>${escapeHTML(title)} · 3D &amp; Robotics Insights</title><meta name="description" content="${escapeHTML(description)}">${shareHead({base:new URL(root,canonical).href, title, description, canonical, article, root})}<link rel="stylesheet" href="${root}reports/katex/katex.min.css"><link rel="stylesheet" href="${root}reports/reports.css"></head><body id="top"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="header-inner"><a class="brand" href="${root}" aria-label="3D & Robotics Insights 首页"><img class="logo" src="${root}share/icon.svg" width="36" height="36" alt=""><span><strong>3D &amp; Robotics</strong><small>Insights</small></span></a><nav class="site-nav" aria-label="主导航"><a href="${root}">技术观察</a><a href="${root}reports/" aria-current="page">深度报告</a></nav></div><div class="progress" aria-hidden="true"><span id="reading-progress"></span></div></header>${body}<script src="${root}reports/reports.js" defer></script></body></html>`;
 }
 
+const spatialBoot = String.raw`
+(()=>{
+ const script=document.currentScript;if(!script)return;
+ const url=new URL('spatial-viewer.mjs',script.src).href;
+ let viewer;
+ for(const root of document.querySelectorAll('[data-spatial-kind]')){
+  const button=root.querySelector('.spatial-launch'),error=root.querySelector('.spatial-error');
+  if(!button||!error)continue;
+  let dispose=null;button.hidden=false;
+  button.addEventListener('click',async()=>{
+   if(dispose){dispose();dispose=null;button.textContent='启动三维交互';button.setAttribute('aria-expanded','false');return}
+   button.disabled=true;error.hidden=true;
+   try{
+    viewer??=import(url);const module=await viewer;
+    dispose=module.mountSpatial(root);button.textContent='关闭三维交互';button.setAttribute('aria-expanded','true');
+   }catch(e){viewer=null;error.textContent='交互加载失败；仍可阅读静态图。';error.hidden=false}
+   finally{button.disabled=false}
+  });
+ }
+})();`;
+const spatialCSS = [
+ '.spatial-svg{display:block;width:100%;height:auto;max-width:100%;font-family:system-ui,sans-serif}.article-body .spatial-status{font-size:12px;color:#394e42;margin:8px 0;overflow-wrap:anywhere;line-height:1.6}',
+ '.spatial-launch,.spatial-actions button{min-height:36px;padding:6px 12px;border:1px solid #b8cfc2;border-radius:5px;background:#edf2e9;color:#257f62;font-size:13px}.spatial-launch:disabled{opacity:.6}.spatial-error{font-size:12px;color:#9c452f}',
+ '.spatial-controls{display:grid;gap:7px;margin:12px 0}.spatial-controls label{display:grid;grid-template-columns:minmax(76px,100px) minmax(0,1fr) minmax(58px,auto);align-items:center;gap:8px;font-size:12px}.spatial-controls input{width:100%;min-width:0;accent-color:#257f62}.spatial-controls output{font-variant-numeric:tabular-nums;text-align:right}.spatial-actions{display:flex;gap:7px;flex-wrap:wrap}',
+ '@media(max-width:600px){.spatial-controls label{grid-template-columns:76px minmax(0,1fr) 60px;gap:5px}.spatial-svg text{font-size:14px}}',
+ '@media print{.spatial-static{display:block!important}.spatial-live,.spatial-launch,.spatial-error{display:none!important}.spatial-svg{max-height:100mm}.spatial-report{break-inside:avoid}}'
+].join('\n');
+
 export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const read = p=>fs.readFileSync(path.join(rootDir,p),'utf8');
  const index=JSON.parse(read('content/reports/index.json'));
@@ -164,8 +192,9 @@ export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const slugs=new Set();
  fs.rmSync(path.join(rootDir,outDir,'reports'),{recursive:true,force:true});
  const write=(p,body)=>{const full=path.join(rootDir,outDir,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body)};
- write('reports/reports.css',css+mathCSS+flowCSS+richCSS);write('reports/reports.js',js+'\n'+richRuntime);
+ write('reports/reports.css',css+mathCSS+flowCSS+richCSS+spatialCSS);write('reports/reports.js',js+'\n'+richRuntime+'\n'+spatialBoot);
  copyMathAssets(path.join(rootDir,outDir,'reports/katex'));
+ write('reports/spatial-viewer.mjs',fs.readFileSync(new URL('./spatial-viewer.mjs',import.meta.url),'utf8'));
  for(const r of reports){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)||slugs.has(r.slug))throw Error('Invalid/duplicate report slug');
   if(!/^[a-z0-9-]+\.md$/.test(r.content_file))throw Error('Invalid report content path');
