@@ -143,7 +143,7 @@ function project(bounds,yaw,pitch){
  const mid=[0,1,2].map(j=>(Math.min(...bounds.map(p=>p[j]))+Math.max(...bounds.map(p=>p[j])))/2);
  const radius=Math.max(0.1,...bounds.map(p=>Math.hypot(...p.map((v,i)=>v-mid[i]))));
  const scale=126/radius,a=rad(yaw),b=rad(pitch);
- return p=>{const [x,y,z]=p.map((v,i)=>v-mid[i]),u=Math.cos(a)*x-Math.sin(a)*y,v=Math.sin(a)*x+Math.cos(a)*y;return [320+u*scale,154+(Math.sin(b)*v-Math.cos(b)*z)*scale,Math.cos(b)*v+Math.sin(b)*z]};
+ return p=>{const [x,y,z]=p.map((v,i)=>v-mid[i]),u=Math.cos(a)*x-Math.sin(a)*y,v=Math.sin(a)*x+Math.cos(a)*y;return [240+u*scale,154+(Math.sin(b)*v-Math.cos(b)*z)*scale,Math.cos(b)*v+Math.sin(b)*z]};
 }
 function svg(d,m,state){
  const {shapes,status}=m.make(state),P=project(m.bounds,state.yaw,state.pitch);
@@ -158,7 +158,7 @@ function svg(d,m,state){
   if(s.type==='dot')return '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+s.r+'" fill="'+s.color+'"/>';
   return '<text x="'+fmt(x+5)+'" y="'+fmt(y-6)+'" fill="'+s.color+'" font-size="12" paint-order="stroke" stroke="white" stroke-width="2">'+E(s.t)+'</text>';
  }).join('');
- return {html:'<svg class="spatial-svg" viewBox="0 0 640 308" role="img" aria-label="'+E(d.title)+'；正交投影"><rect x="0.5" y="0.5" width="639" height="307" rx="8" fill="#f7faf8" stroke="#dce4da"/>'+body+'</svg>',status};
+ return {html:'<svg class="spatial-svg" viewBox="0 0 480 308" role="img" aria-label="'+E(d.title)+'；正交投影"><rect x="0.5" y="0.5" width="479" height="307" rx="8" fill="#f7faf8" stroke="#dce4da"/>'+body+'</svg>',status};
 }
 export function renderSpatial(raw){
  const d=validateSpatial(raw),m=makeModel(d),s=svg(d,m,initial(d,m));
@@ -166,7 +166,7 @@ export function renderSpatial(raw){
  return '<figure class="report-rich spatial-report" data-rich-component="spatial" data-spatial-kind="'+d.kind+'" data-spatial-config="'+E(JSON.stringify(d))+'"><figcaption>'+E(d.title)+'</figcaption><p class="rich-note">'+E(d.note)+'</p><div class="spatial-static">'+s.html+'<p class="spatial-status">'+E(s.status)+'</p></div><div class="spatial-live" hidden></div><p class="rich-note">'+E(description)+' 静态图保留于 PDF；交互仅在点击后加载。</p><button type="button" class="spatial-launch" hidden aria-expanded="false">启动三维交互</button><p class="spatial-error" role="status" hidden></p></figure>';
 }
 
-const control=(name,label,min,max,value)=>'<label>'+label+' <input type="range" data-control="'+name+'" min="'+min+'" max="'+max+'" step="1" value="'+value+'"><output data-value="'+name+'">'+value+'</output></label>';
+const control=(name,label,min,max,value)=>'<label>'+label+' <input type="range" data-control="'+name+'" min="'+min+'" max="'+max+'" step="'+(name==='turn'||name.startsWith('joint')?'any':'1')+'" value="'+value+'"><output data-value="'+name+'">'+value+'</output></label>';
 export function mountSpatial(root){
  const d=validateSpatial(JSON.parse(root.dataset.spatialConfig)),m=makeModel(d),state=initial(d,m),live=root.querySelector('.spatial-live');
  let timer=null,observer=null,disposed=false;
@@ -176,8 +176,8 @@ export function mountSpatial(root){
  const draw=()=>{
   if(disposed)return;
   const s=svg(d,m,state);q('.spatial-view').innerHTML=s.html;q('.spatial-status').textContent=s.status;
-  for(const n of ['yaw','pitch','turn','step'])if(input(n)){input(n).value=state[n];out(n).textContent=n==='step'?String(state[n]+1)+' / '+m.count:state[n]+'°'}
-  if(d.kind==='arm'){const angles=state.joints||d.data.poses[state.step];angles.forEach((v,i)=>{input('joint'+i).value=v;out('joint'+i).textContent=v+'°'})}
+  for(const n of ['yaw','pitch','turn','step'])if(input(n)){input(n).value=state[n];out(n).textContent=n==='step'?String(state[n]+1)+' / '+m.count:fmt(state[n])+'°'}
+  if(d.kind==='arm'){const angles=state.joints||d.data.poses[state.step];angles.forEach((v,i)=>{input('joint'+i).value=v;out('joint'+i).textContent=fmt(v)+'°'})}
  };
  const stop=()=>{if(timer!==null){clearInterval(timer);timer=null}if(q('[data-action="play"]'))q('[data-action="play"]').textContent='播放'};
  const advance=()=>{if(document.hidden||state.step>=m.count-1){stop();return}state.step++;state.joints=null;draw();if(state.step>=m.count-1)stop()};
