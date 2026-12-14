@@ -19,3 +19,4 @@ jobs:
           node-version: '22'
       - run: node tools/test-reports.mjs
       - run: node tools/test-rich-browser.mjs
+      - run: node tools/test-spatial-browser.mjs
