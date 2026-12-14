@@ -186,7 +186,7 @@
       ],
       "content_file": "interactive-navigation.md",
       "sources_file": "interactive-navigation.sources.json",
-      "version": "1.0",
+      "version": "1.1",
       "series_number": 12,
       "research_as_of": "2026-12-08",
       "updated_at": "2026-12-08",
@@ -199,7 +199,7 @@
       "figure_count": 3,
       "reference_count": 17,
       "evidence": "原始论文、作者实验表、官方基准与工程文档",
-      "provenance_note": "研究结果采用作者报告。图示与耗时算例为原创整理，未独立复现实机试验。",
+      "provenance_note": "研究结果采用作者报告。图示与耗时算例为原创整理，未独立复现实机试验。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
         "arxiv-2611-07417",
         "isaac-sim-nav2"
@@ -214,8 +214,14 @@
           "date": "2026-12-08",
           "version": "1.0",
           "note": "整理物理交互、设施协作与状态复核，核对真机与离线证据，新增三幅原创图表。"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.1",
+          "note": "新增轻量交互空间示例；全部为数学或程序化示意，未增加实测结论。"
         }
-      ]
+      ],
+      "spatial_count": 1
     },
     {
       "id": "report-nvidia-simready-central",
@@ -330,7 +336,7 @@
       ],
       "content_file": "real-to-sim-scene-construction.md",
       "sources_file": "real-to-sim-scene-construction.sources.json",
-      "version": "1.0",
+      "version": "1.1",
       "series_number": 9,
       "research_as_of": "2026-12-02",
       "updated_at": "2026-12-02",
@@ -343,7 +349,7 @@
       "figure_count": 3,
       "reference_count": 15,
       "evidence": "原始论文、固定仓库与官方接口文档核对 · 场景及实验均待验证",
-      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者实验未独立复现，未采集场景、训练模型、运行仿真或真机。网页构建验证不属于机器人实测。未调用额外模型 API 或购买资源。",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者实验未独立复现，未采集场景、训练模型、运行仿真或真机。网页构建验证不属于机器人实测。未调用额外模型 API 或购买资源。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
         "gsplat",
         "isaac-sim-nav2",
@@ -360,8 +366,14 @@
           "date": "2026-12-02",
           "version": "1.0",
           "note": "新增第 09 篇：12 章、15 组原始来源、3 幅原创示意。区分资产层、碰撞与 NavMesh、动态动画与物理，以及环境适配和未见场景泛化。"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.1",
+          "note": "新增轻量交互空间示例；全部为数学或程序化示意，未增加实测结论。"
         }
-      ]
+      ],
+      "spatial_count": 1
     },
     {
       "id": "report-geometry-foundation-models-slam",
@@ -381,7 +393,7 @@
       ],
       "content_file": "geometry-foundation-models-slam.md",
       "sources_file": "geometry-foundation-models-slam.sources.json",
-      "version": "1.0",
+      "version": "1.1",
       "series_number": 8,
       "research_as_of": "2026-12-02",
       "updated_at": "2026-12-02",
@@ -394,7 +406,7 @@
       "figure_count": 3,
       "reference_count": 15,
       "evidence": "原始论文与固定仓库快照核对 · 地图接口及实验均待验证",
-      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现；未运行模型、仿真或真机。网页构建和发布检查不属于算法实测。未调用额外模型 API。",
+      "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现；未运行模型、仿真或真机。网页构建和发布检查不属于算法实测。未调用额外模型 API。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
         "fast-livo2",
         "isaac-ros-nvblox",
@@ -410,8 +422,14 @@
           "date": "2026-12-02",
           "version": "1.0",
           "note": "新增第 08 篇：11 章、15 组原始来源、3 幅编辑示意。分开整组重建、因果流式与在线 SLAM；保留 VGGT-Ω 更新日期及预处理设置差异。"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.1",
+          "note": "新增轻量交互空间示例；全部为数学或程序化示意，未增加实测结论。"
         }
-      ]
+      ],
+      "spatial_count": 2
     },
     {
       "id": "report-memory-driven-objectnav-vln",
@@ -744,7 +762,7 @@
         "仿真与评测"
       ],
       "content_file": "mobile-manipulation.md",
-      "version": "1.1",
+      "version": "1.2",
       "research_as_of": "2026-11-11",
       "updated_at": "2026-11-11",
       "publish_approved": true,
@@ -752,7 +770,7 @@
       "independently_tested": false,
       "figure_count": 4,
       "evidence": "公开资料调研 · 关键来源复核 · 未独立实测",
-      "provenance_note": "由既有调研稿重编为公开长文；去除私人对话与设备归属信息，保留原始来源和技术边界。配图为署名的作者研究材料，中文图解为编辑说明，不是本站实验。",
+      "provenance_note": "由既有调研稿重编为公开长文；去除私人对话与设备归属信息，保留原始来源和技术边界。配图为署名的作者研究材料，中文图解为编辑说明，不是本站实验。 新增空间组件为原创数学或程序化示意。",
       "changelog": [
         {
           "date": "2026-11-11",
@@ -763,6 +781,11 @@
           "date": "2026-11-11",
           "version": "1.0",
           "note": "首个公开网页版：重排为13个章节，复核关键论据，区分作者结果与工程建议；保留32条参考资料并标注补充入口的核查限制。"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.2",
+          "note": "新增轻量交互空间示例；全部为数学或程序化示意，未增加实测结论。"
         }
       ],
       "related_items": [
@@ -772,7 +795,8 @@
         "arxiv-2611-07417"
       ],
       "presentation_updated_on": "2026-12-03",
-      "presentation_note": "公式由文本代码块改为构建期数学排版，补充变量说明；原资料截止日期和实测状态不变。"
+      "presentation_note": "公式由文本代码块改为构建期数学排版，补充变量说明；原资料截止日期和实测状态不变。",
+      "spatial_count": 1
     }
   ]
 }
