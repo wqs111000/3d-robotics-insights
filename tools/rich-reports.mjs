@@ -1,3 +1,4 @@
+import { renderSpatial } from './spatial-viewer.mjs';
 // Versioned declarative components for technical reports. Data only, no author-supplied code.
 const escape = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fail = message => { throw new Error('Rich report: '+message); };
@@ -83,7 +84,7 @@ export function renderDemo(raw){
  return '<figure class="report-rich rich-demo" data-rich-component="demo" data-demo="reliability" data-default-p="'+p+'" data-default-n="'+n+'">'+caption(title,note)+'<div class="rich-demo-controls" hidden><label>单步成功率 <input type="range" min="70" max="100" step="1" value="'+p+'" data-p aria-label="单步成功率百分比"><span data-p-label>'+p+'%</span></label><label>任务步骤 <input type="range" min="1" max="100" step="1" value="'+n+'" data-n aria-label="任务步骤数"><span data-n-label>'+n+'</span></label><button type="button" data-reset>恢复默认参数</button></div><div class="rich-demo-result"><span>参数：<span data-setting>'+p+'% × '+n+' 步</span></span><strong><output data-result aria-live="polite">'+r+'%</output></strong><span>全部步骤成功的概率</span></div>'+chart+'<p class="rich-note">公式：P = p^N。PDF 与禁用 JavaScript 的阅读器保留默认计算和曲线；网页可调整参数。</p></figure>';
 }
 
-export const richKinds=new Set(['insight-architecture','insight-chart','insight-demo']);
+export const richKinds=new Set(['insight-architecture','insight-chart','insight-demo','insight-spatial']);
 export function renderRichBlock(kind,lines){
  if(!Array.isArray(lines))fail('Expected component lines');
  const source=lines.join('\n');
@@ -94,6 +95,7 @@ export function renderRichBlock(kind,lines){
  if(kind==='insight-architecture')return renderArchitecture(d);
  if(kind==='insight-chart')return renderChart(d);
  if(kind==='insight-demo')return renderDemo(d);
+ if(kind==='insight-spatial')return renderSpatial(d);
  fail('Unknown component kind');
 }
 

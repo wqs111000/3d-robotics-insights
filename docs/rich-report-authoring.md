@@ -96,15 +96,74 @@
 }
 ```
 
+## 轻量三维科研组件 `insight-spatial`
+
+所有示例使用右手坐标系、Z 向上。只允许经过验证的结构化数据，构建时生成可访问的静态 SVG，用户点击启动按钮后才动态导入共享的本地渲染模块。无需 WebGL、GPU 服务器、第三方 CDN 或模型 API；浏览器只在交互或播放时重绘。PDF 保留固定投影和状态说明，Markdown 保留原始 JSON。关闭组件、离开可见区域或隐藏标签页时停止播放。
+
+| kind | data | 约束与含义 |
+| --- | --- | --- |
+| frames | translation, rotation, point | 3 元向量；rotation=[roll,pitch,yaw]（度），变换采用 Rz Ry Rx，位置单位 m |
+| trajectory | poses, reference（可选） | 每条 2–256 个三维位置样本（m）；按索引回放，非时间同步、非姿态估计 |
+| pathfinding | grid, start, goal | 2–24 行/列，等宽 0/1 字符串；起终点为零基 [x,y]，A* 四邻域，单位边代价 |
+| arm | lengths, baseHeight, poses | 两根连杆（m），底座高（m）；2–120 组 [yaw,shoulder,elbow] 角度（度） |
+| pointcloud | points | 2–512 个三维点（m），按相对高度着色；可旋转观察，无网格、纹理或真实 RGB |
+
+坐标绝对值不超过 1000 m；旋转角范围 -180° 至 180°。机械臂是简化三自由度模型；离散工作空间采样不等于安全可达域，角度序列不等于通过碰撞检测的规划。所有合成演示均需在 note 中注明，不得冒充实测数据。三维渲染采用正交投影；改变视角不修改数据。真实轨迹和点云发布前必须脱敏、降采样并确认数据权利。
+
+```insight-spatial
+{
+  "version": 1,
+  "title": "坐标变换",
+  "kind": "frames",
+  "note": "原创数学示意，单位 m 与度。",
+  "data": {
+    "translation": [
+      1,
+      0,
+      0.5
+    ],
+    "rotation": [
+      0,
+      0,
+      30
+    ],
+    "point": [
+      0.5,
+      0,
+      0
+    ]
+  }
+}
+```
+
+### 资源预算
+
+采用二进制容量单位（KiB/MiB），统计实际未压缩的部署文件。原生三维组件包含内联配置与静态 SVG；当前禁止外置空间资产、GLB、3DGS 和远程模型 URL。
+
+| 项目 | 上限 |
+| --- | ---: |
+| 共享按需渲染模块 | 100 KiB |
+| 每篇报告初始三维新增标记（含激活脚本） | 500 KiB |
+| 单个空间组件 | 2 MiB |
+| 每篇报告全部空间组件及共享模块 | 5 MiB |
+| 全站空间组件与共享模块 | 100 MiB |
+| 全站未压缩部署目录预警 | 300 MiB |
+| 全站未压缩部署目录阻断 | 500 MiB |
+
+构建后及 PDF 生成完成后运行 `node tools/check-resource-budget.mjs dist`。统计结果写入公开的 `resource-budget.json`，记录每篇报告的空间标记字节数、按需模块大小和部署目录容量。预算不包含浏览器缓存策略或每月实际访问流量；不能将容量检查当成流量监控。对大场景应另行设计共享资产、许可、降采样、加载和卸载策略，并单独审批。
+
+示例：[坐标与轨迹](https://wqs111000.github.io/3d-robotics-insights/reports/geometry-foundation-models-slam/) · [A*](https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/) · [机械臂](https://wqs111000.github.io/3d-robotics-insights/reports/mobile-manipulation/) · [点云](https://wqs111000.github.io/3d-robotics-insights/reports/real-to-sim-scene-construction/)。
+
 ## 配图及后续扩展
 
-真实研究图片仍使用 `content/reports/figures.json` 和受许可约束的本地/白名单资源，保留来源、替代文本与版权说明。不要从搜索结果直接复制图片。下一阶段再增加多图布局与三维模型预览；在明确本地 GLB 资产许可、尺寸上限、性能和无脚本后备图之前不允许任意外部三维资源。
+真实研究图片仍使用 `content/reports/figures.json` 和受许可约束的本地/白名单资源，保留来源、替代文本与版权说明。不要从搜索结果直接复制图片。多图布局和 GLB 场景预览仍待独立设计；当前仅允许轻量内联空间数据。
 
 ## 校验
 
-1. `node tools/test-reports.mjs`：组件约束、静态构建、数学公式、交互逻辑及旧文章回归。
-2. `node tools/build.mjs`：完整站点及原有图片、导航、墨水屏版构建。
-3. `node tools/export-report-pdfs.mjs` 和 `python3 tools/verify-report-pdfs.py`：PDF 生成与校验。
-4. 审阅桌面、移动端和 PDF；检查图表单位、证据口径、对比基线、默认实验值和来源链接，再批准发布。
+1. `node tools/test-reports.mjs`：组件约束、静态构建、数学公式、几何计算、资源预算与旧文章回归。
+2. `node tools/test-rich-browser.mjs` 与 `node tools/test-spatial-browser.mjs`：Chromium 桌面和移动尺寸测试，验证按需加载、交互和释放。
+3. `node tools/build.mjs`：完整站点及原有图片、导航、墨水屏版构建。
+4. `node tools/export-report-pdfs.mjs` 和 `python3 tools/verify-report-pdfs.py`：PDF 生成与校验。
+5. 审阅桌面、移动端和 PDF；检查图表单位、证据口径、对比基线、默认实验值和来源链接，再批准发布。
 
 真实示例：[第 015 篇深度报告](https://wqs111000.github.io/3d-robotics-insights/reports/agentic-problem-solving/)。

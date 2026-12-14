@@ -29,6 +29,8 @@ jobs:
         run: |
           node tools/export-report-pdfs.mjs
           python3 tools/verify-report-pdfs.py
+      - name: Enforce final uncompressed deployment budget
+        run: node tools/check-resource-budget.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

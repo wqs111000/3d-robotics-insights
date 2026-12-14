@@ -1,3 +1,4 @@
+import { checkResourceBudget } from './check-resource-budget.mjs';
 import { shareHead, actionBar, homeTitle, homeDescription, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -29,3 +30,5 @@ for (const script of ['tools/test-figures.py','tools/illustrate.py','tools/expan
  if(result.error || result.status!==0) throw new Error(`Site build stage failed: ${script}`);
 }
 fs.writeFileSync('dist/build-info.json',JSON.stringify({commit:process.env.GITHUB_SHA||null,built_at:new Date().toISOString()},null,2)+'\n');
+
+checkResourceBudget('dist',{write:true});
