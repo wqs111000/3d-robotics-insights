@@ -2,6 +2,57 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-agentic-problem-solving",
+      "slug": "agentic-problem-solving",
+      "title": "从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革",
+      "subtitle": "大模型 Agent、算法调度、外部验证与反馈闭环的统一技术架构",
+      "summary": "从算法选择、ReAct、SWE-agent、FunSearch 和 AlphaEvolve，到 SimNet++ 与 Fast-RUA，系统分析 Agent 如何动态组织专业算法、验证候选解、分配推理预算、诊断失败并完成复杂任务，明确三维重建和机器人应用的技术边界、可靠性及评估方法。",
+      "category": "Agentic AI 与算法架构",
+      "topics": [
+        "Agentic AI",
+        "Algorithm Orchestration",
+        "Verifier",
+        "Agent Harness",
+        "Test-Time Scaling",
+        "AlphaEvolve",
+        "SimNet++",
+        "Fast-RUA",
+        "Real-to-Sim"
+      ],
+      "content_file": "agentic-problem-solving.md",
+      "sources_file": "agentic-problem-solving.sources.json",
+      "version": "1.0",
+      "series_number": 15,
+      "research_as_of": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "content_completed_at": null,
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 0,
+      "flow_count": 7,
+      "reference_count": 18,
+      "evidence": "原始论文、作者项目页与工程文档",
+      "provenance_note": "研究定量结果来自原作者；架构、公式、能力分级及七幅静态流程示意为编辑综合，未进行独立复现。",
+      "related_items": [],
+      "related_reports": [
+        "report-robot-use-agent",
+        "report-real-to-sim-scene-construction",
+        "report-geometry-foundation-models-slam",
+        "report-habitat-indoor-scene-datasets",
+        "report-interactive-navigation"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-14",
+          "version": "1.0",
+          "note": "新增独立技术综述，包含 15 个正文专题、7 幅流程图及 18 条参考资料。"
+        }
+      ]
+    },
+    {
       "id": "report-habitat-indoor-scene-datasets",
       "slug": "habitat-indoor-scene-datasets",
       "title": "Habitat 室内三维仿真场景是如何构建的？",
