@@ -19,7 +19,7 @@ const list=(value,min,max)=>{
 };
 const titleNote=(d)=>({title:str(d.title),note:str(d.note,600)});
 const colors=['#257f62','#386fa4','#ac7042','#735b96'];
-const fmt=n=>Number(n.toFixed(4)).toString();
+const fmt=n=>Number(n.toPrecision(6)).toString();
 const caption=(title,note)=>'<figcaption>'+escape(title)+'</figcaption><p class="rich-note">'+escape(note)+'</p>';
 const textTable=(headers,rows)=>'<div class="table-scroll rich-data" role="region" tabindex="0" aria-label="图表原始数据"><table><thead><tr>'+headers.map(t=>'<th scope="col">'+escape(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((t,i)=>i===0?'<th scope="row">'+escape(t)+'</th>':'<td>'+escape(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 
@@ -53,7 +53,7 @@ export function renderChart(raw){
  const legend='<div class="rich-legend">'+series.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+escape(s.label)+'</span>').join('')+'</div>';
  let graphic;
  if(d.kind==='bar'){
-  graphic='<div class="rich-bars" role="img" aria-label="'+escape(title+'；单位：'+unit)+'">'+labels.map((label,i)=>'<div class="rich-bar-group"><strong>'+escape(label)+'</strong>'+series.map((s,j)=>'<div class="rich-bar-row"><span class="rich-bar-name">'+escape(s.label)+'</span><div class="rich-bar-track"><span style="width:'+fmt(s.values[i]/max*100)+'%;background:'+colors[j]+'"></span></div><b>'+fmt(s.values[i])+' '+escape(unit)+'</b></div>').join('')+'</div>').join('')+'</div>';
+  graphic='<div class="rich-bars" role="img" aria-label="'+escape(title+'；单位：'+unit)+'">'+labels.map((label,i)=>'<div class="rich-bar-group"><strong>'+escape(label)+'</strong>'+series.map((s,j)=>'<div class="rich-bar-row"><span class="rich-bar-name">'+escape(s.label)+'</span><div class="rich-bar-track"><span style="width:'+fmt(s.values[i]/max*100)+'%;background:'+colors[j]+'"></span></div><b>'+String(s.values[i])+' '+escape(unit)+'</b></div>').join('')+'</div>').join('')+'</div>';
  }else{
   const x=i=>64+i/(labels.length-1)*540,y=v=>226-(v-min)/(max-min)*194;
   let marks='';
@@ -62,7 +62,7 @@ export function renderChart(raw){
   const lines=series.map((s,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" stroke-dasharray="'+['none','7 3','2 3','10 3 2 3'][j]+'" points="'+s.values.map((v,i)=>fmt(x(i))+','+fmt(y(v))).join(' ')+'"/>'+s.values.map((v,i)=>'<circle cx="'+fmt(x(i))+'" cy="'+fmt(y(v))+'" r="3" fill="'+colors[j]+'"/>').join('')).join('');
   graphic='<svg class="rich-plot" viewBox="0 0 640 270" role="img" aria-label="'+escape(title+'；单位：'+unit)+'"><text x="64" y="16">'+escape(unit)+'</text>'+marks+'<path d="M64 32 V226 H604" class="rich-axis"/>'+lines+'</svg>';
  }
- return '<figure class="report-rich rich-chart" data-rich-component="chart">'+caption(title,note)+legend+graphic+'<details class="rich-chart-data" open><summary>图表数据（'+escape(unit)+'）</summary>'+textTable(['类别',...series.map(s=>s.label)],labels.map((l,i)=>[l,...series.map(s=>fmt(s.values[i]))]))+'</details></figure>';
+ return '<figure class="report-rich rich-chart" data-rich-component="chart">'+caption(title,note)+legend+graphic+'<details class="rich-chart-data" open><summary>图表数据（'+escape(unit)+'）</summary>'+textTable(['类别',...series.map(s=>s.label)],labels.map((l,i)=>[l,...series.map(s=>String(s.values[i]))]))+'</details></figure>';
 }
 
 // Fixed, reviewed calculation; authored data never becomes executable code.
@@ -85,11 +85,12 @@ export function renderDemo(raw){
 
 export const richKinds=new Set(['insight-architecture','insight-chart','insight-demo']);
 export function renderRichBlock(kind,lines){
+ if(!Array.isArray(lines))fail('Expected component lines');
  const source=lines.join('\n');
  if(source.length>24000)fail('Component too large');
  let d;
  try{d=JSON.parse(source);}catch{fail('Component must be valid JSON');}
- if(!d||d.version!==1)fail('Unsupported component version');
+ if(!d||typeof d!=='object'||Array.isArray(d)||d.version!==1)fail('Unsupported component version');
  if(kind==='insight-architecture')return renderArchitecture(d);
  if(kind==='insight-chart')return renderChart(d);
  if(kind==='insight-demo')return renderDemo(d);
