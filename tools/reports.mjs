@@ -60,6 +60,29 @@ function tableCells(row) {
  return cells;
 }
 
+// A small, declarative flow block for AI-authored reports. No HTML, JS or URLs.
+export function renderFlow(lines) {
+ const data={title:'',steps:[],feedback:'',note:''};
+ for(const raw of lines){
+  if(!raw.trim())continue;
+  const match=raw.match(/^(title|step|feedback|note):\s*(.+)$/);
+  if(!match)throw new Error('Invalid flow diagram line: '+raw);
+  const [,key,value]=match;
+  if(key==='step'){
+   const parts=value.split('|').map(x=>x.trim());
+   if(parts.length!==2||parts.some(x=>!x)||parts.some(x=>x.length>160))throw new Error('Flow step needs label | description');
+   data.steps.push(parts);
+  }else{
+   if(data[key]||value.length>500)throw new Error('Duplicate or oversized flow '+key);
+   data[key]=value;
+  }
+ }
+ if(!data.title||data.steps.length<2||data.steps.length>8)throw new Error('Flow needs a title and 2–8 steps');
+ const e=escapeHTML;
+ return '<figure class="report-flow"><figcaption>'+e(data.title)+'</figcaption><ol class="flow-steps">'+data.steps.map(([label,description])=>'<li><strong>'+e(label)+'</strong><span>'+e(description)+'</span></li>').join('')+'</ol>'+(data.feedback?'<p class="flow-feedback"><strong>反馈 ↺</strong> '+e(data.feedback)+'</p>':'')+(data.note?'<p class="flow-note">'+e(data.note)+'</p>':'')+'</figure>';
+}
+const flowCSS = '.report-flow{margin:26px 0;padding:18px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;break-inside:avoid}.report-flow figcaption{font-size:15px;font-weight:650;color:var(--ink);margin:0 0 18px}.article-body .flow-steps{display:flex;flex-wrap:wrap;gap:22px;list-style:none;padding:0;margin:0}.article-body .flow-steps li{position:relative;flex:1 1 100px;min-width:0;margin:0;padding:12px 10px;border:1px solid #b8cfc2;border-radius:6px;background:#edf2e9;text-align:center;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.flow-steps li strong,.flow-steps li span{display:block}.flow-steps li span{font-size:12px;color:#4f6458;margin-top:5px}.flow-steps li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--green);font-size:16px}.article-body .flow-feedback{margin:14px 0 0;border-left:3px solid #ac8350;padding:7px 10px;background:#f7f2e8;font-size:12px;color:#695331}.article-body .flow-note{margin:12px 0 0;color:var(--muted);font-size:12px}@media(max-width:600px){.article-body .flow-steps{flex-direction:column;gap:20px}.article-body .flow-steps li{flex:auto}.flow-steps li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-23px;transform:translateX(50%)}}@media print{.report-flow{break-inside:avoid;margin:18px 0;padding:10px}.article-body .flow-steps{flex-wrap:nowrap;gap:18px}.article-body .flow-steps li{flex:1 1 0;font-size:9pt}.flow-steps li span,.article-body .flow-feedback,.article-body .flow-note{font-size:8pt}}';
+
 // Deliberately small Markdown subset; raw HTML is escaped, not executed.
 export function renderMarkdown(markdown) {
  const lines = markdown.replace(/\r/g, '').split('\n'), out = [], headings = [], used = new Set();
@@ -70,10 +93,11 @@ export function renderMarkdown(markdown) {
   const s = lines[i].trim();
   if (!s) { i++; continue; }
   if (s.startsWith('```')) {
+   const isFlow=s==='```flow';
    const body = []; i++;
    while (i < lines.length && !lines[i].trim().startsWith('```')) body.push(lines[i++]);
    if (i === lines.length) throw new Error('Unclosed code fence');
-   i++; out.push(`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
+   i++; out.push(isFlow?renderFlow(body):`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
   }
   if (s === '$$' || s === '\\[') {
    const closing = s === '$$' ? '$$' : '\\]', start = i + 1, body = []; i++;
@@ -138,7 +162,7 @@ export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const slugs=new Set();
  fs.rmSync(path.join(rootDir,outDir,'reports'),{recursive:true,force:true});
  const write=(p,body)=>{const full=path.join(rootDir,outDir,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body)};
- write('reports/reports.css',css+mathCSS);write('reports/reports.js',js);
+ write('reports/reports.css',css+mathCSS+flowCSS);write('reports/reports.js',js);
  copyMathAssets(path.join(rootDir,outDir,'reports/katex'));
  for(const r of reports){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)||slugs.has(r.slug))throw Error('Invalid/duplicate report slug');
