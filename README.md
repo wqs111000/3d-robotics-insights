@@ -83,6 +83,10 @@ feedback: 未通过时返回 Agent 重新规划
 
 在 Markdown 基础上，报告支持 `insight-architecture`（分层架构图）、`insight-chart`（数据图表及原始数据表）与 `insight-demo`（经测试的参数实验）声明式组件。构建时静态渲染，网页使用本地脚本增强交互；PDF 与无脚本阅读器保留默认结果。组件规范、ChatGPT 写作约定及示例见 [富文本技术报告编写规范](docs/rich-report-authoring.md)。
 
+### 轻量三维科研可视化
+
+使用 `insight-spatial` 组件，在报告中嵌入坐标变换、SLAM 位置轨迹、A* 栅格搜索、简化机械臂运动学与轻量点云。静态 SVG 在构建时生成，点击后按需加载本地三维模块；不使用第三方引擎或服务器计算。资源预算检查在构建及 PDF 导出后执行，预警 300 MiB、阻断 500 MiB，结果见 [全站资源统计](https://wqs111000.github.io/3d-robotics-insights/resource-budget.json)。具体数据规范见 [富文本报告编写规范](docs/rich-report-authoring.md)。
+
 ### 内容与发布
 
 | 路径 | 用途 |
