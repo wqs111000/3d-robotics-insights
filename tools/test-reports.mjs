@@ -4,6 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { renderMarkdown, buildReports } from './reports.mjs';
 import vm from 'node:vm';
+import { transformPoint, armFK, trajectoryLength, aStar, validateSpatial, renderSpatial } from './spatial-viewer.mjs';
+import { checkResourceBudget, limits } from './check-resource-budget.mjs';
 import { reliability, reliabilityPlot, richRuntime } from './rich-reports.mjs';
 let checks=0;
 const test=(label,fn)=>{fn();checks++;console.log(`PASS ${label}`)};
@@ -104,6 +106,54 @@ test('agentic report component counts and source citations match metadata',()=>{
  assert.equal(parsed.headings.length,16);
  assert.equal(parsed.referenceCount,18);
 });
+test('spatial geometry and deterministic A* are numerically correct',()=>{
+ const close=(p,q)=>p.forEach((v,i)=>assert.ok(Math.abs(v-q[i])<1e-9));
+ close(transformPoint([1,0,0],[1,2,3],[0,0,90]),[1,3,3]);
+ close(armFK([1,1],0.5,[90,0,90]).at(-1),[0,1,1.5]);
+ assert.equal(trajectoryLength([[0,0,0],[3,4,0],[3,4,2]]),7);
+ const search=aStar(['000','010','000'],[0,1],[2,1]);
+ assert.equal(search.path.length,5);
+ assert.ok(search.path.every(([x,y])=>['000','010','000'][y][x]==='0'));
+ assert.equal(aStar(['010','010','010'],[0,0],[2,2]).path.length,0);
+ assert.equal(aStar(['00','00'],[0,0],[0,0]).path.length,1);
+});
+test('spatial schemas reject malicious fields and oversized geometry; fallback is static',()=>{
+ const fixture={version:1,title:'<script>not code</script>',kind:'frames',note:'test',data:{translation:[1,2,3],rotation:[0,0,90],point:[1,0,0]}};
+ const html=renderSpatial(fixture);
+ assert.match(html,/class="spatial-svg"/);
+ assert.match(html,/class="spatial-launch" hidden/);
+ assert.match(html,/&lt;script&gt;/);
+ assert.doesNotMatch(html,/<script>|<iframe>/);
+ assert.throws(()=>validateSpatial({...fixture,src:'https://example.com'}),/Unexpected fields/);
+ assert.throws(()=>validateSpatial({...fixture,kind:'pointcloud',data:{points:Array.from({length:513},()=>[0,0,0])}}),/Invalid array length/);
+ assert.throws(()=>validateSpatial({...fixture,kind:'pathfinding',data:{grid:['10','00'],start:[0,0],goal:[1,1]}}),/free cells/);
+ assert.throws(()=>validateSpatial({...fixture,data:{...fixture.data,point:[Infinity,0,0]}}),/Invalid number/);
+});
+test('all published report spatial counts match metadata',()=>{
+ let count=0;const kinds=new Set();
+ for(const r of index.reports){
+  const md=fs.readFileSync('content/reports/'+r.content_file,'utf8'),html=renderMarkdown(md).html;
+  const matches=[...html.matchAll(/data-spatial-kind="([^"]+)"/g)];
+  assert.equal(matches.length,r.spatial_count||0,r.slug);
+  count+=matches.length;for(const m of matches)kinds.add(m[1]);
+ }
+ assert.equal(count,5);assert.deepEqual([...kinds].sort(),['arm','frames','pathfinding','pointcloud','trajectory']);
+});
+test('resource budget counts uncompressed bytes and rejects oversized deployment and external assets',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'resource-budget-'));
+ try{
+  fs.mkdirSync(path.join(dir,'reports','demo'),{recursive:true});
+  fs.writeFileSync(path.join(dir,'reports','spatial-viewer.mjs'),'test');
+  fs.writeFileSync(path.join(dir,'reports','demo','index.html'),'<figure data-rich-component="spatial">test</figure>');
+  const s=checkResourceBudget(dir);
+  assert.equal(s.viewerBytes,4);assert.equal(s.reports.length,1);
+  assert.equal(s.siteBytes,4+Buffer.byteLength('<figure data-rich-component="spatial">test</figure>'));
+  assert.throws(()=>checkResourceBudget(dir,{thresholds:{...limits,initialSpatialPerReport:4}}),/initial spatial/);
+  assert.throws(()=>checkResourceBudget(dir,{thresholds:{...limits,siteHard:4}}),/hard deployment/);
+  fs.mkdirSync(path.join(dir,'reports','spatial-assets'));fs.writeFileSync(path.join(dir,'reports','spatial-assets','demo.glb'),'data');
+  assert.throws(()=>checkResourceBudget(dir),/External spatial assets/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});
 test('raw HTML escaped',()=>assert.match(renderMarkdown('<img src=x onerror=alert(1)>').html,/&lt;img/));
 test('unsafe URL rejected',()=>assert.throws(()=>renderMarkdown('[bad](javascript:alert)')));
 test('missing citation rejected',()=>assert.throws(()=>renderMarkdown('example [999]')));
@@ -164,6 +214,7 @@ try {
   assert.ok(read('reports/katex/LICENSE').includes('The MIT License'));
   assert.ok(!fs.existsSync(path.join(dir,'dist/reports/katex/katex.mjs')));
  });
+ test('spatial reports ship a local on-demand module and stay within budget',()=>{const s=checkResourceBudget(path.join(dir,'dist'));assert.equal(s.reports.length,4);assert.equal(s.reports.reduce((n,r)=>n+r.components,0),5);assert.ok(s.viewerBytes>0&&s.viewerBytes<100*1024);const page=read('reports/geometry-foundation-models-slam/index.html');assert.match(page,/data-spatial-kind="frames"/);assert.doesNotMatch(page,/<script[^>]+spatial-viewer/);assert.match(read('reports/reports.js'),/import\(url\)/);});
  test('home data bytes preserved',()=>assert.ok(read('index.html').includes(originalData)));
  test('home navigation integrated',()=>assert.match(read('index.html'),/href="reports\/"/));
  for(const r of index.reports.filter(r=>r.publish_approved)){
