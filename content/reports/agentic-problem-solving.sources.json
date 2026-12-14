@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "report_id": "report-agentic-problem-solving",
+  "title": "从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革",
+  "research_checked_on": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "agentic-1",
+      "title": "Rice｜The Algorithm Selection Problem（1976）",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0065245808605203",
+      "note": "算法选择的经典问题形式化。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 2,
+      "id": "agentic-2",
+      "title": "Ahn 等｜Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，2022）",
+      "url": "https://say-can.github.io/",
+      "note": "语言模型与技能可执行性结合。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 3,
+      "id": "agentic-3",
+      "title": "Yao 等｜ReAct: Synergizing Reasoning and Acting in Language Models（ICLR 2023）",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "note": "推理、动作与环境观察闭环。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 4,
+      "id": "agentic-4",
+      "title": "Schick 等｜Toolformer: Language Models Can Teach Themselves to Use Tools（2023）",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "note": "语言模型学习调用工具。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 5,
+      "id": "agentic-5",
+      "title": "Shinn 等｜Reflexion: Language Agents with Verbal Reinforcement Learning（2023）",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "note": "语言反馈、情景记忆与重试。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 6,
+      "id": "agentic-6",
+      "title": "Romera-Paredes 等｜Mathematical Discoveries from Program Search with Large Language Models（FunSearch，2023 在线发表）",
+      "url": "https://www.nature.com/articles/s41586-023-06924-6",
+      "note": "程序生成、自动评价与搜索。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 7,
+      "id": "agentic-7",
+      "title": "Valmeekam 等｜On the Planning Abilities of Large Language Models: A Critical Investigation（2023）",
+      "url": "https://arxiv.org/abs/2305.15771",
+      "note": "规划能力与外部验证的研究。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 8,
+      "id": "agentic-8",
+      "title": "Huang 等｜Large Language Models Cannot Self-Correct Reasoning Yet（ICLR 2024）",
+      "url": "https://arxiv.org/abs/2310.01798",
+      "note": "无外部反馈的自我修正局限。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 9,
+      "id": "agentic-9",
+      "title": "Yang 等｜SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering（NeurIPS 2024）",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "note": "ACI 与软件工程评测，SWE-bench pass@1 12.5%。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 10,
+      "id": "agentic-10",
+      "title": "Lu 等｜The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（2024）",
+      "url": "https://arxiv.org/abs/2408.06292",
+      "note": "自动科研工作流与评审边界。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 11,
+      "id": "agentic-11",
+      "title": "Kapoor 等｜AI Agents That Matter（2024）",
+      "url": "https://arxiv.org/abs/2407.01502",
+      "note": "联合评价成本、任务性能与评测设计。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 12,
+      "id": "agentic-12",
+      "title": "Yao 等｜τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains（2024）",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "note": "终态裁决及 pass^k 可靠性指标。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 13,
+      "id": "agentic-13",
+      "title": "Anthropic｜Building Effective Agents（2024）",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "note": "固定工作流与动态 Agent 的工程区别。",
+      "type": "documentation",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 14,
+      "id": "agentic-14",
+      "title": "Snell 等｜Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters（2024 预印本 / ICLR 2025）",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "note": "按任务难度分配推理计算的实验。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 15,
+      "id": "agentic-15",
+      "title": "Novikov 等｜AlphaEvolve: A coding agent for scientific and algorithmic discovery（2025）",
+      "url": "https://arxiv.org/abs/2506.13131",
+      "note": "进化代码搜索、自动评价及复数矩阵乘法。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 16,
+      "id": "agentic-16",
+      "title": "Sun 等｜Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents（2026）",
+      "url": "https://arxiv.org/abs/2606.04874",
+      "note": "长程规划、工具扰动、不可解任务识别。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 17,
+      "id": "agentic-17",
+      "title": "Guo 等｜Fast-RUA: Post-Training a Real-Time Robot-Use Agent（2026）",
+      "url": "https://arxiv.org/abs/2612.06021",
+      "note": "三维工具、SFT、仿真 RL、LIBERO 与 RoboLab。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    },
+    {
+      "reference_number": 18,
+      "id": "agentic-18",
+      "title": "Meng 等｜SimNet++: From Real Captures to Physically Interactive Worlds（2026）",
+      "url": "https://arxiv.org/abs/2612.13621",
+      "note": "真实场景程序、部件几何对齐及物理验证。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-14"
+    }
+  ]
+}

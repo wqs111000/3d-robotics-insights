@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革](https://wqs111000.github.io/3d-robotics-insights/reports/agentic-problem-solving/)
 - [Habitat 室内三维仿真场景是如何构建的？](https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/)
 - [RUA：机器人使用智能体技术深度研究](https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/)
 - [交互式导航中的绕行、移障与开门](https://wqs111000.github.io/3d-robotics-insights/reports/interactive-navigation/)
@@ -64,6 +65,19 @@ $$
 ```
 
 较长推导用 `aligned` 拆成有意义的多行，并在正文说明变量和适用条件。手机上的独立公式可在自身区域横向滚动；打印会取消滚动裁切。公式错误会使构建失败，避免静默发布未经排版的 LaTeX。代码块、行内代码、链接地址和普通美元价格不参与公式解析；需要字面美元符号时写 `\$`。流程、配置和伪代码仍放在代码块中。提交前运行 `node tools/test-reports.mjs`，并检查手机预览及 PDF 的长公式和矩阵。
+
+
+### 报告中的流程图
+
+AI 辅助撰写的报告可使用 `flow` 围栏代码块声明静态流程图。支持一行 `title:`、2–8 行 `step: 标题 | 说明`，以及可选 `feedback:`、`note:`。构建时转为经过 HTML 转义的语义化流程图，无需外部脚本、图片服务或付费接口；普通 Markdown 阅读器可直接阅读其文本内容。手机布局纵向排列，打印样式保留图示。示例：
+
+```flow
+title: 动态求解
+step: Agent | 任务规划
+step: 工具 | 专业求解
+step: Verifier | 验证结果
+feedback: 未通过时返回 Agent 重新规划
+```
 
 ### 内容与发布
 
