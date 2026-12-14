@@ -79,6 +79,10 @@ step: Verifier | 验证结果
 feedback: 未通过时返回 Agent 重新规划
 ```
 
+### 富文本技术报告
+
+在 Markdown 基础上，报告支持 `insight-architecture`（分层架构图）、`insight-chart`（数据图表及原始数据表）与 `insight-demo`（经测试的参数实验）声明式组件。构建时静态渲染，网页使用本地脚本增强交互；PDF 与无脚本阅读器保留默认结果。组件规范、ChatGPT 写作约定及示例见 [富文本技术报告编写规范](docs/rich-report-authoring.md)。
+
 ### 内容与发布
 
 | 路径 | 用途 |
