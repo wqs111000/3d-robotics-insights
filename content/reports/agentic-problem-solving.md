@@ -386,7 +386,7 @@ AlphaEvolve 展示了具有可执行评价器的问题中自动算法发现的�
 
 ## 参考文献 {#references}
 
-1. [Rice｜The Algorithm Selection Problem（1976）](https://doi.org/10.1016/S0065-2458(08)60520-3)。算法选择的经典问题形式化。
+1. [Rice｜The Algorithm Selection Problem（1976）](https://www.sciencedirect.com/science/article/pii/S0065245808605203)。算法选择的经典问题形式化。
 2. [Ahn 等｜Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，2022）](https://say-can.github.io/)。语言模型与技能可执行性结合。
 3. [Yao 等｜ReAct: Synergizing Reasoning and Acting in Language Models（ICLR 2023）](https://arxiv.org/abs/2210.03629)。推理、动作与环境观察闭环。
 4. [Schick 等｜Toolformer: Language Models Can Teach Themselves to Use Tools（2023）](https://arxiv.org/abs/2302.04761)。语言模型学习调用工具。
