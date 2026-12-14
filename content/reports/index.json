@@ -21,7 +21,7 @@
       ],
       "content_file": "agentic-problem-solving.md",
       "sources_file": "agentic-problem-solving.sources.json",
-      "version": "1.0",
+      "version": "1.1",
       "series_number": 15,
       "research_as_of": "2026-12-14",
       "updated_at": "2026-12-14",
@@ -32,10 +32,10 @@
       "owner_reviewed": false,
       "independently_tested": false,
       "figure_count": 0,
-      "flow_count": 7,
+      "flow_count": 6,
       "reference_count": 18,
       "evidence": "原始论文、作者项目页与工程文档",
-      "provenance_note": "研究定量结果来自原作者；架构、公式、能力分级及七幅静态流程示意为编辑综合，未进行独立复现。",
+      "provenance_note": "研究定量结果来自原作者；架构、公式、能力分级、流程图和独立步骤可靠性实验为编辑综合，未进行独立复现。",
       "related_items": [],
       "related_reports": [
         "report-robot-use-agent",
@@ -49,8 +49,18 @@
           "date": "2026-12-14",
           "version": "1.0",
           "note": "新增独立技术综述，包含 15 个正文专题、7 幅流程图及 18 条参考资料。"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.1",
+          "note": "升级富文本展示：分层架构图、两张数据图表及一项交互式概率实验；保留原有研究证据和公式。"
         }
-      ]
+      ],
+      "rich_components": {
+        "architecture": 1,
+        "chart": 2,
+        "demo": 1
+      }
     },
     {
       "id": "report-habitat-indoor-scene-datasets",
