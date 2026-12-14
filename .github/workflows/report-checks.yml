@@ -6,7 +6,7 @@ on:
       - 'tools/**'
       - '.github/workflows/report-checks.yml'
   push:
-    branches: ['feature/rich-reports-v2']
+    branches: ['feature/**', 'report/**']
 permissions:
   contents: read
 jobs:
@@ -18,3 +18,4 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/test-reports.mjs
+      - run: node tools/test-rich-browser.mjs
