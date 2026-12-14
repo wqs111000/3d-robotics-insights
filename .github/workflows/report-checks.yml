@@ -1,0 +1,20 @@
+name: Report component checks
+on:
+  pull_request:
+    paths:
+      - 'content/reports/**'
+      - 'tools/**'
+      - '.github/workflows/report-checks.yml'
+  push:
+    branches: ['feature/rich-reports-v2']
+permissions:
+  contents: read
+jobs:
+  report-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test-reports.mjs
