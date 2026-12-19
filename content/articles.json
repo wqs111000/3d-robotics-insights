@@ -3096,15 +3096,15 @@
       "focus_title": "让空间模型在变化中可持续使用，并将不确定性纳入执行",
       "focus_summary": "CROSS 2 以验证保护历史地图，LORE 以局部工作记忆控制流式开销，SemBridge 共享高层地标，Metamorphysics 用并行孪生预演动作。",
       "item_ids": [
-        "arxiv-2612.23926",
-        "arxiv-2612.26849",
-        "arxiv-2612.22314",
-        "arxiv-2612.29337"
+        "arxiv-2612-23926",
+        "arxiv-2612-26849",
+        "arxiv-2612-22314",
+        "arxiv-2612-29337"
       ],
       "detail_version": 2,
       "snapshots": [
         {
-          "id": "arxiv-2612.23926",
+          "id": "arxiv-2612-23926",
           "topic": "slam",
           "name": "CROSS 2",
           "title": "CROSS 2：几何基础模型与时序验证实现跨会话重定位",
@@ -3201,7 +3201,7 @@
           ]
         },
         {
-          "id": "arxiv-2612.26849",
+          "id": "arxiv-2612-26849",
           "topic": "reconstruction",
           "name": "LORE",
           "title": "LORE：移动参考系下的局部循环记忆实现流式三维重建",
@@ -3290,7 +3290,7 @@
           ]
         },
         {
-          "id": "arxiv-2612.22314",
+          "id": "arxiv-2612-22314",
           "topic": "navigation",
           "name": "SemBridge",
           "title": "SemBridge：以语义地标与拓扑路线共享异构机器人的导航经验",
@@ -3371,12 +3371,12 @@
           ]
         },
         {
-          "id": "arxiv-2612.29337",
+          "id": "arxiv-2612-29337",
           "topic": "simulation",
           "name": "Metamorphysics",
           "title": "Metamorphysics：并行数字孪生与全 GPU 物理训练引擎",
           "event_date": "2026-12-17",
-          "summary": "NVIDIA 的 Metamorphysics 将 GPU 接触动力学、并行策略预演和 CUDA PPO 结合，使仿真不仅用于训练，也能在真实机器人旁同步运行并检查动作假设。作者给出 PiPER 工位演示、接触求解和训练吞吐对照，同时公开了 Python 源码预览包。",
+          "summary": "Metamorphysics 将 GPU 接触动力学、并行策略预演与 CUDA PPO 结合，使仿真既服务训练，也能在真实机器人旁运行。作者展示 PiPER 工位预演及训练吞吐对照，公开源码预览包，但完整真实闭环与实验复现仍待验证。",
           "tags": [
             "Real2Sim2Real",
             "GPU 物理",
@@ -6317,7 +6317,7 @@
       ]
     },
     {
-      "id": "arxiv-2612.23926",
+      "id": "arxiv-2612-23926",
       "topic": "slam",
       "name": "CROSS 2",
       "title": "CROSS 2：几何基础模型与时序验证实现跨会话重定位",
@@ -6414,7 +6414,7 @@
       ]
     },
     {
-      "id": "arxiv-2612.26849",
+      "id": "arxiv-2612-26849",
       "topic": "reconstruction",
       "name": "LORE",
       "title": "LORE：移动参考系下的局部循环记忆实现流式三维重建",
@@ -6503,7 +6503,7 @@
       ]
     },
     {
-      "id": "arxiv-2612.22314",
+      "id": "arxiv-2612-22314",
       "topic": "navigation",
       "name": "SemBridge",
       "title": "SemBridge：以语义地标与拓扑路线共享异构机器人的导航经验",
@@ -6584,12 +6584,12 @@
       ]
     },
     {
-      "id": "arxiv-2612.29337",
+      "id": "arxiv-2612-29337",
       "topic": "simulation",
       "name": "Metamorphysics",
       "title": "Metamorphysics：并行数字孪生与全 GPU 物理训练引擎",
       "event_date": "2026-12-17",
-      "summary": "NVIDIA 的 Metamorphysics 将 GPU 接触动力学、并行策略预演和 CUDA PPO 结合，使仿真不仅用于训练，也能在真实机器人旁同步运行并检查动作假设。作者给出 PiPER 工位演示、接触求解和训练吞吐对照，同时公开了 Python 源码预览包。",
+      "summary": "Metamorphysics 将 GPU 接触动力学、并行策略预演与 CUDA PPO 结合，使仿真既服务训练，也能在真实机器人旁运行。作者展示 PiPER 工位预演及训练吞吐对照，公开源码预览包，但完整真实闭环与实验复现仍待验证。",
       "tags": [
         "Real2Sim2Real",
         "GPU 物理",
@@ -6733,10 +6733,10 @@
       "issue_id": "issue-2026-12-19",
       "kind": "content_prepared",
       "added_item_ids": [
-        "arxiv-2612.23926",
-        "arxiv-2612.26849",
-        "arxiv-2612.22314",
-        "arxiv-2612.29337"
+        "arxiv-2612-23926",
+        "arxiv-2612-26849",
+        "arxiv-2612-22314",
+        "arxiv-2612-29337"
       ],
       "source_checked_on": "2026-12-19",
       "notes": "基于 main 的40条/10期去重。选择性检查12月14–18日 arXiv 公告、四篇全文及五个存量基线入口；非全量提交审计。CROSS 代码可见但权重有限制，Metamorphysics 源码预览页面可见，LORE 权重未核实，SemBridge 匿名入口不可访问。未独立实测；部署待核验。"

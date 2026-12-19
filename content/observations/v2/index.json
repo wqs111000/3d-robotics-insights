@@ -1426,7 +1426,7 @@
         ]
       }
     },
-    "arxiv-2612.23926": {
+    "arxiv-2612-23926": {
       "paper_title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
       "related": [
         "geometry-foundation-models-slam",
@@ -1626,7 +1626,7 @@
         ]
       }
     },
-    "arxiv-2612.26849": {
+    "arxiv-2612-26849": {
       "paper_title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
       "related": [
         "geometry-foundation-models-slam",
@@ -1831,7 +1831,7 @@
         ]
       }
     },
-    "arxiv-2612.22314": {
+    "arxiv-2612-22314": {
       "paper_title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots",
       "related": [
         "memory-driven-objectnav-vln",
@@ -2037,7 +2037,7 @@
         ]
       }
     },
-    "arxiv-2612.29337": {
+    "arxiv-2612-29337": {
       "paper_title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
       "related": [
         "real-to-sim-scene-construction",
@@ -2211,25 +2211,25 @@
       },
       "chart": {
         "title": "图 2 · 三项任务的训练吞吐加速比",
-        "alt": "Go2 vs MuJoCo Warp + PPO 15×；Dex vs Isaac Lab + PPO 20.3×；Wuji vs Isaac Lab + PPO 10.2×",
+        "alt": "Go2 / Warp + PPO 15×；Dex / Isaac Lab + PPO 20.3×；Wuji / Isaac Lab + PPO 10.2×",
         "caption": "作者报告单 RTX 5090，比较完整训练栈；各任务对照不同，不代表纯物理求解性能排名。",
         "max": 25,
         "axis": "25×",
         "rows": [
           {
-            "label": "Go2 vs MuJoCo Warp + PPO",
+            "label": "Go2 / Warp + PPO",
             "value": 15,
             "display": "15×",
             "highlight": true
           },
           {
-            "label": "Dex vs Isaac Lab + PPO",
+            "label": "Dex / Isaac Lab + PPO",
             "value": 20.3,
             "display": "20.3×",
             "highlight": false
           },
           {
-            "label": "Wuji vs Isaac Lab + PPO",
+            "label": "Wuji / Isaac Lab + PPO",
             "value": 10.2,
             "display": "10.2×",
             "highlight": false
