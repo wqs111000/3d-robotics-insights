@@ -7,9 +7,9 @@
     "status": "published",
     "public_url": "https://wqs111000.github.io/3d-robotics-insights/",
     "published_at": "2026-11-01",
-    "last_content_update": "2026-12-12",
+    "last_content_update": "2026-12-19",
     "disclaimer": "内容先发布并持续检查；公开资料核对不等于本人逐条审阅或独立实测。",
-    "publication_note": "第010期内容已准备，实际发布时间以 GitHub Pages 工作流及公开页面核验为准。",
+    "publication_note": "第011期内容已准备，实际发布时间以 GitHub Pages 工作流及公开页面核验为准。",
     "published_at_note": "沿用现有两期记录的发布日期，非经核实的站点首次部署时间。",
     "last_verified_deployment": {
       "commit": "d86663b6cb2549e5cc7016f0782c2edfd7309907",
@@ -3083,30 +3083,408 @@
         }
       ],
       "detail_version": 2
+    },
+    {
+      "id": "issue-2026-12-19",
+      "number": "011",
+      "title": "011 · 从局部空间记忆到可验证的数字孪生",
+      "date": "2026-12-19",
+      "kind": "update",
+      "status": "pending_verification",
+      "published_at": null,
+      "description": "12月14–17日首次提交的四篇预印本，分别覆盖多会话定位、流式重建、跨机体导航和 GPU 物理仿真。",
+      "focus_title": "让空间模型在变化中可持续使用，并将不确定性纳入执行",
+      "focus_summary": "CROSS 2 以验证保护历史地图，LORE 以局部工作记忆控制流式开销，SemBridge 共享高层地标，Metamorphysics 用并行孪生预演动作。",
+      "item_ids": [
+        "arxiv-2612.23926",
+        "arxiv-2612.26849",
+        "arxiv-2612.22314",
+        "arxiv-2612.29337"
+      ],
+      "detail_version": 2,
+      "snapshots": [
+        {
+          "id": "arxiv-2612.23926",
+          "topic": "slam",
+          "name": "CROSS 2",
+          "title": "CROSS 2：几何基础模型与时序验证实现跨会话重定位",
+          "event_date": "2026-12-15",
+          "summary": "CROSS 2 将多视图几何基础模型的相对位姿估计、度量尺度恢复与多假设概率跟踪组合起来，使机器人能够在光照、季节和布局变化后复用历史地图。作者在长期数据集及四足机器人上评估重定位，同时利用运动一致性抑制高置信误匹配。",
+          "tags": [
+            "多会话 SLAM",
+            "VGGT-X",
+            "重定位",
+            "概率验证"
+          ],
+          "facts": [
+            {
+              "text": "VGGT-X 联合当前图像与检索关键帧，恢复尺度后由时序假设与统计检验决定注册是否进入地图。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者表 II 中 RGB-D+里程计在 ROVER 成功率为95%，原 CROSS 为53%，同系统 PnP 为76%；跨数据集 overall 为89%，返回位姿精确率94%。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者公开 CROSS 仓库采用 MIT，VGGT-Omega 及其衍生权重受非商业研究许可约束。",
+              "source_ids": [
+                "code"
+              ]
+            }
+          ],
+          "judgment": "优先把学习几何用于候选约束生成，独立验证器掌握地图写入权；这比直接替换全部定位后端更易定位失败原因。",
+          "limitations": "作者报告而非独立复现；成功阈值室内1米、室外3米，不代表厘米级停靠；重复结构、里程计偏差与模型资源仍有限制。",
+          "experiment": "在 OpenLORIS 两次采集上固定历史地图、检索集合和里程计，比较 PnP、VGGT-X 单帧与时序验证，记录精确率、成功率、首次确认时间及错误回环。",
+          "watch": "权重许可、边缘设备延迟、跨会话错误约束撤销。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+              "url": "https://arxiv.org/abs/2612.23926",
+              "scope": "v1 元数据与提交日期",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-15"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.23926v1",
+              "scope": "作者论文方法、实验与局限，非独立复现",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-15"
+            },
+            {
+              "id": "project",
+              "label": "作者项目页",
+              "url": "https://jiaming.im/CROSS/",
+              "title": "CROSS: Visual Multi-Session SLAM and Relocalization for Robots",
+              "scope": "项目页与公开文档入口",
+              "checked_on": "2026-12-19"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库",
+              "url": "https://github.com/jiaming-ai/CROSS",
+              "title": "jiaming-ai/CROSS",
+              "scope": "公开 README、安装方式及许可，未下载权重",
+              "checked_on": "2026-12-19"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 1,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-19",
+          "checked_on": "2026-12-19",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-19"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-19",
+              "kind": "new_paper",
+              "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612.26849",
+          "topic": "reconstruction",
+          "name": "LORE",
+          "title": "LORE：移动参考系下的局部循环记忆实现流式三维重建",
+          "event_date": "2026-12-16",
+          "summary": "LORE 将流式几何网络的固定大小隐状态训练为随相机移动的局部工作记忆，以前一帧坐标监督相对位姿和点图，避免把不断扩展的环境全部压入固定状态。作者在长序列评测中改善循环基线的轨迹精度，同时揭示遗忘历史与全局一致性的取舍。",
+          "tags": [
+            "流式重建",
+            "循环记忆",
+            "相对位姿",
+            "几何基础模型"
+          ],
+          "facts": [
+            {
+              "text": "作者将 CUT3R 的跨视图点图与位姿监督改到前一相机坐标，保留固定768×768隐状态，采用五个可学习位姿查询。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者表4 KITTI-02 BF16 下 LORE 为33.06 FPS、3.66 GiB，CUT3R 为31.80 FPS、4.52 GiB；不含输入处理。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者表1中 KITTI Sim(3) 对齐 ATE：CUT3R 204.39 m，LORE 18.63 m；部分 KV-cache 方法和紧凑动态场景表现仍有优势。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "局部工作记忆与全局持久地图应分工；固定状态的价值不在永久保存每个像素，而在稳定支持下一步空间估计。",
+          "limitations": "作者 H100 离线评测；Sim(3) 对齐不等于米制实时定位；历史遗忘会削弱回环；项目页未核实代码权重。",
+          "experiment": "固定长 RGB 序列和分辨率，比较基线、定期重置与局部监督模型的 ATE/RPE、显存、每帧延迟及回访地点误差；分开开环与回环。",
+          "watch": "权重开放、端侧资源、持久记忆接口和动态场景。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+              "url": "https://arxiv.org/abs/2612.26849",
+              "scope": "v1 元数据与提交日期",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-16"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.26849v1",
+              "scope": "作者论文方法、实验与局限，非独立复现",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-16"
+            },
+            {
+              "id": "project",
+              "label": "作者项目页",
+              "url": "https://embodiedvision.github.io/lore/",
+              "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+              "scope": "项目页结果与演示；未找到训练代码入口",
+              "checked_on": "2026-12-19"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 2,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-19",
+          "checked_on": "2026-12-19",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-19"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-19",
+              "kind": "new_paper",
+              "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612.22314",
+          "topic": "navigation",
+          "name": "SemBridge",
+          "title": "SemBridge：以语义地标与拓扑路线共享异构机器人的导航经验",
+          "event_date": "2026-12-14",
+          "summary": "SemBridge 将源机器人探索记录压缩为语义地点、持久视觉地标与拓扑关系，由接收机器人结合自身视角识别地标并生成高层动作。它不直接复制源机器人的关节或速度命令，在仿真救援任务中以较小的共享地图存储量改善导航成功率。",
+          "tags": [
+            "异构机器人",
+            "语义地图",
+            "视觉地标",
+            "闭环导航"
+          ],
+          "facts": [
+            {
+              "text": "以 DINOv2 检索、LightGlue 验证聚合地标，接收者根据匹配地标的路线进度与当前观察生成高层决策。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者100次模拟救援中 SemBridge 成功率80%，Segment-Based 48%，SLAM参考93%；存储1.32 MB 对24.30 MB。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者报告初步真实机器人路径复现；匿名代码入口直访失败，未核实下载。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "共享的是可识别的空间经验而非底层控制；应以独立几何规划器约束语义路标的可执行性。",
+          "limitations": "100次仿真不能代表开放环境通用能力；地标可能因动态变化而失效；匿名代码和许可无法确认，VLM成本需另核。",
+          "experiment": "同一场景用不同高度与运动能力的机器人重放路线，比较动作复制、分段记忆、共享语义地标，统计成功率、错配、路线长度、存储与调用延迟。",
+          "watch": "匿名仓库、地标变动、离线模型、跨平台真实闭环。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots",
+              "url": "https://arxiv.org/abs/2612.22314",
+              "scope": "v1 元数据与提交日期",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-14"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.22314v1",
+              "scope": "作者论文方法、实验与局限，非独立复现",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-14"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 3,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-19",
+          "checked_on": "2026-12-19",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-19"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-19",
+              "kind": "new_paper",
+              "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612.29337",
+          "topic": "simulation",
+          "name": "Metamorphysics",
+          "title": "Metamorphysics：并行数字孪生与全 GPU 物理训练引擎",
+          "event_date": "2026-12-17",
+          "summary": "NVIDIA 的 Metamorphysics 将 GPU 接触动力学、并行策略预演和 CUDA PPO 结合，使仿真不仅用于训练，也能在真实机器人旁同步运行并检查动作假设。作者给出 PiPER 工位演示、接触求解和训练吞吐对照，同时公开了 Python 源码预览包。",
+          "tags": [
+            "Real2Sim2Real",
+            "GPU 物理",
+            "PPO",
+            "数字孪生"
+          ],
+          "facts": [
+            {
+              "text": "作者结合 Bullet 4 与 TDS 动力学，将物理、环境和自定义 PPO 捕获到 CUDA graph。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "单 RTX 5090 上报告 Go2 对 MuJoCo Warp+PyTorch PPO 15倍，Dex和Wuji任务对 Isaac Lab+PyTorch PPO 分别20.3倍和10.2倍；不是纯物理引擎横向排名。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "PiPER 工位有4096并行预演和半速开环提升试验；未验证闭环插入。PyPI 页面显示0.1.27 source preview，Zlib元数据；未安装。",
+              "source_ids": [
+                "fulltext",
+                "package"
+              ]
+            }
+          ],
+          "judgment": "最值得研究的是仿真作为运行期动作验证器与训练期可变保真度工具，而非只根据吞吐数字选择引擎。",
+          "limitations": "真实试验有限，主动观察误差来自合成遮挡，课程实验单种子；源码预览包不代表全部论文实验开放。",
+          "experiment": "固定 Go2 或简化刚体环境的观测动作、网络、并行数和 PPO 超参数，测每秒步数、训练墙钟、最终成功率及跨模拟器回放；先离线孪生不实机发命令。",
+          "watch": "完整源码、GPU 架构支持、训练公平对照、真实闭环任务。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+              "url": "https://arxiv.org/abs/2612.29337",
+              "scope": "v1 元数据与提交日期",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-17"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.29337v1",
+              "scope": "作者论文方法、实验与局限，非独立复现",
+              "checked_on": "2026-12-19",
+              "published_on": "2026-12-17"
+            },
+            {
+              "id": "package",
+              "label": "官方发布包",
+              "url": "https://pypi.org/project/metamorphysics/",
+              "title": "Metamorphysics 0.1.27 source preview",
+              "scope": "核对 PyPI 发布页面与源码预览说明、Zlib 元数据；未安装或审计",
+              "checked_on": "2026-12-19"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 4,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-19",
+          "checked_on": "2026-12-19",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-19"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-19",
+              "kind": "new_paper",
+              "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+            }
+          ]
+        }
+      ]
     }
   ],
   "topic_state": {
     "slam": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-12",
+      "last_successful_scan": "2026-12-19",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "reconstruction": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-12",
+      "last_successful_scan": "2026-12-19",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "navigation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-12",
+      "last_successful_scan": "2026-12-19",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "simulation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-12",
+      "last_successful_scan": "2026-12-19",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     }
@@ -5937,6 +6315,363 @@
           "note": "首次收录；12月10日提交、11日公告；核对 HTML 方法与结果，未独立实测。"
         }
       ]
+    },
+    {
+      "id": "arxiv-2612.23926",
+      "topic": "slam",
+      "name": "CROSS 2",
+      "title": "CROSS 2：几何基础模型与时序验证实现跨会话重定位",
+      "event_date": "2026-12-15",
+      "summary": "CROSS 2 将多视图几何基础模型的相对位姿估计、度量尺度恢复与多假设概率跟踪组合起来，使机器人能够在光照、季节和布局变化后复用历史地图。作者在长期数据集及四足机器人上评估重定位，同时利用运动一致性抑制高置信误匹配。",
+      "tags": [
+        "多会话 SLAM",
+        "VGGT-X",
+        "重定位",
+        "概率验证"
+      ],
+      "facts": [
+        {
+          "text": "VGGT-X 联合当前图像与检索关键帧，恢复尺度后由时序假设与统计检验决定注册是否进入地图。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者表 II 中 RGB-D+里程计在 ROVER 成功率为95%，原 CROSS 为53%，同系统 PnP 为76%；跨数据集 overall 为89%，返回位姿精确率94%。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者公开 CROSS 仓库采用 MIT，VGGT-Omega 及其衍生权重受非商业研究许可约束。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "优先把学习几何用于候选约束生成，独立验证器掌握地图写入权；这比直接替换全部定位后端更易定位失败原因。",
+      "limitations": "作者报告而非独立复现；成功阈值室内1米、室外3米，不代表厘米级停靠；重复结构、里程计偏差与模型资源仍有限制。",
+      "experiment": "在 OpenLORIS 两次采集上固定历史地图、检索集合和里程计，比较 PnP、VGGT-X 单帧与时序验证，记录精确率、成功率、首次确认时间及错误回环。",
+      "watch": "权重许可、边缘设备延迟、跨会话错误约束撤销。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+          "url": "https://arxiv.org/abs/2612.23926",
+          "scope": "v1 元数据与提交日期",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-15"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.23926v1",
+          "scope": "作者论文方法、实验与局限，非独立复现",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-15"
+        },
+        {
+          "id": "project",
+          "label": "作者项目页",
+          "url": "https://jiaming.im/CROSS/",
+          "title": "CROSS: Visual Multi-Session SLAM and Relocalization for Robots",
+          "scope": "项目页与公开文档入口",
+          "checked_on": "2026-12-19"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库",
+          "url": "https://github.com/jiaming-ai/CROSS",
+          "title": "jiaming-ai/CROSS",
+          "scope": "公开 README、安装方式及许可，未下载权重",
+          "checked_on": "2026-12-19"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 1,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-19",
+      "checked_on": "2026-12-19",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-19"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-19",
+          "kind": "new_paper",
+          "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612.26849",
+      "topic": "reconstruction",
+      "name": "LORE",
+      "title": "LORE：移动参考系下的局部循环记忆实现流式三维重建",
+      "event_date": "2026-12-16",
+      "summary": "LORE 将流式几何网络的固定大小隐状态训练为随相机移动的局部工作记忆，以前一帧坐标监督相对位姿和点图，避免把不断扩展的环境全部压入固定状态。作者在长序列评测中改善循环基线的轨迹精度，同时揭示遗忘历史与全局一致性的取舍。",
+      "tags": [
+        "流式重建",
+        "循环记忆",
+        "相对位姿",
+        "几何基础模型"
+      ],
+      "facts": [
+        {
+          "text": "作者将 CUT3R 的跨视图点图与位姿监督改到前一相机坐标，保留固定768×768隐状态，采用五个可学习位姿查询。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者表4 KITTI-02 BF16 下 LORE 为33.06 FPS、3.66 GiB，CUT3R 为31.80 FPS、4.52 GiB；不含输入处理。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者表1中 KITTI Sim(3) 对齐 ATE：CUT3R 204.39 m，LORE 18.63 m；部分 KV-cache 方法和紧凑动态场景表现仍有优势。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "局部工作记忆与全局持久地图应分工；固定状态的价值不在永久保存每个像素，而在稳定支持下一步空间估计。",
+      "limitations": "作者 H100 离线评测；Sim(3) 对齐不等于米制实时定位；历史遗忘会削弱回环；项目页未核实代码权重。",
+      "experiment": "固定长 RGB 序列和分辨率，比较基线、定期重置与局部监督模型的 ATE/RPE、显存、每帧延迟及回访地点误差；分开开环与回环。",
+      "watch": "权重开放、端侧资源、持久记忆接口和动态场景。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+          "url": "https://arxiv.org/abs/2612.26849",
+          "scope": "v1 元数据与提交日期",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-16"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.26849v1",
+          "scope": "作者论文方法、实验与局限，非独立复现",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-16"
+        },
+        {
+          "id": "project",
+          "label": "作者项目页",
+          "url": "https://embodiedvision.github.io/lore/",
+          "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+          "scope": "项目页结果与演示；未找到训练代码入口",
+          "checked_on": "2026-12-19"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 2,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-19",
+      "checked_on": "2026-12-19",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-19"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-19",
+          "kind": "new_paper",
+          "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612.22314",
+      "topic": "navigation",
+      "name": "SemBridge",
+      "title": "SemBridge：以语义地标与拓扑路线共享异构机器人的导航经验",
+      "event_date": "2026-12-14",
+      "summary": "SemBridge 将源机器人探索记录压缩为语义地点、持久视觉地标与拓扑关系，由接收机器人结合自身视角识别地标并生成高层动作。它不直接复制源机器人的关节或速度命令，在仿真救援任务中以较小的共享地图存储量改善导航成功率。",
+      "tags": [
+        "异构机器人",
+        "语义地图",
+        "视觉地标",
+        "闭环导航"
+      ],
+      "facts": [
+        {
+          "text": "以 DINOv2 检索、LightGlue 验证聚合地标，接收者根据匹配地标的路线进度与当前观察生成高层决策。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者100次模拟救援中 SemBridge 成功率80%，Segment-Based 48%，SLAM参考93%；存储1.32 MB 对24.30 MB。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者报告初步真实机器人路径复现；匿名代码入口直访失败，未核实下载。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "共享的是可识别的空间经验而非底层控制；应以独立几何规划器约束语义路标的可执行性。",
+      "limitations": "100次仿真不能代表开放环境通用能力；地标可能因动态变化而失效；匿名代码和许可无法确认，VLM成本需另核。",
+      "experiment": "同一场景用不同高度与运动能力的机器人重放路线，比较动作复制、分段记忆、共享语义地标，统计成功率、错配、路线长度、存储与调用延迟。",
+      "watch": "匿名仓库、地标变动、离线模型、跨平台真实闭环。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots",
+          "url": "https://arxiv.org/abs/2612.22314",
+          "scope": "v1 元数据与提交日期",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-14"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.22314v1",
+          "scope": "作者论文方法、实验与局限，非独立复现",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-14"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 3,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-19",
+      "checked_on": "2026-12-19",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-19"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-19",
+          "kind": "new_paper",
+          "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612.29337",
+      "topic": "simulation",
+      "name": "Metamorphysics",
+      "title": "Metamorphysics：并行数字孪生与全 GPU 物理训练引擎",
+      "event_date": "2026-12-17",
+      "summary": "NVIDIA 的 Metamorphysics 将 GPU 接触动力学、并行策略预演和 CUDA PPO 结合，使仿真不仅用于训练，也能在真实机器人旁同步运行并检查动作假设。作者给出 PiPER 工位演示、接触求解和训练吞吐对照，同时公开了 Python 源码预览包。",
+      "tags": [
+        "Real2Sim2Real",
+        "GPU 物理",
+        "PPO",
+        "数字孪生"
+      ],
+      "facts": [
+        {
+          "text": "作者结合 Bullet 4 与 TDS 动力学，将物理、环境和自定义 PPO 捕获到 CUDA graph。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "单 RTX 5090 上报告 Go2 对 MuJoCo Warp+PyTorch PPO 15倍，Dex和Wuji任务对 Isaac Lab+PyTorch PPO 分别20.3倍和10.2倍；不是纯物理引擎横向排名。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "PiPER 工位有4096并行预演和半速开环提升试验；未验证闭环插入。PyPI 页面显示0.1.27 source preview，Zlib元数据；未安装。",
+          "source_ids": [
+            "fulltext",
+            "package"
+          ]
+        }
+      ],
+      "judgment": "最值得研究的是仿真作为运行期动作验证器与训练期可变保真度工具，而非只根据吞吐数字选择引擎。",
+      "limitations": "真实试验有限，主动观察误差来自合成遮挡，课程实验单种子；源码预览包不代表全部论文实验开放。",
+      "experiment": "固定 Go2 或简化刚体环境的观测动作、网络、并行数和 PPO 超参数，测每秒步数、训练墙钟、最终成功率及跨模拟器回放；先离线孪生不实机发命令。",
+      "watch": "完整源码、GPU 架构支持、训练公平对照、真实闭环任务。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+          "url": "https://arxiv.org/abs/2612.29337",
+          "scope": "v1 元数据与提交日期",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-17"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.29337v1",
+          "scope": "作者论文方法、实验与局限，非独立复现",
+          "checked_on": "2026-12-19",
+          "published_on": "2026-12-17"
+        },
+        {
+          "id": "package",
+          "label": "官方发布包",
+          "url": "https://pypi.org/project/metamorphysics/",
+          "title": "Metamorphysics 0.1.27 source preview",
+          "scope": "核对 PyPI 发布页面与源码预览说明、Zlib 元数据；未安装或审计",
+          "checked_on": "2026-12-19"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 4,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-19",
+      "checked_on": "2026-12-19",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-19"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-19",
+          "kind": "new_paper",
+          "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
+        }
+      ]
     }
   ],
   "update_log": [
@@ -5992,6 +6727,19 @@
       ],
       "source_checked_on": "2026-12-12",
       "notes": "对照原有37条/9期去重，重点核对12月11日 cs.RO 公告及12月7–11日选择性检索；三篇均12月10日提交。四专题选择性检索，新增集中于场景图与导航（含仿真评测），无单列 SLAM 或仿真资产新增。FAST-LIVO2、gsplat 等存量入口选择性检查，未逐仓库审计提交与发行。未独立实测、未确认新论文源码权重。旧文章与快照保持不变，公开部署待核验。"
+    },
+    {
+      "date": "2026-12-19",
+      "issue_id": "issue-2026-12-19",
+      "kind": "content_prepared",
+      "added_item_ids": [
+        "arxiv-2612.23926",
+        "arxiv-2612.26849",
+        "arxiv-2612.22314",
+        "arxiv-2612.29337"
+      ],
+      "source_checked_on": "2026-12-19",
+      "notes": "基于 main 的40条/10期去重。选择性检查12月14–18日 arXiv 公告、四篇全文及五个存量基线入口；非全量提交审计。CROSS 代码可见但权重有限制，Metamorphysics 源码预览页面可见，LORE 权重未核实，SemBridge 匿名入口不可访问。未独立实测；部署待核验。"
     }
   ]
 }

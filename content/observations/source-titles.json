@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-12-12",
+  "title_checked_on": "2026-12-19",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -37,7 +37,11 @@
     "2612.11007": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
     "2612.16950": "Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs",
     "2612.16977": "Learning Vacancy Flow Fields for Clearance-Aware Online 3D Navigation with Directional Continuity",
-    "2612.17206": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation"
+    "2612.17206": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
+    "2612.23926": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+    "2612.26849": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+    "2612.22314": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots",
+    "2612.29337": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -100,6 +104,30 @@
       "title": "MessyNav: Zero-Shot Navigation via Manipulation in Messy Environments",
       "kind": "作者项目页",
       "title_source": "https://messynav.github.io/"
+    },
+    "https://jiaming.im/CROSS/": {
+      "title": "CROSS: Visual Multi-Session SLAM and Relocalization for Robots",
+      "kind": "项目主页",
+      "title_source": "https://jiaming.im/CROSS/",
+      "status_note": "项目页与公开文档入口"
+    },
+    "https://github.com/jiaming-ai/CROSS": {
+      "title": "jiaming-ai/CROSS",
+      "kind": "GitHub",
+      "title_source": "https://github.com/jiaming-ai/CROSS",
+      "status_note": "公开 README、安装方式及许可，未下载权重"
+    },
+    "https://embodiedvision.github.io/lore/": {
+      "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+      "kind": "项目主页",
+      "title_source": "https://embodiedvision.github.io/lore/",
+      "status_note": "项目页结果与演示；未找到训练代码入口"
+    },
+    "https://pypi.org/project/metamorphysics/": {
+      "title": "Metamorphysics 0.1.27 source preview",
+      "kind": "发布包",
+      "title_source": "https://pypi.org/project/metamorphysics/",
+      "status_note": "核对 PyPI 发布页面与源码预览说明、Zlib 元数据；未安装或审计"
     }
   }
 }

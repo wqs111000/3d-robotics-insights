@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edited_on": "2026-12-12",
+  "edited_on": "2026-12-19",
   "scope": "新版独立技术观察；历史详情保留原有扩充层。原创示意图及作者结果重绘。",
   "items": {
     "arxiv-2612-05911": {
@@ -1422,6 +1422,817 @@
             "value": 83.88,
             "display": "83.88%",
             "highlight": true
+          }
+        ]
+      }
+    },
+    "arxiv-2612.23926": {
+      "paper_title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+      "related": [
+        "geometry-foundation-models-slam",
+        "dynamic-map-updates",
+        "dynamic-spatial-memory"
+      ],
+      "diagram": {
+        "title": "图 1 · CROSS 2 技术机制",
+        "alt": "当前图像：里程计观测；检索关键帧：跨会话候选；VGGT-X：联合几何配准；度量尺度：传感器约束；时序假设：统计一致性检验；地图更新：接受 / 延迟 / 拒绝",
+        "caption": "原创概念流程，依据作者论文方法整理；箭头表示主要信息关系而非逐层网络结构，非作者原图或运行结果。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "当前图像",
+              "里程计观测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "检索关键帧",
+              "跨会话候选"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "VGGT-X",
+              "联合几何配准"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "度量尺度",
+              "传感器约束"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "时序假设",
+              "统计一致性检验"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "地图更新",
+              "接受 / 延迟 / 拒绝"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · ROVER 重定位成功率",
+        "alt": "原 CROSS 53%；CROSS 2 PnP 76%；CROSS 2 RGB-D + odom. 95%",
+        "caption": "作者表 II，均为 RGB-D 加里程计，室外成功阈值 3 m；非厘米级定位精度。",
+        "max": 100,
+        "axis": "100%",
+        "rows": [
+          {
+            "label": "原 CROSS",
+            "value": 53,
+            "display": "53%",
+            "highlight": false
+          },
+          {
+            "label": "CROSS 2 PnP",
+            "value": 76,
+            "display": "76%",
+            "highlight": true
+          },
+          {
+            "label": "CROSS 2 RGB-D + odom.",
+            "value": 95,
+            "display": "95%",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    "arxiv-2612.26849": {
+      "paper_title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
+      "related": [
+        "geometry-foundation-models-slam",
+        "scene-representation-semantic-memory"
+      ],
+      "diagram": {
+        "title": "图 1 · LORE 技术机制",
+        "alt": "RGB 图像流：当前观测；图像编码：当前帧 token；循环解码：局部状态交互；相对位姿：前一帧参考；局部点图：移动工作记忆；全局累积：位姿复合与点图变换",
+        "caption": "原创概念流程，依据作者论文方法整理；箭头表示主要信息关系而非逐层网络结构，非作者原图或运行结果。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "RGB 图像流",
+              "当前观测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "图像编码",
+              "当前帧 token"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "循环解码",
+              "局部状态交互"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "相对位姿",
+              "前一帧参考"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "局部点图",
+              "移动工作记忆"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "全局累积",
+              "位姿复合与点图变换"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 流式推理峰值显存",
+        "alt": "CUT3R 4.52 GiB；LingBot-Map 17.28 GiB；ABot-Recon 7.28 GiB；LORE 3.66 GiB",
+        "caption": "作者表4，KITTI-02、BF16、H100，排除输入处理；各模型参数规模不同。",
+        "max": 20,
+        "axis": "20 GiB",
+        "rows": [
+          {
+            "label": "CUT3R",
+            "value": 4.52,
+            "display": "4.52 GiB",
+            "highlight": false
+          },
+          {
+            "label": "LingBot-Map",
+            "value": 17.28,
+            "display": "17.28 GiB",
+            "highlight": false
+          },
+          {
+            "label": "ABot-Recon",
+            "value": 7.28,
+            "display": "7.28 GiB",
+            "highlight": false
+          },
+          {
+            "label": "LORE",
+            "value": 3.66,
+            "display": "3.66 GiB",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    "arxiv-2612.22314": {
+      "paper_title": "SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots",
+      "related": [
+        "memory-driven-objectnav-vln",
+        "scene-representation-semantic-memory",
+        "vision-language-navigation"
+      ],
+      "diagram": {
+        "title": "图 1 · SemBridge 技术机制",
+        "alt": "源机器人：视觉与运动记录；地标提取：跨帧对应；共享拓扑图：地点及关系；接收者观察：地标识别；路线参考：VLM 高层决策；运动执行：再次观察",
+        "caption": "原创概念流程，依据作者论文方法整理；箭头表示主要信息关系而非逐层网络结构，非作者原图或运行结果。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "源机器人",
+              "视觉与运动记录"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "地标提取",
+              "跨帧对应"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "共享拓扑图",
+              "地点及关系"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "接收者观察",
+              "地标识别"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "路线参考",
+              "VLM 高层决策"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "运动执行",
+              "再次观察"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 模拟救援导航成功率",
+        "alt": "Action Only 33%；Segment-Based 48%；SemBridge 80%；SLAM 参考 93%",
+        "caption": "作者表 I，100 次模拟任务；四足源机器人、人形接收者。SLAM 是作者选定参考而非严格理论上界。",
+        "max": 100,
+        "axis": "100%",
+        "rows": [
+          {
+            "label": "Action Only",
+            "value": 33,
+            "display": "33%",
+            "highlight": false
+          },
+          {
+            "label": "Segment-Based",
+            "value": 48,
+            "display": "48%",
+            "highlight": false
+          },
+          {
+            "label": "SemBridge",
+            "value": 80,
+            "display": "80%",
+            "highlight": true
+          },
+          {
+            "label": "SLAM 参考",
+            "value": 93,
+            "display": "93%",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    "arxiv-2612.29337": {
+      "paper_title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+      "related": [
+        "real-to-sim-scene-construction",
+        "mobile-manipulation",
+        "agentic-problem-solving"
+      ],
+      "diagram": {
+        "title": "图 1 · Metamorphysics 技术机制",
+        "alt": "真实工位：相机 / 关节反馈；数字孪生：校准与状态估计；候选策略：并行 GPU 预演；接触动力学：精度 / 成本调整；结果验证：比较观测与预测；执行或再观察：独立安全裁决",
+        "caption": "原创概念流程，依据作者论文方法整理；箭头表示主要信息关系而非逐层网络结构，非作者原图或运行结果。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实工位",
+              "相机 / 关节反馈"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "数字孪生",
+              "校准与状态估计"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "候选策略",
+              "并行 GPU 预演"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "接触动力学",
+              "精度 / 成本调整"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "结果验证",
+              "比较观测与预测"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "执行或再观察",
+              "独立安全裁决"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 三项任务的训练吞吐加速比",
+        "alt": "Go2 vs MuJoCo Warp + PPO 15×；Dex vs Isaac Lab + PPO 20.3×；Wuji vs Isaac Lab + PPO 10.2×",
+        "caption": "作者报告单 RTX 5090，比较完整训练栈；各任务对照不同，不代表纯物理求解性能排名。",
+        "max": 25,
+        "axis": "25×",
+        "rows": [
+          {
+            "label": "Go2 vs MuJoCo Warp + PPO",
+            "value": 15,
+            "display": "15×",
+            "highlight": true
+          },
+          {
+            "label": "Dex vs Isaac Lab + PPO",
+            "value": 20.3,
+            "display": "20.3×",
+            "highlight": false
+          },
+          {
+            "label": "Wuji vs Isaac Lab + PPO",
+            "value": 10.2,
+            "display": "10.2×",
+            "highlight": false
           }
         ]
       }
