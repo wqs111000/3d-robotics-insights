@@ -105,7 +105,7 @@
       "kind": "作者项目页",
       "title_source": "https://messynav.github.io/"
     },
-    "https://jiaming.im/CROSS/": {
+    "https://jiaming.im/CROSS": {
       "title": "CROSS: Visual Multi-Session SLAM and Relocalization for Robots",
       "kind": "项目主页",
       "title_source": "https://jiaming.im/CROSS/",
@@ -117,13 +117,13 @@
       "title_source": "https://github.com/jiaming-ai/CROSS",
       "status_note": "公开 README、安装方式及许可，未下载权重"
     },
-    "https://embodiedvision.github.io/lore/": {
+    "https://embodiedvision.github.io/lore": {
       "title": "LORE: Streaming 3D Reconstruction with Local Recurrent Memory",
       "kind": "项目主页",
       "title_source": "https://embodiedvision.github.io/lore/",
       "status_note": "项目页结果与演示；未找到训练代码入口"
     },
-    "https://pypi.org/project/metamorphysics/": {
+    "https://pypi.org/project/metamorphysics": {
       "title": "Metamorphysics 0.1.27 source preview",
       "kind": "发布包",
       "title_source": "https://pypi.org/project/metamorphysics/",
