@@ -9,6 +9,7 @@
 
 ## 从哪篇读起？
 
+- [3D Algorithm Agent：从三维重建到可验证的算法自主调度](https://wqs111000.github.io/3d-robotics-insights/reports/3d-algorithm-agent/)
 - [从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革](https://wqs111000.github.io/3d-robotics-insights/reports/agentic-problem-solving/)
 - [Habitat 室内三维仿真场景是如何构建的？](https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/)
 - [RUA：机器人使用智能体技术深度研究](https://wqs111000.github.io/3d-robotics-insights/reports/robot-use-agent/)

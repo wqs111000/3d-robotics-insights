@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "report_id": "report-3d-algorithm-agent",
+  "title": "3D Algorithm Agent：从三维重建到可验证的算法自主调度",
+  "research_checked_on": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "3d-agent-1",
+      "title": "Li 等｜AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction（2026，v1）",
+      "url": "https://arxiv.org/html/2612.15179v1",
+      "note": "真实扫描场景、评价设计、表 4/5/6 及局限。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 2,
+      "id": "3d-agent-2",
+      "title": "AgentReconArena｜作者项目页",
+      "url": "https://agentreconarena.github.io/",
+      "note": "更新中的榜单；页面标注代码、数据和 Arena 即将发布。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 3,
+      "id": "3d-agent-3",
+      "title": "Wan 等｜Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction（2026，v1）",
+      "url": "https://arxiv.org/html/2612.10899v1",
+      "note": "工具砖、经验顾问、表 1–4、基准与消融。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 4,
+      "id": "3d-agent-4",
+      "title": "Liu 等｜3DHarnessBench: Probing Agentic 3D-to-Code Capabilities of Frontier Vision-Language Models（2026，v1）",
+      "url": "https://arxiv.org/html/2609.06535v1",
+      "note": "固定视图、主动观察和几何查询协议；表 1 的原始数值。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 5,
+      "id": "3d-agent-5",
+      "title": "3DHarnessBench｜代码与数据入口",
+      "url": "https://github.com/llada60/3DHarnessBench",
+      "note": "公开 CLI runner、评估和 Hugging Face 数据下载说明；根目录 Apache-2.0。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 6,
+      "id": "3d-agent-6",
+      "title": "Yin 等｜Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning（VIGA，2026）",
+      "url": "https://arxiv.org/abs/2601.11109",
+      "note": "可执行场景程序、渲染与反馈循环。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 7,
+      "id": "3d-agent-7",
+      "title": "VIGA｜公开实现",
+      "url": "https://github.com/Fugtemypt123/VIGA",
+      "note": "根目录 MIT；核对依赖与模型服务。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 8,
+      "id": "3d-agent-8",
+      "title": "Gao、Juluri｜From Idea to Co-Creation: A Planner-Actor-Critic Framework for Agent Augmented 3D Modeling（2026）",
+      "url": "https://arxiv.org/abs/2601.05016",
+      "note": "人机协同的规划、执行与评价分工。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 9,
+      "id": "3d-agent-9",
+      "title": "Zhao 等｜SceneActBench: Can Agents Act on the 3D Scenes They See?（2026）",
+      "url": "https://arxiv.org/abs/2607.22393",
+      "note": "多对象三维任务、统一执行循环与隐藏真值评价。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 10,
+      "id": "3d-agent-10",
+      "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References（2026）",
+      "url": "https://arxiv.org/abs/2610.23986",
+      "note": "真实参考图驱动的三维创作评测；与几何测量任务区分。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 11,
+      "id": "3d-agent-11",
+      "title": "Pfaff 等｜SceneSmith: Agentic Generation of Simulation-Ready Indoor Scenes（2026）",
+      "url": "https://arxiv.org/abs/2602.09153",
+      "note": "分层室内仿真场景生成；并非从真实采集恢复。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 12,
+      "id": "3d-agent-12",
+      "title": "SAGE: Scalable Agentic 3D Scene Generation for Embodied AI（2026）",
+      "url": "https://arxiv.org/abs/2602.10116",
+      "note": "场景及具身动作生成。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 13,
+      "id": "3d-agent-13",
+      "title": "SAGE｜公开实现与数据入口",
+      "url": "https://github.com/NVlabs/sage",
+      "note": "根目录 Apache-2.0；部分子模块适用 NVIDIA 等原始许可。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 14,
+      "id": "3d-agent-14",
+      "title": "Meng 等｜SimNet++: From Real Captures to Physically Interactive Worlds（2026）",
+      "url": "https://arxiv.org/abs/2612.13621",
+      "note": "真实采集到可编辑部件程序、关节及物理属性。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 15,
+      "id": "3d-agent-15",
+      "title": "SimNet++｜作者仓库",
+      "url": "https://github.com/quan-meng/simnetpp",
+      "note": "根目录 MIT；README 的 Code 仍标注 Coming soon。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 16,
+      "id": "3d-agent-16",
+      "title": "COLMAP｜官方代码与说明",
+      "url": "https://github.com/colmap/colmap",
+      "note": "SfM/MVS、CLI、BSD 许可与第三方依赖提示。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 17,
+      "id": "3d-agent-17",
+      "title": "VGGT｜官方代码与说明",
+      "url": "https://github.com/facebookresearch/vggt",
+      "note": "预测相机和几何；2025-07 更新为允许部分商业用途的专用许可。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 18,
+      "id": "3d-agent-18",
+      "title": "MASt3R｜官方代码与说明",
+      "url": "https://github.com/naver/mast3r",
+      "note": "三维匹配及 SfM；CC BY-NC-SA 4.0，权重另查。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 19,
+      "id": "3d-agent-19",
+      "title": "Open3D｜官方许可证",
+      "url": "https://github.com/isl-org/Open3D/blob/main/LICENSE",
+      "note": "点云与几何计算基础组件，MIT。",
+      "type": "repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 20,
+      "id": "3d-agent-20",
+      "title": "ScanNet++｜官方数据入口",
+      "url": "https://scannetpp.mlsg.cit.tum.de/scannetpp/",
+      "note": "真实室内扫描；登录及申请下载，遵守数据条款。",
+      "type": "dataset",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 21,
+      "id": "3d-agent-21",
+      "title": "DTU Robot Image Data Sets｜MVS Data Set 2014",
+      "url": "https://roboimagedata.compute.dtu.dk/?page_id=36",
+      "note": "多视角真实采集、结构光点云与评估数据。",
+      "type": "dataset",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 22,
+      "id": "3d-agent-22",
+      "title": "Kapoor 等｜AI Agents That Matter（2024）",
+      "url": "https://arxiv.org/abs/2407.01502",
+      "note": "Agent 成本与性能联合评估方法。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 23,
+      "id": "3d-agent-23",
+      "title": "3DHarnessBench｜作者项目页",
+      "url": "https://llada60.github.io/3DHarnessBench/",
+      "note": "最新项目、代码与基准数据入口；可能与 v1 数字口径不同。",
+      "type": "project",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    },
+    {
+      "reference_number": 24,
+      "id": "3d-agent-24",
+      "title": "3DHarnessBench｜Hugging Face 数据及运行索引",
+      "url": "https://huggingface.co/datasets/lingada/3DHarnessBench",
+      "note": "数据页显示 3,200 条运行索引，包含四种设置、八种模型、100 个目标；数据许可未核实，未执行下载。",
+      "type": "dataset",
+      "primary_source": true,
+      "last_checked_on": "2026-12-21"
+    }
+  ]
+}

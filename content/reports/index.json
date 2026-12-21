@@ -2,6 +2,61 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-3d-algorithm-agent",
+      "slug": "3d-algorithm-agent",
+      "title": "3D Algorithm Agent：从三维重建到可验证的算法自主调度",
+      "subtitle": "Agentic 3D Reconstruction、专业几何 Critic、算法调度与质量—成本闭环",
+      "summary": "从 3DHarnessBench、Mathes、AgentReconArena、VIGA 到 SimNet++，核对 2026 年代表性研究、同模型消融、真实扫描评价及成本，提出专业工具契约、三维状态管理、独立几何 Critic 和严格预算匹配的多算法重建调度基准。",
+      "category": "三维视觉与 Agentic AI",
+      "topics": [
+        "3D Algorithm Agent",
+        "Agentic 3D Reconstruction",
+        "Agent Harness",
+        "3DHarnessBench",
+        "Mathes",
+        "AgentReconArena",
+        "Geometry Critic",
+        "Real-to-Sim",
+        "Algorithm Orchestration"
+      ],
+      "content_file": "3d-algorithm-agent.md",
+      "sources_file": "3d-algorithm-agent.sources.json",
+      "version": "1.0",
+      "series_number": 16,
+      "research_as_of": "2026-12-21",
+      "updated_at": "2026-12-21",
+      "content_completed_at": null,
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 0,
+      "flow_count": 3,
+      "reference_count": 24,
+      "evidence": "固定版本原始论文实验表、作者项目页及公开仓库",
+      "provenance_note": "图表依据作者数据重绘；数学模型、工具契约、研究路线及对照组为编辑综合。未下载全部数据、运行模型或独立复现实验；不能将网站格式校验视为算法验证。",
+      "related_items": [],
+      "related_reports": [
+        "report-agentic-problem-solving",
+        "report-real-to-sim-scene-construction",
+        "report-geometry-foundation-models-slam",
+        "report-habitat-indoor-scene-datasets",
+        "report-robot-use-agent"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-21",
+          "version": "1.0",
+          "note": "第016篇专题，15章正文；数字取自固定论文版本，含3幅流程图、1幅架构图、4幅数据图及24条原始来源。"
+        }
+      ],
+      "rich_components": {
+        "architecture": 1,
+        "chart": 4
+      }
+    },
+    {
       "id": "report-agentic-problem-solving",
       "slug": "agentic-problem-solving",
       "title": "从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革",
@@ -38,6 +93,7 @@
       "provenance_note": "研究定量结果来自原作者；架构、公式、能力分级、流程图和独立步骤可靠性实验为编辑综合，未进行独立复现。",
       "related_items": [],
       "related_reports": [
+        "report-3d-algorithm-agent",
         "report-robot-use-agent",
         "report-real-to-sim-scene-construction",
         "report-geometry-foundation-models-slam",
