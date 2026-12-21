@@ -15,7 +15,7 @@ SLUG=re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 NAV=re.compile(r'<nav class="article-neighbors" aria-label="文章快速跳转" data-article-navigation="v1">[\s\S]*?</nav>')
 CSS_MARKER='<style id="article-neighbor-styles">'
 CSS=CSS_MARKER+'''
-.article-neighbors{margin:30px 0 16px;border-top:1px solid var(--line,#dce4da);padding-top:20px;min-width:0}
+.article-neighbors{display:block;white-space:normal;margin:30px 0 16px;border-top:1px solid var(--line,#dce4da);padding-top:20px;min-width:0}
 .article-neighbors .neighbor-heading{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted,#687a70)}
 .article-neighbors .neighbor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .article-neighbors .neighbor-link{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-width:0;min-height:84px;padding:13px 15px;border:1px solid var(--line,#dce4da);border-radius:8px;background:#fff;color:var(--ink,#182c29);text-decoration:none;text-align:left;transition:border-color .15s,background .15s}
