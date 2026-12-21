@@ -29,6 +29,9 @@ manifest=json.loads((ROOT/'dist/observations/enrichment.json').read_text())
 ids={i['id'] for i in data['items']}
 expected=ids.intersection(notes)
 assert expected=={i['id'] for i in manifest['articles']}
+editorial=json.loads((ROOT/'content/observations/editorial-review.json').read_text())
+review_ids=set(editorial['legacy'])
+assert review_ids.issubset(expected)
 checks=0
 for item in data['items']:
     if item['id'] not in expected: continue
@@ -47,10 +50,43 @@ for item in data['items']:
         target=(file.parent/image['src']).resolve()
         assert target.is_relative_to((ROOT/'dist').resolve()) and target.is_file()
     assert len(''.join(page.text))>800, item['id']
+    if item['id'] in review_ids:
+        assert 'data-reader-layout="v2"' in raw,item['id']
+        assert all(k in page.ids for k in ['overview','problem','difference','mechanism','evidence','limitations','experiment','judgment','sources'])
+        assert 'article.md" download' in raw and (file.parent/'article.md').is_file()
+        assert len(re.findall(r'[\u3400-\u9fff]', (file.parent/'article.md').read_text()))>=800,item['id']
+        assert editorial['cards'][item['id']]['summary'] in ''.join(page.text),item['id']
+        if editorial['legacy'][item['id']].get('chart'):
+            assert 'class="results-figure"' in raw
+        if item['id']=='arxiv-2611-07417':
+            assert '10/15' in raw and '6/15' in raw and '825' in raw and '夜间' in raw
+        if item['id']=='arxiv-2611-26046':
+            assert '已撤回' in raw and '仅保留' in raw
+        checks+=6
     checks+=10
 for fig in manifest['figures']:
     assert hashlib.sha256((ROOT/'dist'/fig['path']).read_bytes()).hexdigest()==fig['sha256']
     checks+=1
+# v2 articles use an independent renderer; legacy enrichment is unchanged.
+v2=json.loads((ROOT/'dist/observations/v2-manifest.json').read_text())
+expected_v2={i['id'] for i in data['items'] if i.get('detail_version')==2}
+assert expected_v2=={a['id'] for a in v2['articles']}
+assert expected.isdisjoint(expected_v2)
+for entry in v2['articles']:
+    folder=ROOT/'dist'/entry['path']
+    raw=(folder/'index.html').read_text()
+    page=Page(); page.feed(raw)
+    assert 'data-observation-version="2"' in raw,entry['id']
+    assert all(s in page.ids for s in entry['sections']+['references','main'])
+    assert len(entry['sections'])==8 and entry['figures']==2
+    assert page.figures==2 and 'class="mechanism"' in raw and 'class="results-figure"' in raw
+    assert '<table>' in raw and 'class="math-display"' in raw and 'katex.min.css' in raw
+    assert all(a['href'][1:] in page.ids for a in page.anchors if a.get('href','').startswith('#'))
+    assert all('source-'+str(n) in page.ids for n in range(1,entry['source_count']+1))
+    assert entry['han']>=2000,entry['id']
+    assert (folder/'article.md').is_file()
+    checks+=10
+
 home=(ROOT/'dist/index.html').read_text()
 assert '<h1>技术观察</h1>' in home
 js=(ROOT/'app.js').read_text()
@@ -58,4 +94,4 @@ assert 'location.replace(articleURL(id))' in js
 assert 'dialog.showModal' not in js
 assert 'href="${articleURL(i.id)}"' in js
 checks+=4
-print(json.dumps({'status':'passed','articles':len(expected),'figures':len(manifest['figures']),'checks':checks},ensure_ascii=False))
+print(json.dumps({'status':'passed','articles':len(expected),'historical_reviews':len(review_ids),'v2_articles':len(expected_v2),'figures':len(manifest['figures']),'checks':checks},ensure_ascii=False))

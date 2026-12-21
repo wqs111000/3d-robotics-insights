@@ -2,6 +2,7 @@ import { shareHead, actionBar } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMath, inlineMathAt, copyMathAssets, mathCSS } from './math.mjs';
+import { richKinds, renderRichBlock, richCSS, richRuntime } from './rich-reports.mjs';
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeHref(value) {
@@ -60,6 +61,29 @@ function tableCells(row) {
  return cells;
 }
 
+// A small, declarative flow block for AI-authored reports. No HTML, JS or URLs.
+export function renderFlow(lines) {
+ const data={title:'',steps:[],feedback:'',note:''};
+ for(const raw of lines){
+  if(!raw.trim())continue;
+  const match=raw.match(/^(title|step|feedback|note):\s*(.+)$/);
+  if(!match)throw new Error('Invalid flow diagram line: '+raw);
+  const [,key,value]=match;
+  if(key==='step'){
+   const parts=value.split('|').map(x=>x.trim());
+   if(parts.length!==2||parts.some(x=>!x)||parts.some(x=>x.length>160))throw new Error('Flow step needs label | description');
+   data.steps.push(parts);
+  }else{
+   if(data[key]||value.length>500)throw new Error('Duplicate or oversized flow '+key);
+   data[key]=value;
+  }
+ }
+ if(!data.title||data.steps.length<2||data.steps.length>8)throw new Error('Flow needs a title and 2–8 steps');
+ const e=escapeHTML;
+ return '<figure class="report-flow"><figcaption>'+e(data.title)+'</figcaption><ol class="flow-steps">'+data.steps.map(([label,description])=>'<li><strong>'+e(label)+'</strong><span>'+e(description)+'</span></li>').join('')+'</ol>'+(data.feedback?'<p class="flow-feedback"><strong>反馈 ↺</strong> '+e(data.feedback)+'</p>':'')+(data.note?'<p class="flow-note">'+e(data.note)+'</p>':'')+'</figure>';
+}
+const flowCSS = '.report-flow{margin:26px 0;padding:18px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;break-inside:avoid}.report-flow figcaption{font-size:15px;font-weight:650;color:var(--ink);margin:0 0 18px}.article-body .flow-steps{display:flex;flex-wrap:nowrap;gap:22px;list-style:none;padding:0;margin:0}.article-body .flow-steps li{position:relative;flex:1 1 0;min-width:0;margin:0;padding:12px 10px;border:1px solid #b8cfc2;border-radius:6px;background:#edf2e9;text-align:center;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.flow-steps li strong,.flow-steps li span{display:block}.flow-steps li span{font-size:12px;color:#4f6458;margin-top:5px}.flow-steps li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--green);font-size:16px}.article-body .flow-feedback{margin:14px 0 0;border-left:3px solid #ac8350;padding:7px 10px;background:#f7f2e8;font-size:12px;color:#695331}.article-body .flow-note{margin:12px 0 0;color:var(--muted);font-size:12px}@media screen and (max-width:760px){.article-body .flow-steps{flex-direction:column;gap:20px}.article-body .flow-steps li{flex:auto}.flow-steps li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-23px;transform:translateX(50%)}}@media print{.report-flow{break-inside:avoid;margin:18px 0;padding:10px}.article-body .flow-steps{flex-wrap:nowrap;gap:18px}.article-body .flow-steps li{flex:1 1 0;font-size:9pt}.flow-steps li span,.article-body .flow-feedback,.article-body .flow-note{font-size:8pt}}';
+
 // Deliberately small Markdown subset; raw HTML is escaped, not executed.
 export function renderMarkdown(markdown) {
  const lines = markdown.replace(/\r/g, '').split('\n'), out = [], headings = [], used = new Set();
@@ -70,10 +94,12 @@ export function renderMarkdown(markdown) {
   const s = lines[i].trim();
   if (!s) { i++; continue; }
   if (s.startsWith('```')) {
+   const kind=s.slice(3).trim(), isFlow=kind==='flow';
+   if(kind.startsWith('insight-')&&!richKinds.has(kind))throw new Error('Unknown report component: '+kind);
    const body = []; i++;
    while (i < lines.length && !lines[i].trim().startsWith('```')) body.push(lines[i++]);
    if (i === lines.length) throw new Error('Unclosed code fence');
-   i++; out.push(`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
+   i++; out.push(isFlow?renderFlow(body):richKinds.has(kind)?renderRichBlock(kind,body):`<pre><code>${escapeHTML(body.join('\n'))}</code></pre>`); continue;
   }
   if (s === '$$' || s === '\\[') {
    const closing = s === '$$' ? '$$' : '\\]', start = i + 1, body = []; i++;
@@ -130,6 +156,34 @@ function frame({title,description,canonical,root,body,article=false}) {
  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5f0"><title>${escapeHTML(title)} · 3D &amp; Robotics Insights</title><meta name="description" content="${escapeHTML(description)}">${shareHead({base:new URL(root,canonical).href, title, description, canonical, article, root})}<link rel="stylesheet" href="${root}reports/katex/katex.min.css"><link rel="stylesheet" href="${root}reports/reports.css"></head><body id="top"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="header-inner"><a class="brand" href="${root}" aria-label="3D & Robotics Insights 首页"><img class="logo" src="${root}share/icon.svg" width="36" height="36" alt=""><span><strong>3D &amp; Robotics</strong><small>Insights</small></span></a><nav class="site-nav" aria-label="主导航"><a href="${root}">技术观察</a><a href="${root}reports/" aria-current="page">深度报告</a><a href="${root}business/">商业周报</a></nav></div><div class="progress" aria-hidden="true"><span id="reading-progress"></span></div></header>${body}<script src="${root}reports/reports.js" defer></script></body></html>`;
 }
 
+const spatialBoot = String.raw`
+(()=>{
+ const script=document.currentScript;if(!script)return;
+ const url=new URL('spatial-viewer.mjs',script.src).href;
+ let viewer;
+ for(const root of document.querySelectorAll('[data-spatial-kind]')){
+  const button=root.querySelector('.spatial-launch'),error=root.querySelector('.spatial-error');
+  if(!button||!error)continue;
+  let dispose=null;button.hidden=false;
+  button.addEventListener('click',async()=>{
+   if(dispose){dispose();dispose=null;button.textContent='启动三维交互';button.setAttribute('aria-expanded','false');return}
+   button.disabled=true;error.hidden=true;
+   try{
+    viewer??=import(url);const module=await viewer;
+    dispose=module.mountSpatial(root);button.textContent='关闭三维交互';button.setAttribute('aria-expanded','true');
+   }catch(e){viewer=null;error.textContent='交互加载失败；仍可阅读静态图。';error.hidden=false}
+   finally{button.disabled=false}
+  });
+ }
+})();`;
+const spatialCSS = [
+ '.spatial-svg{display:block;width:100%;height:auto;max-width:100%;font-family:system-ui,sans-serif}.article-body .spatial-status{font-size:12px;color:#394e42;margin:8px 0;overflow-wrap:anywhere;line-height:1.6}',
+ '.spatial-launch,.spatial-actions button{min-height:36px;padding:6px 12px;border:1px solid #b8cfc2;border-radius:5px;background:#edf2e9;color:#257f62;font-size:13px}.spatial-launch:disabled{opacity:.6}.spatial-error{font-size:12px;color:#9c452f}',
+ '.spatial-controls{display:grid;gap:7px;margin:12px 0}.spatial-controls label{display:grid;grid-template-columns:minmax(76px,100px) minmax(0,1fr) minmax(58px,auto);align-items:center;gap:8px;font-size:12px}.spatial-controls input{width:100%;min-width:0;accent-color:#257f62}.spatial-controls output{font-variant-numeric:tabular-nums;text-align:right}.spatial-actions{display:flex;gap:7px;flex-wrap:wrap}',
+ '@media(max-width:600px){.spatial-controls label{grid-template-columns:76px minmax(0,1fr) 60px;gap:5px}.spatial-svg text{font-size:14px}}',
+ '@media print{.spatial-static{display:block!important}.spatial-live,.spatial-launch,.spatial-error{display:none!important}.spatial-svg{max-height:100mm}.spatial-report{break-inside:avoid}}'
+].join('\n');
+
 export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const read = p=>fs.readFileSync(path.join(rootDir,p),'utf8');
  const index=JSON.parse(read('content/reports/index.json'));
@@ -139,8 +193,9 @@ export function buildReports({rootDir='.',outDir='dist',siteData=null}={}) {
  const slugs=new Set();
  fs.rmSync(path.join(rootDir,outDir,'reports'),{recursive:true,force:true});
  const write=(p,body)=>{const full=path.join(rootDir,outDir,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body)};
- write('reports/reports.css',css+mathCSS+mobileNavCSS);write('reports/reports.js',js);
+ write('reports/reports.css',css+mathCSS+flowCSS+richCSS+spatialCSS+mobileNavCSS);write('reports/reports.js',js+'\n'+richRuntime+'\n'+spatialBoot);
  copyMathAssets(path.join(rootDir,outDir,'reports/katex'));
+ write('reports/spatial-viewer.mjs',fs.readFileSync(new URL('./spatial-viewer.mjs',import.meta.url),'utf8'));
  for(const r of reports){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)||slugs.has(r.slug))throw Error('Invalid/duplicate report slug');
   if(!/^[a-z0-9-]+\.md$/.test(r.content_file))throw Error('Invalid report content path');

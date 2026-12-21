@@ -1,0 +1,525 @@
+{
+  "schema_version": 2,
+  "kind": "append_observations",
+  "date": "2026-12-10",
+  "base_item_count": 34,
+  "base_issue_count": 8,
+  "items": [
+    {
+      "id": "arxiv-2612-05911",
+      "topic": "slam",
+      "name": "SLAM3R-V2",
+      "title": "基于前馈几何网络与分层回环的单目稠密 SLAM",
+      "event_date": "2026-12-03",
+      "summary": "以 I2P 初始化、L2W 在线重建、G2C 关键帧回环细化组成单目 RGB 稠密 SLAM 流程，兼顾长期地图一致性与显存开销。",
+      "tags": [
+        "单目 SLAM",
+        "几何基础模型",
+        "回环",
+        "LoRA"
+      ],
+      "facts": [
+        {
+          "text": "论文引入 Global-to-Closure（G2C），以已有重建为条件联合细化回环关键帧，再用 L2W 修正非关键帧；I2P、L2W 与 G2C 共享几何底座。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "论文表 4 四个采样场景中，完整方案平均 ATE-RMSE 为 3.09 cm，去掉 G2C 为 6.11 cm。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者 README 已列出推理和可视化代码、两种预训练模型；训练与评测代码仍待发布。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "把固定局部锚帧重建与允许历史状态更新的回环网络解耦，值得与传统全局优化及长期度量定位进行受控对照。",
+      "limitations": "论文作者报告，未独立复现。无有效回环时仍可能漂移；单目尺度、动态场景、实时闭环及设备兼容需另验收。直接完整 PDF 未成功打开，方法与表格来自可检索原文文本；代码状态以官方 README 为准。",
+      "experiment": "固定输入视频、权重和分辨率，在有参考轨迹的闭环序列比较 G2C 开关（需核对接口），并测无回环、遮挡和重复结构场景；记录 ATE、RPE、地图接缝、回环停顿及显存。",
+      "watch": "训练与评测代码开放、错误回环拒绝、尺度保持、强动态与端侧资源。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
+          "url": "https://arxiv.org/abs/2612.05911",
+          "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+          "checked_on": "2026-12-10",
+          "published_on": "2026-12-03"
+        },
+        {
+          "id": "code",
+          "label": "官方代码与权重",
+          "title": "PKU-VCL-3DV/SLAM3R-V2",
+          "url": "https://github.com/PKU-VCL-3DV/SLAM3R-V2",
+          "scope": "读取官方 README（0c7e9f566132f39969acfc4e3aaa4dd8dddd7c9f），核对推理、权重、依赖、示例和待发布功能；未运行。",
+          "checked_on": "2026-12-10"
+        }
+      ],
+      "change_kind": "previous_period_addendum",
+      "date_label": "arXiv v1 提交（前期补录）",
+      "order": 2,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-10"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-10",
+          "kind": "previous_period_addendum",
+          "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-06469",
+      "topic": "navigation",
+      "name": "DejaVenu",
+      "title": "基于 RGB 地点图与访问历史的动态空间记忆",
+      "event_date": "2026-12-03",
+      "summary": "不依赖全局精确位姿和深度构建语义记忆，用地点细胞、物体整合和重访记录更新变化，并为视觉导航提供路标。",
+      "tags": [
+        "ObjectNav",
+        "语义地图",
+        "动态环境",
+        "空间记忆"
+      ],
+      "facts": [
+        {
+          "text": "每个地点细胞维护视觉地点特征、物体语义条目、观测来源和访问历史；重访结束写入是否看见目标，再用于变化查询。",
+          "source_ids": [
+            "paper",
+            "project"
+          ]
+        },
+        {
+          "text": "DejaZoo 测试集变化感知状态宏平均 F1 为 74.06%，最强对照为 59.72%；去掉访问历史为 55.17%。",
+          "source_ids": [
+            "paper",
+            "project"
+          ]
+        },
+        {
+          "text": "GOAT-Bench 中 RGB-only 指记忆构建；下游 TSDF 导航仍使用深度与位姿。项目页注明代码与数据集暂为私有。",
+          "source_ids": [
+            "paper",
+            "project"
+          ]
+        }
+      ],
+      "judgment": "长期语义记忆和局部精确几何可以分工。重访负证据需绑定可见性和检测可靠度，不宜将缺失记录直接当作真实消失。",
+      "limitations": "作者报告，未独立实测。错误地点关联、遮挡和物体漏检可污染记忆；拓扑图不替代碰撞几何或末端操作坐标。代码和数据集暂未开放。",
+      "experiment": "本地录制三次 RGB 遍历，设置真正移除及遮挡未移除两种变化；比较历史固定、全局衰减和重访更新，记录 A/B/C F1、误判移除率与条目数。",
+      "watch": "代码数据开放、视野感知负证据、跨机体和跨相机地点匹配、与度量导航接口。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
+          "url": "https://arxiv.org/abs/2612.06469",
+          "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+          "checked_on": "2026-12-10",
+          "published_on": "2026-12-03"
+        },
+        {
+          "id": "project",
+          "label": "官方项目与结果",
+          "title": "DejaVenu · AI4CE Lab",
+          "url": "https://ai4ce.github.io/DejaVenu/",
+          "scope": "读取官方项目页、DejaZoo 结果、交互说明及代码/数据私有声明；论文部分表格经检索取得原文片段。",
+          "checked_on": "2026-12-10"
+        }
+      ],
+      "change_kind": "previous_period_addendum",
+      "date_label": "arXiv v1 提交（前期补录）",
+      "order": 3,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-10"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-10",
+          "kind": "previous_period_addendum",
+          "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-11007",
+      "topic": "simulation",
+      "name": "ReEmbody",
+      "title": "基于任务关系契约与仿真验收的跨机器人数据迁移",
+      "event_date": "2026-12-07",
+      "summary": "从源机器人示范中恢复任务关系、接触和时序，为目标本体生成可执行轨迹与同步相机训练数据，实现跨机体数据复用。",
+      "tags": [
+        "Real-to-Sim",
+        "Sim-to-Real",
+        "跨本体",
+        "模仿学习"
+      ],
+      "facts": [
+        {
+          "text": "Real1→Sim1→Sim2→Real2：源场景重放、绑定预定义任务关系、生成目标控制器、执行验收并渲染同步观测与动作。",
+          "source_ids": [
+            "paper",
+            "code"
+          ]
+        },
+        {
+          "text": "作者报告两台目标真机三项任务共 120 次，Franka 完成 51/60，Astribot S1 完成 47/60；策略由合成数据微调。",
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "text": "作者仓库包含四阶段数据流水线及四个 LeRobot v2.1 样例，明确不包含下游 pi0.5 策略训练。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "跨本体迁移应明确哪些任务关系必须不变，哪些几何、动作和观测需要适配；先验收物理执行，再生成数据，而不是直接重定向源轨迹。",
+      "limitations": "作者实验非独立实测；零样本指不采集目标任务示范，不等于无场景建模、目标控制器开发或策略训练。项目页直访未成功；代码 README 可核对。",
+      "experiment": "先校验仓库自带叠杯样例，再比较直接末端重定向与关系约束程序；核验轨迹物理通过率、独立复位重放、时间同步及每条有效轨迹耗时，不调用付费模型。",
+      "watch": "任务契约自动生成、复杂接触、渲染域差异、完整策略训练与真实迁移成本。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+          "url": "https://arxiv.org/abs/2612.11007",
+          "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+          "checked_on": "2026-12-10",
+          "published_on": "2026-12-07"
+        },
+        {
+          "id": "code",
+          "label": "官方流水线与样例",
+          "title": "DAGroup-PKU/ReEmbody",
+          "url": "https://github.com/DAGroup-PKU/ReEmbody",
+          "scope": "读取官方 README（a2d1ef39a1098d231cd895e58f4a10ac740b9d6b），核对四阶段数据与示例、Quick Start；仓库标题与论文原题不同，未运行。",
+          "checked_on": "2026-12-10"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 1,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-10"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-10",
+          "kind": "new_paper",
+          "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+        }
+      ]
+    }
+  ],
+  "issue": {
+    "id": "issue-2026-12-10",
+    "number": "009",
+    "title": "009 · 单目回环、动态空间记忆与跨本体数据迁移",
+    "date": "2026-12-10",
+    "kind": "update",
+    "status": "pending_verification",
+    "published_at": null,
+    "description": "技术观察新版试刊：三篇单项目技术解析，包含两篇前期补录与一篇近期新论文。",
+    "focus_title": "从可维护的空间表达，到可迁移的机器人数据",
+    "focus_summary": "研究回环如何修正长程重建、语义记忆如何随重访变化、任务关系如何跨本体迁移。三篇均为首次收录，旧版34篇不改。",
+    "item_ids": [
+      "arxiv-2612-05911",
+      "arxiv-2612-06469",
+      "arxiv-2612-11007"
+    ],
+    "snapshots": [
+      {
+        "id": "arxiv-2612-05911",
+        "topic": "slam",
+        "name": "SLAM3R-V2",
+        "title": "基于前馈几何网络与分层回环的单目稠密 SLAM",
+        "event_date": "2026-12-03",
+        "summary": "以 I2P 初始化、L2W 在线重建、G2C 关键帧回环细化组成单目 RGB 稠密 SLAM 流程，兼顾长期地图一致性与显存开销。",
+        "tags": [
+          "单目 SLAM",
+          "几何基础模型",
+          "回环",
+          "LoRA"
+        ],
+        "facts": [
+          {
+            "text": "论文引入 Global-to-Closure（G2C），以已有重建为条件联合细化回环关键帧，再用 L2W 修正非关键帧；I2P、L2W 与 G2C 共享几何底座。",
+            "source_ids": [
+              "paper"
+            ]
+          },
+          {
+            "text": "论文表 4 四个采样场景中，完整方案平均 ATE-RMSE 为 3.09 cm，去掉 G2C 为 6.11 cm。",
+            "source_ids": [
+              "paper"
+            ]
+          },
+          {
+            "text": "作者 README 已列出推理和可视化代码、两种预训练模型；训练与评测代码仍待发布。",
+            "source_ids": [
+              "code"
+            ]
+          }
+        ],
+        "judgment": "把固定局部锚帧重建与允许历史状态更新的回环网络解耦，值得与传统全局优化及长期度量定位进行受控对照。",
+        "limitations": "论文作者报告，未独立复现。无有效回环时仍可能漂移；单目尺度、动态场景、实时闭环及设备兼容需另验收。直接完整 PDF 未成功打开，方法与表格来自可检索原文文本；代码状态以官方 README 为准。",
+        "experiment": "固定输入视频、权重和分辨率，在有参考轨迹的闭环序列比较 G2C 开关（需核对接口），并测无回环、遮挡和重复结构场景；记录 ATE、RPE、地图接缝、回环停顿及显存。",
+        "watch": "训练与评测代码开放、错误回环拒绝、尺度保持、强动态与端侧资源。",
+        "sources": [
+          {
+            "id": "paper",
+            "label": "原始论文",
+            "title": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
+            "url": "https://arxiv.org/abs/2612.05911",
+            "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+            "checked_on": "2026-12-10",
+            "published_on": "2026-12-03"
+          },
+          {
+            "id": "code",
+            "label": "官方代码与权重",
+            "title": "PKU-VCL-3DV/SLAM3R-V2",
+            "url": "https://github.com/PKU-VCL-3DV/SLAM3R-V2",
+            "scope": "读取官方 README（0c7e9f566132f39969acfc4e3aaa4dd8dddd7c9f），核对推理、权重、依赖、示例和待发布功能；未运行。",
+            "checked_on": "2026-12-10"
+          }
+        ],
+        "change_kind": "previous_period_addendum",
+        "date_label": "arXiv v1 提交（前期补录）",
+        "order": 2,
+        "event_date_precision": "day",
+        "action": "技术解析与最小验证",
+        "first_added": "2026-12-10",
+        "checked_on": "2026-12-10",
+        "revision": 1,
+        "detail_version": 2,
+        "evidence": "public_material_checked",
+        "owner_reviewed": false,
+        "independently_tested": false,
+        "publish_approved": true,
+        "issue_ids": [
+          "issue-2026-12-10"
+        ],
+        "changes": [
+          {
+            "date": "2026-12-10",
+            "kind": "previous_period_addendum",
+            "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+          }
+        ]
+      },
+      {
+        "id": "arxiv-2612-06469",
+        "topic": "navigation",
+        "name": "DejaVenu",
+        "title": "基于 RGB 地点图与访问历史的动态空间记忆",
+        "event_date": "2026-12-03",
+        "summary": "不依赖全局精确位姿和深度构建语义记忆，用地点细胞、物体整合和重访记录更新变化，并为视觉导航提供路标。",
+        "tags": [
+          "ObjectNav",
+          "语义地图",
+          "动态环境",
+          "空间记忆"
+        ],
+        "facts": [
+          {
+            "text": "每个地点细胞维护视觉地点特征、物体语义条目、观测来源和访问历史；重访结束写入是否看见目标，再用于变化查询。",
+            "source_ids": [
+              "paper",
+              "project"
+            ]
+          },
+          {
+            "text": "DejaZoo 测试集变化感知状态宏平均 F1 为 74.06%，最强对照为 59.72%；去掉访问历史为 55.17%。",
+            "source_ids": [
+              "paper",
+              "project"
+            ]
+          },
+          {
+            "text": "GOAT-Bench 中 RGB-only 指记忆构建；下游 TSDF 导航仍使用深度与位姿。项目页注明代码与数据集暂为私有。",
+            "source_ids": [
+              "paper",
+              "project"
+            ]
+          }
+        ],
+        "judgment": "长期语义记忆和局部精确几何可以分工。重访负证据需绑定可见性和检测可靠度，不宜将缺失记录直接当作真实消失。",
+        "limitations": "作者报告，未独立实测。错误地点关联、遮挡和物体漏检可污染记忆；拓扑图不替代碰撞几何或末端操作坐标。代码和数据集暂未开放。",
+        "experiment": "本地录制三次 RGB 遍历，设置真正移除及遮挡未移除两种变化；比较历史固定、全局衰减和重访更新，记录 A/B/C F1、误判移除率与条目数。",
+        "watch": "代码数据开放、视野感知负证据、跨机体和跨相机地点匹配、与度量导航接口。",
+        "sources": [
+          {
+            "id": "paper",
+            "label": "原始论文",
+            "title": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
+            "url": "https://arxiv.org/abs/2612.06469",
+            "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+            "checked_on": "2026-12-10",
+            "published_on": "2026-12-03"
+          },
+          {
+            "id": "project",
+            "label": "官方项目与结果",
+            "title": "DejaVenu · AI4CE Lab",
+            "url": "https://ai4ce.github.io/DejaVenu/",
+            "scope": "读取官方项目页、DejaZoo 结果、交互说明及代码/数据私有声明；论文部分表格经检索取得原文片段。",
+            "checked_on": "2026-12-10"
+          }
+        ],
+        "change_kind": "previous_period_addendum",
+        "date_label": "arXiv v1 提交（前期补录）",
+        "order": 3,
+        "event_date_precision": "day",
+        "action": "技术解析与最小验证",
+        "first_added": "2026-12-10",
+        "checked_on": "2026-12-10",
+        "revision": 1,
+        "detail_version": 2,
+        "evidence": "public_material_checked",
+        "owner_reviewed": false,
+        "independently_tested": false,
+        "publish_approved": true,
+        "issue_ids": [
+          "issue-2026-12-10"
+        ],
+        "changes": [
+          {
+            "date": "2026-12-10",
+            "kind": "previous_period_addendum",
+            "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+          }
+        ]
+      },
+      {
+        "id": "arxiv-2612-11007",
+        "topic": "simulation",
+        "name": "ReEmbody",
+        "title": "基于任务关系契约与仿真验收的跨机器人数据迁移",
+        "event_date": "2026-12-07",
+        "summary": "从源机器人示范中恢复任务关系、接触和时序，为目标本体生成可执行轨迹与同步相机训练数据，实现跨机体数据复用。",
+        "tags": [
+          "Real-to-Sim",
+          "Sim-to-Real",
+          "跨本体",
+          "模仿学习"
+        ],
+        "facts": [
+          {
+            "text": "Real1→Sim1→Sim2→Real2：源场景重放、绑定预定义任务关系、生成目标控制器、执行验收并渲染同步观测与动作。",
+            "source_ids": [
+              "paper",
+              "code"
+            ]
+          },
+          {
+            "text": "作者报告两台目标真机三项任务共 120 次，Franka 完成 51/60，Astribot S1 完成 47/60；策略由合成数据微调。",
+            "source_ids": [
+              "paper"
+            ]
+          },
+          {
+            "text": "作者仓库包含四阶段数据流水线及四个 LeRobot v2.1 样例，明确不包含下游 pi0.5 策略训练。",
+            "source_ids": [
+              "code"
+            ]
+          }
+        ],
+        "judgment": "跨本体迁移应明确哪些任务关系必须不变，哪些几何、动作和观测需要适配；先验收物理执行，再生成数据，而不是直接重定向源轨迹。",
+        "limitations": "作者实验非独立实测；零样本指不采集目标任务示范，不等于无场景建模、目标控制器开发或策略训练。项目页直访未成功；代码 README 可核对。",
+        "experiment": "先校验仓库自带叠杯样例，再比较直接末端重定向与关系约束程序；核验轨迹物理通过率、独立复位重放、时间同步及每条有效轨迹耗时，不调用付费模型。",
+        "watch": "任务契约自动生成、复杂接触、渲染域差异、完整策略训练与真实迁移成本。",
+        "sources": [
+          {
+            "id": "paper",
+            "label": "原始论文",
+            "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+            "url": "https://arxiv.org/abs/2612.11007",
+            "scope": "arXiv 元数据及可检索论文原文片段、方法与表格；直接打开完整 PDF 未成功，未做逐页视觉核验。作者报告。",
+            "checked_on": "2026-12-10",
+            "published_on": "2026-12-07"
+          },
+          {
+            "id": "code",
+            "label": "官方流水线与样例",
+            "title": "DAGroup-PKU/ReEmbody",
+            "url": "https://github.com/DAGroup-PKU/ReEmbody",
+            "scope": "读取官方 README（a2d1ef39a1098d231cd895e58f4a10ac740b9d6b），核对四阶段数据与示例、Quick Start；仓库标题与论文原题不同，未运行。",
+            "checked_on": "2026-12-10"
+          }
+        ],
+        "change_kind": "new_paper",
+        "date_label": "arXiv v1 提交（UTC）",
+        "order": 1,
+        "event_date_precision": "day",
+        "action": "技术解析与最小验证",
+        "first_added": "2026-12-10",
+        "checked_on": "2026-12-10",
+        "revision": 1,
+        "detail_version": 2,
+        "evidence": "public_material_checked",
+        "owner_reviewed": false,
+        "independently_tested": false,
+        "publish_approved": true,
+        "issue_ids": [
+          "issue-2026-12-10"
+        ],
+        "changes": [
+          {
+            "date": "2026-12-10",
+            "kind": "new_paper",
+            "note": "首次收录；采用八章节详情页 v2，来源核查不等于独立实测。"
+          }
+        ]
+      }
+    ],
+    "detail_version": 2
+  },
+  "topic_scope": {
+    "slam": "selected",
+    "reconstruction": "related_to_slam_no_separate_entry",
+    "navigation": "selected",
+    "simulation": "selected"
+  },
+  "source_check_note": "原始论文元数据、可检索原文片段和作者仓库/项目页，未直接逐页浏览完整 PDF。",
+  "publish_status": "pending_verification"
+}
