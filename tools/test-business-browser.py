@@ -31,7 +31,7 @@ with sync_playwright() as p:
             response=page.goto(base+route, wait_until='networkidle')
             assert response.status==200, route
             assert page.locator('h1').count()==1, route
-            dimensions=page.evaluate('''() => ({width: innerWidth, doc: document.documentElement.scrollWidth, overflowing: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).slice(0, 12).map(el => ({tag: el.tagName, class: String(el.className.baseVal ?? el.className), right: Math.round(el.getBoundingClientRect().right), width: Math.round(el.getBoundingClientRect().width)}))})''')
+            dimensions=page.evaluate('''() => ({width: innerWidth, doc: document.documentElement.scrollWidth, overflowing: [...document.querySelectorAll('body *')].filter(el => el.scrollWidth > el.clientWidth + 5).slice(0, 20).map(el => ({tag: el.tagName, class: String(el.className.baseVal ?? el.className), left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right), scroll: el.scrollWidth, client: el.clientWidth, overflow: getComputedStyle(el).overflowX}))})''')
             assert dimensions['doc']<=width+1, (route,width,dimensions)
             assert page.locator('header a[href$="business/"]').count()==1, (route,'missing business nav')
             results.append({'route':route or '/', 'width':width, 'overflow':False})
