@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "title": "具身机器人商业周报",
+  "description": "追踪真实客户需求、交付与持续运营，记录机器人从技术走向商业应用的进展。",
+  "issues": [
+    {
+      "id": "business-2026-12-07",
+      "slug": "2026-12-07",
+      "number": 9,
+      "title": "从卸货规模到训练数据订单：五项商业进展的证据边界",
+      "summary": "Stretch 的持续运营、建筑机器人训练数据订单、工位仿真与仓储扩容：把客户证据、合同范围和实际交付分开看。",
+      "date": "2026-12-07",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-06",
+      "research_as_of": "2026-12-07",
+      "topics": [
+        "商业落地",
+        "物流自动化",
+        "训练数据",
+        "工位仿真"
+      ],
+      "content_file": "issues/2026-12-07.md",
+      "publish_approved": false,
+      "preview_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "sources": [
+        {
+          "label": "Boston Dynamics Stretch Robots Have Autonomously Unloaded 50 Million Boxes",
+          "url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
+          "publisher": "Boston Dynamics",
+          "published_at": "2026-12-02",
+          "checked_on": "2026-12-07",
+          "evidence_type": "供应商披露"
+        },
+        {
+          "label": "DHL Supply Chain Doubles Down on Digitalization Strategy, Pilots Adaptive Robotics and AI Orchestration",
+          "url": "https://www.dhl.com/us-en/home/press/press-archive/2026/dhl-supply-chain-doubles-down-on-digitalization-strategy-pilots-adaptive-robotics-and-ai-orchestration.html",
+          "publisher": "DHL",
+          "published_at": "2026-11-09",
+          "checked_on": "2026-12-07",
+          "evidence_type": "客户披露"
+        },
+        {
+          "label": "FOFO Enters Embodied AI and Robotics Market with Up to US$3.0 Million Robot Training Data Agreement",
+          "url": "https://www.prnewswire.com/apac/news-releases/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us3-0-million-robot-training-data-agreement-302957917.html",
+          "publisher": "Hang Feng Technology Innovation / PR Newswire",
+          "published_at": "2026-12-05",
+          "checked_on": "2026-12-07",
+          "evidence_type": "供应商披露"
+        },
+        {
+          "label": "Sunrise Robotics raises $40 million Series A led by Atomico to put intelligent robots to work on factory floors across Europe",
+          "url": "https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe",
+          "publisher": "Heliad / Sunrise Robotics",
+          "published_at": "2026-12-01",
+          "checked_on": "2026-12-07",
+          "evidence_type": "企业及投资方披露"
+        },
+        {
+          "label": "Hai Robotics secures its 100th warehouse automation project in EMEA",
+          "url": "https://www.hairobotics.com/news/hai-robotics-secures-its-100th-warehouse-automation-project-emea",
+          "publisher": "Hai Robotics",
+          "published_at": "2026-12-04",
+          "checked_on": "2026-12-07",
+          "evidence_type": "供应商披露"
+        },
+        {
+          "label": "Bleckmann and Kardex Take the Next Step in Automated Fulfilment with CarouselAI",
+          "url": "https://www.kardex.com/en/company/news/bleckmann-and-kardex-take-the-next-step-in-automated-fulfilment-with-carouselai",
+          "publisher": "Kardex",
+          "published_at": "2026-12-03",
+          "checked_on": "2026-12-07",
+          "evidence_type": "集成商披露"
+        },
+        {
+          "label": "Bleckmann continues to pioneer in the field of automation with its ‘robot arm’",
+          "url": "https://www.bleckmann.com/press/bleckmann-carrousel-ai-robotic-picking",
+          "publisher": "Bleckmann",
+          "published_at": "2026-11-17",
+          "checked_on": "2026-12-07",
+          "evidence_type": "客户披露"
+        }
+      ],
+      "highlights": [
+        {
+          "company": "Boston Dynamics · Stretch",
+          "signal": "累计卸载超过5,000万箱，观察持续运营规模。",
+          "stage": "持续运营",
+          "evidence": "厂商口径"
+        },
+        {
+          "company": "HF Helios × Advance JV",
+          "signal": "首期100万美元训练数据采购承诺，待交付验收。",
+          "stage": "采购协议",
+          "evidence": "供应商披露"
+        },
+        {
+          "company": "Sunrise Robotics",
+          "signal": "工位虚拟副本训练与18个月生产应用。",
+          "stage": "生产应用",
+          "evidence": "企业及投资方披露"
+        },
+        {
+          "company": "海柔创新 · Hai Robotics",
+          "signal": "既有客户追加超过5,000台合同，交付与验收待跟踪。",
+          "stage": "复购合同",
+          "evidence": "供应商披露"
+        },
+        {
+          "company": "Bleckmann × Kardex",
+          "signal": "已上线试点披露从抓取到订单分拨的系统集成。",
+          "stage": "持续试点",
+          "evidence": "客户及集成商披露"
+        }
+      ]
+    }
+  ]
+}

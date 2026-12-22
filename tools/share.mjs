@@ -28,9 +28,10 @@ const icons={
 };
 const svg=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
 const label=text=>' class="action" title="'+text+'" aria-label="'+text+'"';
-export function actionBar({report=false,inline=false}={}) {
- const downloads=report?'<a'+label('下载 Markdown')+' href="report.md" download>'+svg('md')+'</a><a'+label('下载 PDF')+' href="report.pdf" download>'+svg('pdf')+'</a><span class="action-split" aria-hidden="true"></span>':'';
- return '<!--actions:start--><div class="action-bar'+(inline?' action-bar-inline':'')+'" role="group" aria-label="'+(report?'报告工具':'分享工具')+'">'+downloads
+export function actionBar({report=false,inline=false,markdown=null}={}) {
+ if(markdown!==null&&!/^[a-z0-9-]+\.md$/.test(markdown))throw Error('Invalid Markdown download path');
+ const downloads=report?'<a'+label('下载 Markdown')+' href="report.md" download>'+svg('md')+'</a><a'+label('下载 PDF')+' href="report.pdf" download>'+svg('pdf')+'</a><span class="action-split" aria-hidden="true"></span>':markdown?'<a'+label('下载 Markdown')+' href="'+markdown+'" download>'+svg('md')+'</a><span class="action-split" aria-hidden="true"></span>':'';
+ return '<!--actions:start--><div class="action-bar'+(inline?' action-bar-inline':'')+'" role="group" aria-label="'+(report?'报告工具':markdown?'周报工具':'分享工具')+'">'+downloads
   +'<button'+label('直接分享')+' type="button" data-system-share>'+svg('share')+'</button>'
   +'<button'+label('复制链接')+' type="button" data-copy-share>'+svg('link')+'</button>'
   +'<div class="action-feedback"><p role="status"></p><input class="action-url" aria-label="可手动复制的链接" readonly hidden></div></div><!--actions:end-->';
