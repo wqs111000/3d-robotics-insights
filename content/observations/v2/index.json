@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edited_on": "2026-12-19",
+  "edited_on": "2026-12-26",
   "scope": "新版独立技术观察；历史详情保留原有扩充层。原创示意图及作者结果重绘。",
   "items": {
     "arxiv-2612-05911": {
@@ -2235,6 +2235,794 @@
             "highlight": false
           }
         ]
+      }
+    },
+    "arxiv-2612-34614": {
+      "paper_title": "RewriteSLAM: Rewriting Visual Memory for a Changing World",
+      "related": [
+        "dynamic-map-updates",
+        "dynamic-spatial-memory",
+        "geometry-foundation-models-slam"
+      ],
+      "diagram": {
+        "title": "图 1 · RewriteSLAM 技术机制",
+        "alt": "历史关键帧：冻结视觉编码；当前 RGB：估计相对位姿；观测路由：追加或暂存条件；重写解码器：预测特征残差；冻结 SLAM 主干：更新几何与位姿；地图验收：变化与静态分开",
+        "caption": "原创概念流程，据作者论文整理；非原图或运行结果；箭头为主要信息关系。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "历史关键帧",
+              "冻结视觉编码"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "当前 RGB",
+              "估计相对位姿"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "观测路由",
+              "追加或暂存条件"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "重写解码器",
+              "预测特征残差"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "冻结 SLAM 主干",
+              "更新几何与位姿"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "地图验收",
+              "变化与静态分开"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · OpenLORIS 可见地图 Chamfer 距离",
+        "axis": "15 cm",
+        "max": 15,
+        "rows": [
+          {
+            "label": "SLAM-Former",
+            "value": 12.83,
+            "display": "12.83 cm",
+            "highlight": false
+          },
+          {
+            "label": "RewriteSLAM",
+            "value": 9.51,
+            "display": "9.51 cm",
+            "highlight": true
+          }
+        ],
+        "caption": "作者论文表 III，六次办公室重访，单位 cm，越低越好；不是轨迹 ATE。",
+        "alt": "SLAM-Former 12.83 cm；RewriteSLAM 9.51 cm"
+      }
+    },
+    "arxiv-2612-35478": {
+      "paper_title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "related": [
+        "geometry-foundation-models-slam",
+        "real-to-sim-scene-construction",
+        "3d-algorithm-agent"
+      ],
+      "diagram": {
+        "title": "图 1 · DMap 技术机制",
+        "alt": "无位姿图像：基础模型初始化；共享图像特征：稠密匹配解码；规则视图图：源像素锚定；联合目标函数：重投影与深度先验；GPU Schur 消元：更新相机与深度；深度融合：几何与不确定度",
+        "caption": "原创概念流程，据作者论文整理；非原图或运行结果；箭头为主要信息关系。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "无位姿图像",
+              "基础模型初始化"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "共享图像特征",
+              "稠密匹配解码"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "规则视图图",
+              "源像素锚定"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "联合目标函数",
+              "重投影与深度先验"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "GPU Schur 消元",
+              "更新相机与深度"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "深度融合",
+              "几何与不确定度"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · ETH3D 相对位姿 AUC@1°",
+        "axis": "100%",
+        "max": 100,
+        "rows": [
+          {
+            "label": "VGGT-Omega 初值",
+            "value": 22.97,
+            "display": "22.97%",
+            "highlight": false
+          },
+          {
+            "label": "COLMAP + LoMa-G",
+            "value": 78.36,
+            "display": "78.36%",
+            "highlight": false
+          },
+          {
+            "label": "DMap",
+            "value": 86.97,
+            "display": "86.97%",
+            "highlight": false
+          },
+          {
+            "label": "DMap HR",
+            "value": 88.64,
+            "display": "88.64%",
+            "highlight": true
+          }
+        ],
+        "caption": "作者表1，25个无序场景，单 RTX 5090；相对位姿 AUC 而非成功率。",
+        "alt": "VGGT-Omega 初值 22.97%；COLMAP + LoMa-G 78.36%；DMap 86.97%；DMap HR 88.64%"
+      }
+    },
+    "arxiv-2612-39195": {
+      "paper_title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
+      "related": [
+        "vision-language-navigation",
+        "memory-driven-objectnav-vln",
+        "dynamic-spatial-memory"
+      ],
+      "diagram": {
+        "title": "图 1 · OpenXNav 技术机制",
+        "alt": "自然语言任务：初始请求；全景与位姿：空间交互历史；基础模型：地图查询或选像素；LiDAR 射线：三维运动目标；局部规划器：可通行轨迹；异步执行：反馈与再观察",
+        "caption": "原创概念流程，据作者论文整理；非原图或运行结果；箭头为主要信息关系。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "自然语言任务",
+              "初始请求"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "全景与位姿",
+              "空间交互历史"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "基础模型",
+              "地图查询或选像素"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "LiDAR 射线",
+              "三维运动目标"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "局部规划器",
+              "可通行轨迹"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "异步执行",
+              "反馈与再观察"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · Habitat-GS 单例五目标搜索的行走距离",
+        "axis": "220 m",
+        "max": 220,
+        "rows": [
+          {
+            "label": "最近五次历史（未完成）",
+            "value": 204.4,
+            "display": "204.4 m",
+            "highlight": false
+          },
+          {
+            "label": "完整历史（完成）",
+            "value": 69,
+            "display": "69.0 m",
+            "highlight": true
+          }
+        ],
+        "caption": "作者论文图4a 的一个配对示例，滑动窗口10分钟仍未到第三目标，完整历史4分12秒完成；非38组平均或同等完成状态的效率排名。",
+        "alt": "最近五次历史（未完成） 204.4 m；完整历史（完成） 69.0 m"
+      }
+    },
+    "arxiv-2612-41437": {
+      "paper_title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "related": [
+        "robot-use-agent",
+        "real-to-sim-scene-construction",
+        "agentic-problem-solving"
+      ],
+      "diagram": {
+        "title": "图 1 · RUA-R1 技术机制",
+        "alt": "任务与 RGB-D：统一机体状态；RUA-Harness：查询或动作工具；VLM 策略：单次结构化调用；异构模拟器：并行任务反馈；DAGPO：异步策略更新；留出仿真与实机：零样本验证",
+        "caption": "原创概念流程，据作者论文整理；非原图或运行结果；箭头为主要信息关系。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "任务与 RGB-D",
+              "统一机体状态"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "RUA-Harness",
+              "查询或动作工具"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "VLM 策略",
+              "单次结构化调用"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "异构模拟器",
+              "并行任务反馈"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "DAGPO",
+              "异步策略更新"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "留出仿真与实机",
+              "零样本验证"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 未参与训练的 RoboUniverse 仿真成功率",
+        "axis": "50%",
+        "max": 50,
+        "rows": [
+          {
+            "label": "基础模型 + Harness",
+            "value": 10.5,
+            "display": "10.5%",
+            "highlight": false
+          },
+          {
+            "label": "RUA-R1",
+            "value": 34,
+            "display": "34.0%",
+            "highlight": true
+          }
+        ],
+        "caption": "作者项目页留出仿真对照；不是实际 PiPER 或其他实机成功率。",
+        "alt": "基础模型 + Harness 10.5%；RUA-R1 34.0%"
       }
     }
   }

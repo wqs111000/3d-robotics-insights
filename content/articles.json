@@ -7,9 +7,9 @@
     "status": "published",
     "public_url": "https://wqs111000.github.io/3d-robotics-insights/",
     "published_at": "2026-11-01",
-    "last_content_update": "2026-12-19",
+    "last_content_update": "2026-12-26",
     "disclaimer": "内容先发布并持续检查；公开资料核对不等于本人逐条审阅或独立实测。",
-    "publication_note": "第011期内容已准备，实际发布时间以 GitHub Pages 工作流及公开页面核验为准。",
+    "publication_note": "第012期内容已准备，实际发布时间以 GitHub Pages 工作流及公开页面核验为准。",
     "published_at_note": "沿用现有两期记录的发布日期，非经核实的站点首次部署时间。",
     "last_verified_deployment": {
       "commit": "d86663b6cb2549e5cc7016f0782c2edfd7309907",
@@ -3461,30 +3461,415 @@
           ]
         }
       ]
+    },
+    {
+      "id": "issue-2026-12-26",
+      "number": "012",
+      "title": "012 · 可更新空间记忆、精确重建与跨域具身智能",
+      "date": "2026-12-26",
+      "kind": "update",
+      "status": "pending_verification",
+      "published_at": null,
+      "description": "12月21–24日首次提交的四篇预印本；覆盖地图重写、稠密优化、开放世界导航与异构仿真训练。",
+      "focus_title": "从感知预测走向可修订证据与可验证执行",
+      "focus_summary": "RewriteSLAM 修改过时视觉记忆，DMap 显式优化基础模型几何，OpenXNav 以像素目标连接智能体与规划，RUA-R1 在异构仿真中学习闭环工具使用。",
+      "item_ids": [
+        "arxiv-2612-34614",
+        "arxiv-2612-35478",
+        "arxiv-2612-39195",
+        "arxiv-2612-41437"
+      ],
+      "detail_version": 2,
+      "snapshots": [
+        {
+          "id": "arxiv-2612-34614",
+          "topic": "slam",
+          "name": "RewriteSLAM",
+          "title": "RewriteSLAM：通过重写历史视觉特征维护动态地图",
+          "event_date": "2026-12-21",
+          "summary": "RewriteSLAM 将历史关键帧特征视为可修改的空间记忆，用带相对位姿的稀疏新观测预测特征残差，再以冻结的 SLAM 主干刷新地图。作者在真实办公室重访中报告更小的地图误差和更快的定位恢复，但轨迹精度并未同步改善。",
+          "tags": [
+            "动态地图",
+            "视觉记忆",
+            "重定位",
+            "特征重写"
+          ],
+          "facts": [
+            {
+              "text": "冻结 DINOv2 编码器与 SLAM-Former，独立学习位姿条件的历史特征重写器，结合关键帧路由。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "六次 OpenLORIS 办公室重访中，相比 SLAM-Former，地图 Chamfer 由12.83降至9.51 cm，恢复时间中位数由14.18降至9.07 s，保留81/224帧，但逐次访问 ATE 由39.49升至45.79 cm。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "20条 HSSD 合成变化序列中，变化区域平均 F-score 为81.20%，对照为77.94%。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "将长期地图更新从累积观测转向有选择地修改旧证据，价值在于减少矛盾几何；仍需要独立定位与自由空间验证。",
+          "limitations": "作者结果，未独立复现；重写可能损害未变化区域和定位精度；代码入口未核实，权重与许可证未知。",
+          "experiment": "固定 OpenLORIS 重访序列，比较追加全部关键帧、仅路由、路由加重写三种方法，分别统计变化/未变化区域的几何误差、定位恢复时间、ATE 和内存。",
+          "watch": "重写器权重、代码许可、局部更新、跨长时间运行稳定性。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "RewriteSLAM: Rewriting Visual Memory for a Changing World",
+              "url": "https://arxiv.org/abs/2612.34614",
+              "scope": "v1 提交日期与作者元数据",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-21"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "RewriteSLAM: Rewriting Visual Memory for a Changing World（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.34614v1",
+              "scope": "作者方法、实验及局限；非独立复现",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-21"
+            },
+            {
+              "id": "project",
+              "label": "项目页",
+              "title": "RewriteSLAM 项目页",
+              "url": "https://tsinghua-mars-lab.github.io/RewriteSLAM/",
+              "scope": "作者方法演示；代码入口本次未能访问",
+              "checked_on": "2026-12-26"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 1,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-26",
+          "checked_on": "2026-12-26",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-26",
+              "kind": "new_paper",
+              "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-35478",
+          "topic": "reconstruction",
+          "name": "DMap",
+          "title": "DMap：基础模型特征与 GPU 稠密束调整联合重建",
+          "event_date": "2026-12-21",
+          "summary": "DMap 从冻结的三维基础模型提取跨视图特征，复用每张图像的描述子生成连续像素对应，再以规则视图图和源像素深度消元实现高效稠密束调整。作者在 ETH3D 报告较高的相对位姿精度，公开实现可作为学习式重建与经典优化的对照基线。",
+          "tags": [
+            "稠密匹配",
+            "Bundle Adjustment",
+            "几何基础模型",
+            "GPU"
+          ],
+          "facts": [
+            {
+              "text": "冻结三维基础模型产生初值与共享特征，以轻量匹配头提取稠密亚像素对应，优化采用源像素锚定深度的规则视图图。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者表1：25个 ETH3D 无序场景，单 RTX 5090，VGGT-Omega 初值 AUC@1° 22.97%，DMap 86.97%（3.9秒），HR 88.64%（8.8秒）。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "公开仓库标示 Apache-2.0，提供 Linux、Python 3.12+、PyTorch 2.13+ CUDA、Triton 3.7+ 说明；部分底座模型权重需授权。",
+              "source_ids": [
+                "code"
+              ]
+            }
+          ],
+          "judgment": "优先复现显式稠密优化对基础模型初值的增益，关注 GPU 规则计算与尺度约束，而不只比较端到端重建网络。",
+          "limitations": "作者实验；未安装代码或下载模型；无序场景速度不能直接外推在线实时 SLAM；第三方权重许可不同。",
+          "experiment": "固定 ETH3D 场景和同一底座，比较原始初值、DMap 默认及 HR，记录相对位姿 AUC、深度误差、匹配与 BA 分段耗时以及显存。",
+          "watch": "底座权重许可、分辨率和图边数对误差和资源的影响、长序列在线化。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+              "url": "https://arxiv.org/abs/2612.35478",
+              "scope": "v1 提交日期与作者元数据",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-21"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.35478v1",
+              "scope": "作者方法、实验及局限；非独立复现",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-21"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库",
+              "title": "cvg/dmap",
+              "url": "https://github.com/cvg/dmap",
+              "scope": "源码目录、Apache-2.0 仓库许可及安装说明可见；模型许可单独核对",
+              "checked_on": "2026-12-26"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 2,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-26",
+          "checked_on": "2026-12-26",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-26",
+              "kind": "new_paper",
+              "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-39195",
+          "topic": "navigation",
+          "name": "OpenXNav",
+          "title": "OpenXNav：全景空间记忆与像素目标驱动的开放世界导航",
+          "event_date": "2026-12-23",
+          "summary": "OpenXNav 将全景观察与采集位姿关联为交互历史，由基础模型决定查询地图还是选择当前图像的局部运动目标。激光占据地图和快速规划器将像素目标落到三维空间，异步执行减少等待。作者报告十六次实地导航试验，公开仓库仍说明代码待发布。",
+          "tags": [
+            "空间记忆",
+            "像素目标",
+            "Agent",
+            "异步导航"
+          ],
+          "facts": [
+            {
+              "text": "将全景图与采集位姿形成上下文，以数字地图工具和当前图像像素目标统一信息获取与物理行动。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "使用 LiDAR 占据图求像素射线对应三维目标，由 SCAN-Planner 生成局部运动；高层推理与执行异步。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者报告16次实地试验累计5.270 km，单条室内外送餐任务1.723 km；并在 Habitat-GS 比较全历史与滑动窗口。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "高层智能体可以统一目标识别、地图查询和主动观察，但度量几何与可行运动仍应由独立后端决定。",
+          "limitations": "16次实地试验不是通用成功率；楼梯等能力依赖机体，代码未发布，完整模型依赖和成本未验证。",
+          "experiment": "使用固定仿真场景和相同控制器，比较完整历史、近五次观察及按需检索历史，统计五目标到达率、SPL、目标投影误差和推理等待时间。",
+          "watch": "源码及许可、低成本本地模型、轮式底盘适配、长期记忆与安全验收。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
+              "url": "https://arxiv.org/abs/2612.39195",
+              "scope": "v1 提交日期与作者元数据",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-23"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.39195v1",
+              "scope": "作者方法、实验及局限；非独立复现",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-23"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库",
+              "title": "ZYT-AIM/OpenXNav",
+              "url": "https://github.com/ZYT-AIM/OpenXNav",
+              "scope": "README 明确代码即将发布；当前未见完整实现",
+              "checked_on": "2026-12-26"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 3,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-26",
+          "checked_on": "2026-12-26",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-26",
+              "kind": "new_paper",
+              "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-41437",
+          "topic": "simulation",
+          "name": "RUA-R1",
+          "title": "RUA-R1：异构仿真器中的在线强化学习与零样本实机迁移",
+          "event_date": "2026-12-24",
+          "summary": "RUA-R1 将机器人使用智能体的几何感知和分段动作统一为结构化工具接口，在七类仿真器上进行无演示在线强化学习，结合异步训练和上下文压缩。作者报告跨模拟器及多类真实机械臂迁移，已提供模型卡，但训练资源和实机泛化仍需独立核验。",
+          "tags": [
+            "Sim-to-Real",
+            "RUA",
+            "异构仿真",
+            "强化学习"
+          ],
+          "facts": [
+            {
+              "text": "RUA-Harness 把 RGB-D 几何查询、分段物理动作及状态反馈统一为跨仿真器接口，采用 DAGPO 异步在线 RL。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者模型卡列出七个仿真器、五类物理/渲染引擎、十种机体及13,890个场景；未使用演示 SFT。",
+              "source_ids": [
+                "model"
+              ]
+            },
+            {
+              "text": "作者项目页报告未见过的 RoboUniverse 仿真中基础模型加同接口成功率10.5%，RUA-R1 为34.0%；模型卡描述多类真实机械臂零样本部署。",
+              "source_ids": [
+                "project"
+              ]
+            }
+          ],
+          "judgment": "异构物理环境可能是减少智能体对特定模拟器捷径依赖的关键；优先研究统一观测与动作接口，而非复制全规模训练。",
+          "limitations": "作者结果；27B 模型及大规模训练资源较高；模型卡可见但训练分支本次不可访问，未验证权重文件及完整许可链；真实案例不能外推所有任务。",
+          "experiment": "固定少量任务、基础模型、动作预算和训练更新数，先建立两个仿真器的坐标与状态统一测试，再比较单仿真器训练与混合训练的留出环境成功率。",
+          "watch": "训练代码、权重实测、资源预算、真实接触任务的统计对照。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+              "url": "https://arxiv.org/abs/2612.41437",
+              "scope": "v1 提交日期与作者元数据",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-24"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.41437v1",
+              "scope": "作者方法、实验及局限；非独立复现",
+              "checked_on": "2026-12-26",
+              "published_on": "2026-12-24"
+            },
+            {
+              "id": "project",
+              "label": "项目页",
+              "title": "RUA-R1 项目页",
+              "url": "https://rua-r1.github.io/",
+              "scope": "作者结果和方法",
+              "checked_on": "2026-12-26"
+            },
+            {
+              "id": "model",
+              "label": "模型卡",
+              "title": "RLinf/RUA-R1",
+              "url": "https://huggingface.co/RLinf/RUA-R1",
+              "scope": "Apache-2.0 模型卡及权重格式；未下载",
+              "checked_on": "2026-12-26"
+            }
+          ],
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交（UTC）",
+          "order": 4,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-26",
+          "checked_on": "2026-12-26",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-26",
+              "kind": "new_paper",
+              "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+            }
+          ]
+        }
+      ]
     }
   ],
   "topic_state": {
     "slam": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-19",
+      "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "reconstruction": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-19",
+      "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "navigation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-19",
+      "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "simulation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-19",
+      "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     }
@@ -6672,6 +7057,370 @@
           "note": "首次收录本周预印本；核对公开原文与可访问入口，未独立实测。"
         }
       ]
+    },
+    {
+      "id": "arxiv-2612-34614",
+      "topic": "slam",
+      "name": "RewriteSLAM",
+      "title": "RewriteSLAM：通过重写历史视觉特征维护动态地图",
+      "event_date": "2026-12-21",
+      "summary": "RewriteSLAM 将历史关键帧特征视为可修改的空间记忆，用带相对位姿的稀疏新观测预测特征残差，再以冻结的 SLAM 主干刷新地图。作者在真实办公室重访中报告更小的地图误差和更快的定位恢复，但轨迹精度并未同步改善。",
+      "tags": [
+        "动态地图",
+        "视觉记忆",
+        "重定位",
+        "特征重写"
+      ],
+      "facts": [
+        {
+          "text": "冻结 DINOv2 编码器与 SLAM-Former，独立学习位姿条件的历史特征重写器，结合关键帧路由。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "六次 OpenLORIS 办公室重访中，相比 SLAM-Former，地图 Chamfer 由12.83降至9.51 cm，恢复时间中位数由14.18降至9.07 s，保留81/224帧，但逐次访问 ATE 由39.49升至45.79 cm。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "20条 HSSD 合成变化序列中，变化区域平均 F-score 为81.20%，对照为77.94%。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "将长期地图更新从累积观测转向有选择地修改旧证据，价值在于减少矛盾几何；仍需要独立定位与自由空间验证。",
+      "limitations": "作者结果，未独立复现；重写可能损害未变化区域和定位精度；代码入口未核实，权重与许可证未知。",
+      "experiment": "固定 OpenLORIS 重访序列，比较追加全部关键帧、仅路由、路由加重写三种方法，分别统计变化/未变化区域的几何误差、定位恢复时间、ATE 和内存。",
+      "watch": "重写器权重、代码许可、局部更新、跨长时间运行稳定性。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "RewriteSLAM: Rewriting Visual Memory for a Changing World",
+          "url": "https://arxiv.org/abs/2612.34614",
+          "scope": "v1 提交日期与作者元数据",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-21"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "RewriteSLAM: Rewriting Visual Memory for a Changing World（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.34614v1",
+          "scope": "作者方法、实验及局限；非独立复现",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-21"
+        },
+        {
+          "id": "project",
+          "label": "项目页",
+          "title": "RewriteSLAM 项目页",
+          "url": "https://tsinghua-mars-lab.github.io/RewriteSLAM/",
+          "scope": "作者方法演示；代码入口本次未能访问",
+          "checked_on": "2026-12-26"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 1,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-26",
+          "kind": "new_paper",
+          "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-35478",
+      "topic": "reconstruction",
+      "name": "DMap",
+      "title": "DMap：基础模型特征与 GPU 稠密束调整联合重建",
+      "event_date": "2026-12-21",
+      "summary": "DMap 从冻结的三维基础模型提取跨视图特征，复用每张图像的描述子生成连续像素对应，再以规则视图图和源像素深度消元实现高效稠密束调整。作者在 ETH3D 报告较高的相对位姿精度，公开实现可作为学习式重建与经典优化的对照基线。",
+      "tags": [
+        "稠密匹配",
+        "Bundle Adjustment",
+        "几何基础模型",
+        "GPU"
+      ],
+      "facts": [
+        {
+          "text": "冻结三维基础模型产生初值与共享特征，以轻量匹配头提取稠密亚像素对应，优化采用源像素锚定深度的规则视图图。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者表1：25个 ETH3D 无序场景，单 RTX 5090，VGGT-Omega 初值 AUC@1° 22.97%，DMap 86.97%（3.9秒），HR 88.64%（8.8秒）。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "公开仓库标示 Apache-2.0，提供 Linux、Python 3.12+、PyTorch 2.13+ CUDA、Triton 3.7+ 说明；部分底座模型权重需授权。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "优先复现显式稠密优化对基础模型初值的增益，关注 GPU 规则计算与尺度约束，而不只比较端到端重建网络。",
+      "limitations": "作者实验；未安装代码或下载模型；无序场景速度不能直接外推在线实时 SLAM；第三方权重许可不同。",
+      "experiment": "固定 ETH3D 场景和同一底座，比较原始初值、DMap 默认及 HR，记录相对位姿 AUC、深度误差、匹配与 BA 分段耗时以及显存。",
+      "watch": "底座权重许可、分辨率和图边数对误差和资源的影响、长序列在线化。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+          "url": "https://arxiv.org/abs/2612.35478",
+          "scope": "v1 提交日期与作者元数据",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-21"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.35478v1",
+          "scope": "作者方法、实验及局限；非独立复现",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-21"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库",
+          "title": "cvg/dmap",
+          "url": "https://github.com/cvg/dmap",
+          "scope": "源码目录、Apache-2.0 仓库许可及安装说明可见；模型许可单独核对",
+          "checked_on": "2026-12-26"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 2,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-26",
+          "kind": "new_paper",
+          "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-39195",
+      "topic": "navigation",
+      "name": "OpenXNav",
+      "title": "OpenXNav：全景空间记忆与像素目标驱动的开放世界导航",
+      "event_date": "2026-12-23",
+      "summary": "OpenXNav 将全景观察与采集位姿关联为交互历史，由基础模型决定查询地图还是选择当前图像的局部运动目标。激光占据地图和快速规划器将像素目标落到三维空间，异步执行减少等待。作者报告十六次实地导航试验，公开仓库仍说明代码待发布。",
+      "tags": [
+        "空间记忆",
+        "像素目标",
+        "Agent",
+        "异步导航"
+      ],
+      "facts": [
+        {
+          "text": "将全景图与采集位姿形成上下文，以数字地图工具和当前图像像素目标统一信息获取与物理行动。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "使用 LiDAR 占据图求像素射线对应三维目标，由 SCAN-Planner 生成局部运动；高层推理与执行异步。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者报告16次实地试验累计5.270 km，单条室内外送餐任务1.723 km；并在 Habitat-GS 比较全历史与滑动窗口。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "高层智能体可以统一目标识别、地图查询和主动观察，但度量几何与可行运动仍应由独立后端决定。",
+      "limitations": "16次实地试验不是通用成功率；楼梯等能力依赖机体，代码未发布，完整模型依赖和成本未验证。",
+      "experiment": "使用固定仿真场景和相同控制器，比较完整历史、近五次观察及按需检索历史，统计五目标到达率、SPL、目标投影误差和推理等待时间。",
+      "watch": "源码及许可、低成本本地模型、轮式底盘适配、长期记忆与安全验收。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
+          "url": "https://arxiv.org/abs/2612.39195",
+          "scope": "v1 提交日期与作者元数据",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-23"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.39195v1",
+          "scope": "作者方法、实验及局限；非独立复现",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-23"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库",
+          "title": "ZYT-AIM/OpenXNav",
+          "url": "https://github.com/ZYT-AIM/OpenXNav",
+          "scope": "README 明确代码即将发布；当前未见完整实现",
+          "checked_on": "2026-12-26"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 3,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-26",
+          "kind": "new_paper",
+          "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-41437",
+      "topic": "simulation",
+      "name": "RUA-R1",
+      "title": "RUA-R1：异构仿真器中的在线强化学习与零样本实机迁移",
+      "event_date": "2026-12-24",
+      "summary": "RUA-R1 将机器人使用智能体的几何感知和分段动作统一为结构化工具接口，在七类仿真器上进行无演示在线强化学习，结合异步训练和上下文压缩。作者报告跨模拟器及多类真实机械臂迁移，已提供模型卡，但训练资源和实机泛化仍需独立核验。",
+      "tags": [
+        "Sim-to-Real",
+        "RUA",
+        "异构仿真",
+        "强化学习"
+      ],
+      "facts": [
+        {
+          "text": "RUA-Harness 把 RGB-D 几何查询、分段物理动作及状态反馈统一为跨仿真器接口，采用 DAGPO 异步在线 RL。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者模型卡列出七个仿真器、五类物理/渲染引擎、十种机体及13,890个场景；未使用演示 SFT。",
+          "source_ids": [
+            "model"
+          ]
+        },
+        {
+          "text": "作者项目页报告未见过的 RoboUniverse 仿真中基础模型加同接口成功率10.5%，RUA-R1 为34.0%；模型卡描述多类真实机械臂零样本部署。",
+          "source_ids": [
+            "project"
+          ]
+        }
+      ],
+      "judgment": "异构物理环境可能是减少智能体对特定模拟器捷径依赖的关键；优先研究统一观测与动作接口，而非复制全规模训练。",
+      "limitations": "作者结果；27B 模型及大规模训练资源较高；模型卡可见但训练分支本次不可访问，未验证权重文件及完整许可链；真实案例不能外推所有任务。",
+      "experiment": "固定少量任务、基础模型、动作预算和训练更新数，先建立两个仿真器的坐标与状态统一测试，再比较单仿真器训练与混合训练的留出环境成功率。",
+      "watch": "训练代码、权重实测、资源预算、真实接触任务的统计对照。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+          "url": "https://arxiv.org/abs/2612.41437",
+          "scope": "v1 提交日期与作者元数据",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-24"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.41437v1",
+          "scope": "作者方法、实验及局限；非独立复现",
+          "checked_on": "2026-12-26",
+          "published_on": "2026-12-24"
+        },
+        {
+          "id": "project",
+          "label": "项目页",
+          "title": "RUA-R1 项目页",
+          "url": "https://rua-r1.github.io/",
+          "scope": "作者结果和方法",
+          "checked_on": "2026-12-26"
+        },
+        {
+          "id": "model",
+          "label": "模型卡",
+          "title": "RLinf/RUA-R1",
+          "url": "https://huggingface.co/RLinf/RUA-R1",
+          "scope": "Apache-2.0 模型卡及权重格式；未下载",
+          "checked_on": "2026-12-26"
+        }
+      ],
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交（UTC）",
+      "order": 4,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-26",
+          "kind": "new_paper",
+          "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
+        }
+      ]
     }
   ],
   "update_log": [
@@ -6740,6 +7489,19 @@
       ],
       "source_checked_on": "2026-12-19",
       "notes": "基于 main 的40条/10期去重。选择性检查12月14–18日 arXiv 公告、四篇全文及五个存量基线入口；非全量提交审计。CROSS 代码可见但权重有限制，Metamorphysics 源码预览页面可见，LORE 权重未核实，SemBridge 匿名入口不可访问。未独立实测；部署待核验。"
+    },
+    {
+      "date": "2026-12-26",
+      "issue_id": "issue-2026-12-26",
+      "kind": "content_prepared",
+      "added_item_ids": [
+        "arxiv-2612-34614",
+        "arxiv-2612-35478",
+        "arxiv-2612-39195",
+        "arxiv-2612-41437"
+      ],
+      "source_checked_on": "2026-12-26",
+      "notes": "基于 main 的44条/11期去重。选择性查阅12月21–25日 arXiv 公告、四篇作者全文及五个存量基线入口；不宣称全量提交审计。DMap 源码可见，OpenXNav 代码待发布，RewriteSLAM 代码入口及 RUA-R1 训练分支不可访问，RUA-R1 模型卡可见。未独立实测，部署待核验。"
     }
   ]
 }
