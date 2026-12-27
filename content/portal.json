@@ -1,0 +1,153 @@
+{
+  "topics": {
+    "slam": {
+      "intro": "重访一间重新布置过的房间，首先要分清机器人站错了位置，还是房间真的变了。沿着定位、重定位和地图修订，追踪每一步所需的观测证据。",
+      "reports": ["dynamic-map-updates", "geometry-foundation-models-slam", "dalio-degeneracy-aware-lio", "dynamic-spatial-memory"]
+    },
+    "reconstruction": {
+      "intro": "从多视图匹配到在线重建，图像质量、尺度一致性与长期漂移各有不同的评价方式。先看几何约束，再看下游任务需要保存哪些信息。",
+      "reports": ["geometry-foundation-models-slam", "3d-algorithm-agent", "scene-representation-semantic-memory", "active-perception-exploration"]
+    },
+    "navigation": {
+      "intro": "机器人既要理解目的地，也要判断下一步是否可达。以移动障碍、记忆过期和长程指令为线索，区分语义决策、局部规划与物理执行。",
+      "reports": ["interactive-navigation", "mobile-manipulation", "memory-driven-objectnav-vln", "vision-language-navigation", "dynamic-spatial-memory", "active-perception-exploration"]
+    },
+    "simulation": {
+      "intro": "怎样判断一次仿真成功能说明什么？从碰撞与接触、任务判据到策略迁移，核对资产版本、机器人接口和作者实际评测的环境。",
+      "reports": ["robot-use-agent", "agentic-problem-solving", "nvidia-simready-central", "habitat-indoor-scene-datasets", "real-to-sim-scene-construction"]
+    },
+    "real2sim2real": {
+      "intro": "从真实测量出发，沿着可执行几何、物理参数、策略迁移与实机反馈回到原场景。重点看误差从何而来，以及证据能否跨工位成立。",
+      "reports": ["real2sim2real-digital-twin", "real-to-sim-scene-construction", "nvidia-simready-central", "robot-use-agent"]
+    }
+  },
+  "guides": [
+    {
+      "id": "map-trust", "topic": "slam", "label": "长期定位与空间记忆",
+      "question": "地图变了以后还能信什么？",
+      "intro": "家具移位之后，机器人仍可能认出房间，却不能据此断定目标还在原处。地图更新、位姿恢复与目标记忆，需要三种不同的证据。",
+      "steps": [
+        ["dynamic-map-updates", "地图增量更新", "先看位姿误差和遮挡如何造成误删，什么条件下才允许修改地图。"],
+        ["arxiv-2612-23926", "CROSS 2", "跨会话重定位用多帧观测筛选位姿假设，定位成功只说明坐标系重新对齐。"],
+        ["arxiv-2611-34915", "Memory Is Not Ground Truth", "最后看不同视角的漏检怎样降低旧记忆的权重，以及何时恢复对目标的信任。"]
+      ]
+    },
+    {
+      "id": "detour", "topic": "navigation", "label": "机器人操作与控制",
+      "question": "遇到障碍该绕还是该操作？",
+      "intro": "箱子挡住通道时，先判断是否允许接触，再考虑底盘能否停稳、机械臂能否够到。三篇文章分别处理选择、判断与执行。",
+      "steps": [
+        ["interactive-navigation", "交互式导航", "对读绕行、推箱和开门案例，注意任务成功如何计数。"],
+        ["arxiv-2611-07417", "MessyNav", "看开放世界物体的可操作性如何影响绕行、推动或拾取的选择。"],
+        ["mobile-manipulation", "移动操作", "追问选定动作后，停靠位置、抓取可达性与失败恢复如何约束执行。"]
+      ]
+    },
+    {
+      "id": "policy", "topic": "simulation", "label": "机器人学习与具身大模型",
+      "question": "换一台机器人，学到的动作还能用吗？",
+      "intro": "从模型调用的工具，到示范数据中的接触关系，再到迁移评测，分清接口复用、数据迁移和策略泛化。",
+      "steps": [
+        ["robot-use-agent", "机器人使用智能体", "梳理模型可调用哪些感知和控制接口。"],
+        ["arxiv-2612-11007", "ReEmbody", "对照示范迁移中需要保留的接触和时序关系。"],
+        ["arxiv-2612-41437", "RUA-R1", "核对异构仿真训练所用接口与作者报告的实机迁移范围。"]
+      ]
+    },
+    {
+      "id": "geometry", "topic": "reconstruction", "label": "三维几何与在线重建",
+      "question": "单帧几何准，长序列就不会漂移吗？",
+      "intro": "局部对应、连续位姿与全局一致性有不同的误差来源。看模型怎样在有限显存中取舍历史信息。",
+      "steps": [
+        ["geometry-foundation-models-slam", "基础模型与在线 SLAM", "区分尺度恢复、回环与前馈几何。"],
+        ["arxiv-2612-35478", "DMap", "看稠密对应怎样进入多视图联合优化。"],
+        ["arxiv-2612-26849", "LORE", "对照移动参考系下的局部记忆，关注长序列的累计误差。"]
+      ]
+    },
+    {
+      "id": "twin", "topic": "real2sim2real", "label": "物理数字孪生",
+      "question": "数字孪生怎样知道自己错了？",
+      "intro": "先把场景重建和控制误差分开，再看真实执行反馈能修正哪些仿真假设。",
+      "steps": [
+        ["real2sim2real-digital-twin", "Real2Sim2Real 技术全景", "从真实测量到迁移，定位误差可能出现的环节。"],
+        ["arxiv-2612-12589", "RoboRAS", "看标定不确定性怎样转成仿真参数的分布。"],
+        ["arxiv-2612-26114", "Narcissus", "辨别同工位反馈校准和跨场景泛化的证据边界。"]
+      ]
+    }
+  ],
+  "connections": {
+    "dynamic-map-updates": {
+      "arxiv-2612-23926": "先核对重定位是否可靠，再判断观测差异能否写入旧地图。",
+      "arxiv-2612-34614": "对照关键帧特征重写与几何地图增量更新。",
+      "arxiv-2611-34932": "利用旧地图合成参考视图，讨论外观变化后还能恢复哪些位姿信息。"
+    },
+    "interactive-navigation": {
+      "arxiv-2611-07417": "看可操作性判断怎样改变绕行与移障的选择。",
+      "arxiv-2611-11148": "对读动态交通中的轨迹选择与主动改变环境的决策条件。",
+      "arxiv-2611-25788": "即使没有碰撞，入口姿态也可能决定通行成败。"
+    },
+    "geometry-foundation-models-slam": {
+      "arxiv-2611-06308": "从 VGGT 子地图回到尺度锚定和回环验证。",
+      "arxiv-2612-05911": "对照前馈几何与分层回环的分工。",
+      "arxiv-2612-26849": "看局部记忆如何限制流式重建的状态规模。",
+      "arxiv-2611-13528": "比较在线建图和离线全局细化对失跟恢复的作用。"
+    },
+    "dalio-degeneracy-aware-lio": {
+      "arxiv-2611-16205": "对比激光几何退化与多相机视觉异常时的观测筛选。",
+      "arxiv-2611-16918": "分清更新时的退化抑制与更新后的连续轨迹精炼。",
+      "arxiv-2612-06255": "比较激光几何不足和 RGB-D 残差相关对信息矩阵的影响。"
+    },
+    "active-perception-exploration": {
+      "arxiv-2611-15689": "看漏检概率如何改变下一观察点和停止时机。",
+      "arxiv-2612-16977": "探索收益选出目标后，仍需考虑三维路径的净空余量。"
+    },
+    "vision-language-navigation": {
+      "arxiv-2611-04972": "对照语言模型提案与几何安全约束。",
+      "openflyv2": "结合航点预测时延与完整任务成功率阅读。",
+      "arxiv-2611-23930": "看机载语言推理如何交接给局部动作专家。",
+      "arxiv-2612-17206": "考察候选动作的未来视图如何反馈给飞行策略。",
+      "arxiv-2612-22314": "从指令跟随延伸到不同机器人之间的地标与路线共享。",
+      "arxiv-2611-08100": "沿着 Nav2 到底盘的接口，区分语义指令与实际运动。"
+    },
+    "dynamic-spatial-memory": {
+      "arxiv-2611-03498": "对照短时动态障碍表达和长期空间记忆。",
+      "arxiv-2611-34915": "关注重复漏检何时足以让旧目标失去导航权限。",
+      "arxiv-2612-06469": "对照地点图重访记录与度量地图的更新方式。"
+    },
+    "habitat-indoor-scene-datasets": {
+      "arxiv-2612-06201": "真实扫描缺失处的生成补全，不能当作原始测量。"
+    },
+    "real-to-sim-scene-construction": {
+      "gofish": "从鱼眼高斯重建到碰撞网格，逐层看几何是否可用。",
+      "arxiv-2611-34849": "对照生成场景与可独立评分的仿真程序。"
+    },
+    "scene-representation-semantic-memory": {
+      "arxiv-2612-16950": "看稀疏地点图如何保存语义与通行信息。",
+      "arxiv-2611-31918": "分开看高斯表示的渲染效率和几何可用性。"
+    },
+    "memory-driven-objectnav-vln": {
+      "arxiv-2612-05553": "从记住画面进一步看如何查询虚拟视点。",
+      "arxiv-2612-39195": "追踪历史全景记忆怎样影响局部运动目标。"
+    },
+    "nvidia-simready-central": {
+      "arxiv-2612-06124": "生成关节和部件之后，仍需检查资产依赖与物理行为。"
+    },
+    "mobile-manipulation": {
+      "arxiv-2611-07417": "移动障碍要同时考虑底盘停靠和手臂可达性。",
+      "arxiv-2612-11007": "观察接触关系与任务时序在不同本体间如何迁移。"
+    },
+    "robot-use-agent": {
+      "arxiv-2612-41437": "从控制接口分类读到异构仿真器中的工具使用策略。",
+      "arxiv-2611-26046": "对照任务生成与执行能力的评测分母，限 v1 阅读记录。"
+    },
+    "3d-algorithm-agent": {
+      "arxiv-2612-35478": "把稠密束调整作为具体几何求解器，辨别算法指标与调度收益。"
+    },
+    "agentic-problem-solving": {
+      "arxiv-2612-41437": "对照工具调用的通用框架和机器人动作接口的物理约束。"
+    },
+    "real2sim2real-digital-twin": {
+      "arxiv-2612-12589": "看联合标定误差怎样进入域随机化。",
+      "arxiv-2612-26114": "核对真实反馈修订仿真参数所依赖的工位条件。",
+      "arxiv-2612-29337": "从离线策略训练延伸到工位旁的并行预演。"
+    }
+  }
+}

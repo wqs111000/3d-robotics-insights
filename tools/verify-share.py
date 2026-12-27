@@ -36,6 +36,7 @@ base = data['site']['public_url']
 paths = {'': 'website', 'reports/': 'website'}
 paths.update({f"reports/{r['slug']}/": 'article' for r in reports if r['publish_approved']})
 paths.update({f"observations/{r['id']}/": 'article' for r in data['items']})
+paths.update({p:'website' for p in ['topics/','search/']+[f"topics/{t['id']}/" for t in data['topics']]})
 live = os.getenv('SITE_URL')
 square, wide = 'share/icon-512.png', 'share/cover-1200.png'
 

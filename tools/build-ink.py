@@ -45,6 +45,8 @@ def page(title, body):
 
 def build(data, dest):
     approved = {a["id"] for a in data["items"] if a.get("publish_approved") is True}
+    # Overlay current source notices without altering the historical snapshots.
+    updates = {a["id"]: a for a in data["items"] if a["id"] in approved and a.get("source_update")}
     issues = []
     pages = {}
     for issue in sorted(data["issues"], key=lambda i: i["date"], reverse=True):
@@ -54,7 +56,10 @@ def build(data, dest):
             continue
         if not re.fullmatch(r"[0-9]+", n):
             raise ValueError("Invalid issue number")
-        issues.append(issue)
+        articles = [dict(a, summary=updates[a["id"]]["summary"], sources=updates[a["id"]]["sources"] +
+                         [dict(updates[a["id"]]["source_update"], label="arXiv v3 提交历史")])
+                    if a["id"] in updates else a for a in articles]
+        issues.append(dict(issue, snapshots=articles))
         toc = f'<p><span class="tag">第 {n} 期</span>　{escape(issue["date"])}</p>'
         toc += f'<h1>{escape(issue["focus_title"])}</h1><p>{escape(issue["focus_summary"])}</p>'
         toc += f'<p>{link("Insights-"+n+".mobi", "下载本期到 Kindle · MOBI")}</p>'
@@ -68,7 +73,7 @@ def build(data, dest):
             body += f'<h1>{title}</h1><p>{escape(a["summary"])}</p><h2>技术要点</h2>'
             for fact in a["facts"]:
                 body += f'<p>{escape(fact["text"])}</p>'
-            for key, label in [("judgment","判断"),("limitations","局限"),("experiment","验证建议"),("watch","后续关注")]:
+            for key, label in [("judgment","判断"),("limitations","局限"),("experiment","历史评测建议（未执行）"),("watch","后续关注")]:
                 if a.get(key):
                     body += f'<h2>{label}</h2><p>{escape(a[key])}</p>'
             body += '<h2>延伸阅读</h2>' + link('../observations/'+a["id"]+'/', '站内完整笔记')

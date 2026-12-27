@@ -234,7 +234,7 @@ try {
   test(`${r.slug}: no external scripts/fonts`,()=>assert.doesNotMatch(page,/<(?:script|link)[^>]+(?:src|href)="https:[^"]+\.(?:js|css)/));
   test(`${r.slug}: local math styles`,()=>assert.match(page,/href="\.\.\/\.\.\/reports\/katex\/katex.min.css"/));
  }
- test('related observations retained',()=>assert.match(read('reports/mobile-manipulation/index.html'),/\.\.\/\.\.\/#item\/fast-livo2/));
+ test('related observations retained',()=>assert.match(read('reports/mobile-manipulation/index.html'),/\.\.\/\.\.\/observations\/fast-livo2\//));
  buildReports({rootDir:dir,siteData:fixture});
  test('repeat build has one nav/feature',()=>{assert.equal((read('index.html').match(/data-reports-nav/g)||[]).length,1);assert.equal((read('index.html').match(/data-report-feature/g)||[]).length,1)});
  const meta=structuredClone(index);for(const r of meta.reports)r.publish_approved=false;

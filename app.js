@@ -18,10 +18,11 @@
  if (legacyRedirect()) return;
  addEventListener('hashchange', legacyRedirect);
  const params = new URLSearchParams(location.search);
- const requested = params.get('issue');
+ const topic = Object.hasOwn(topics,params.get('topic')) ? params.get('topic') : 'all';
+ const requested = params.get('issue') || (topic !== 'all' ? 'all' : null);
  const state = {
   issue: requested === 'all' ? null : issues.some(i => i.id === requested) ? requested : issues[0]?.id ?? null,
-  topic: topics[params.get('topic')] ? params.get('topic') : 'all', query: params.get('q') || ''
+  topic, query: params.get('q') || ''
  };
  const issueData = () => issues.find(i => i.id === state.issue);
  const selected = () => (issueData()?.snapshots || data.items).filter(i => i.publish_approved === true);
@@ -30,11 +31,11 @@
   url.searchParams.set('issue', state.issue || 'all');
   if (state.topic === 'all') url.searchParams.delete('topic'); else url.searchParams.set('topic', state.topic);
   if (state.query) url.searchParams.set('q', state.query); else url.searchParams.delete('q');
+  url.hash = 'articles';
   history.replaceState(null, '', url);
  }
  function renderTopics() {
-  const available = data.topics.filter(t => selected().some(i => i.topic === t.id));
-  if (state.topic !== 'all' && !available.some(t => t.id === state.topic)) state.topic = 'all';
+  const available = data.topics.filter(t => t.id===state.topic || selected().some(i => i.topic === t.id));
   $('#topics').innerHTML = [{id:'all',label:'全部'}, ...available].map(t => `<button class="topic ${t.id === state.topic ? 'active' : ''}" data-topic="${esc(t.id)}" aria-pressed="${t.id === state.topic}">${esc(t.label)}</button>`).join('');
  }
  function cardKind(item) {
@@ -58,18 +59,16 @@
   $('#show-all').hidden = state.issue === null;
  }
  function renderArchive() {
-  $('#archives').innerHTML = issues.map(i => `<button class="archive-item" data-issue="${esc(i.id)}"><span class="archive-number">${esc(i.number || '—')}</span><span class="archive-info"><strong>${esc(i.title.replace(/^\d+\s*·\s*/,''))}</strong><small>${esc(i.date.replaceAll('-','.'))} · ${(i.item_ids || []).length} 篇</small></span><span class="archive-arrow">↗</span></button>`).join('');
+  $('#archives').innerHTML = issues.map(i => `<a class="archive-item" href="?issue=${encodeURIComponent(i.id)}#articles" data-issue="${esc(i.id)}"><span class="archive-number">${esc(i.number || '—')}</span><span class="archive-info"><strong>${esc(i.title.replace(/^\d+\s*·\s*/,''))}</strong><small>${esc(i.date.replaceAll('-','.'))} · ${(i.item_ids || []).length} 篇</small></span><span class="archive-arrow">↗</span></a>`).join('');
  }
  document.addEventListener('click', e => {
-  const el = e.target.closest('[data-topic],[data-issue]');
+  const el = e.target.closest('[data-topic]');
   if (!el) return;
   if (el.dataset.topic) state.topic = el.dataset.topic;
-  if (el.dataset.issue) { state.issue = el.dataset.issue; state.topic = 'all'; state.query = ''; $('#search').value = ''; }
   renderTopics(); renderCards(); remember();
-  if (el.dataset.issue) $('#articles').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
  });
  $('#search').value = state.query;
  $('#search').addEventListener('input', e => { state.query = e.target.value; renderCards(); remember(); });
- $('#show-all').addEventListener('click', () => { state.issue = null; state.topic = 'all'; state.query = ''; $('#search').value = ''; renderTopics(); renderCards(); remember(); });
+ $('#show-all').addEventListener('click', () => { state.issue = null; renderTopics(); renderCards(); remember(); });
  renderTopics(); renderCards(); renderArchive();
 })();

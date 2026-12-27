@@ -109,7 +109,9 @@ for report in reports:
         _, width, height = image_info(data)
         if [width, height] != [figure['width'], figure['height']]:
             raise RuntimeError('Published image dimensions mismatch')
-        if urljoin(base, asset) not in markdown:
+        # Downloads always link to the configured canonical site, even in a local HTTPS preview.
+        canonical = observation_data['site']['public_url'] if urlsplit(base).hostname in ('localhost', '127.0.0.1') else base
+        if urljoin(canonical, asset) not in markdown:
             raise RuntimeError('Illustrated Markdown image absent')
     print('Verified report:', slug, 'figures:', len(own), flush=True)
 for asset in ['reports/reports.css', 'reports/reports.js']:

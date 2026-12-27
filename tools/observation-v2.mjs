@@ -1,3 +1,4 @@
+import {header} from './header.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {shareHead,actionBar,publicBase} from './share.mjs';
@@ -53,7 +54,9 @@ export function buildObservationV2({item,topic,data,dir}){
   if(u.protocol!=='https:'||u.username||u.password||!s.title||!s.checked_on)throw Error('Invalid v2 source');
   return (j+1)+'. ['+s.title.replace(/\]/g,'')+']('+s.url+')';
  }).join('\n');
- const parsed=renderMarkdown(md+'\n\n## 原始资料 {#references}\n\n'+refs+'\n');
+ // Keep the original Markdown download and historical fragment IDs.
+ const readerMD=md.replace(/^## 07\. 开源与(?:工程复现|最小复现|最小验证) \{#reproduction\}$/m,'## 07. 许可条件与技术边界 {#reproduction}');
+ const parsed=renderMarkdown(readerMD+'\n\n## 原始资料 {#references}\n\n'+refs+'\n');
  const actual=parsed.headings.map(h=>h.id);
  if(JSON.stringify(actual)!==JSON.stringify([...SECTIONS,'references'])||parsed.referenceCount!==sources.length)throw Error('Invalid v2 chapter/reference contract '+id);
  if(!SECTIONS.every(s=>new RegExp('## [^\\n]+\\{#'+s+'\\}').test(md)))throw Error('Missing v2 sections');
@@ -64,12 +67,11 @@ export function buildObservationV2({item,topic,data,dir}){
  const canon=new URL('observations/'+id+'/',base).href;
  const issueNo=data.issues.find(x=>x.id===item.issue_ids[0])?.number||'';
  const links=sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>').join('');
- const reportIndex=JSON.parse(fs.readFileSync('content/reports/index.json','utf8')).reports;
- const related=(config.related||[]).map(slug=>{const r=reportIndex.find(r=>r.slug===slug&&r.publish_approved);return r?'<a href="../../reports/'+r.slug+'/">'+esc(r.title)+'</a>':'';}).join('');
+ const related='<!--portal-reading-->';
  const kinds={previous_period_addendum:'前期补录',new_paper:'新论文',code_update:'代码更新',update:'技术进展',new_release:'版本发布',new_project:'开源项目'};
  const kindLabel=Object.hasOwn(kinds,item.change_kind)?kinds[item.change_kind]:'技术观察';
  const eventLabel=item.date_label||'事件日期';
- const page='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+esc(item.summary)+'"><title>'+esc(item.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:item.title,description:item.summary,article:true,root:'../../'})+'<link rel="stylesheet" href="../../reports/katex/katex.min.css"><style>'+css+mathCSS+'</style></head><body><header class="site-header"><div class="header-inner"><a href="../../" class="brand">3D &amp; Robotics<small>Insights</small></a><nav class="site-nav"><a href="../../#articles">技术观察</a><a href="../../reports/">深度报告</a></nav></div></header><main id="main" class="shell"><aside class="toc"><p>阅读导航</p>'+toc+'</aside><article class="article-content" data-observation-version="2"><p class="breadcrumb"><a href="../../?issue='+encodeURIComponent(item.issue_ids[0])+'#articles">技术观察 · 第'+esc(issueNo)+'期</a> / '+esc(topic)+'</p><p class="eyebrow">'+esc(topic)+' · '+esc(kindLabel)+'</p><p class="project">'+esc(item.name)+'</p><h1>'+esc(item.title)+'</h1><p class="subtitle">'+esc(config.paper_title)+'</p><p class="sub">'+esc(item.summary)+'</p><div class="metadata"><span>'+esc(eventLabel)+' '+esc(item.event_date)+'</span><span>核查 '+esc(item.checked_on)+'</span><span>作者报告 · 未独立实测</span></div>'+actionBar({inline:true})+'<div class="meta-links">'+links+'<a href="article.md" download>Markdown</a></div><details class="mobile-toc"><summary>目录 · 8 个章节</summary>'+toc+'</details><div class="article-body">'+body+'</div>'+(related?'<div class="related"><strong>延伸阅读：</strong>'+related+'</div>':'')+'<footer class="last"><a href="../../?issue='+encodeURIComponent(item.issue_ids[0])+'#articles">返回本期</a><a href="#main">回到顶部 ↑</a></footer></article></main></body></html>';
+ const page='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+esc(item.summary)+'"><title>'+esc(item.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:item.title,description:item.summary,article:true,root:'../../'})+'<link rel="stylesheet" href="../../reports/katex/katex.min.css"><style>'+css+mathCSS+'</style></head><body><header class="site-header">'+header('../../')+'</header><main id="main" class="shell"><aside class="toc"><p>阅读导航</p>'+toc+'</aside><article class="article-content" data-observation-version="2"><p class="breadcrumb"><a href="../../?issue='+encodeURIComponent(item.issue_ids[0])+'#articles">技术观察 · 第'+esc(issueNo)+'期</a> / '+esc(topic)+'</p><p class="eyebrow">'+esc(topic)+' · '+esc(kindLabel)+'</p><p class="project">'+esc(item.name)+'</p><h1>'+esc(item.title)+'</h1><p class="subtitle">'+esc(config.paper_title)+'</p><p class="sub">'+esc(item.summary)+'</p><div class="metadata"><span>'+esc(eventLabel)+' '+esc(item.event_date)+'</span><span>核查 '+esc(item.checked_on)+'</span><span>作者报告 · 未独立实测</span></div>'+actionBar({inline:true})+'<div class="meta-links">'+links+'<a href="article.md" download>Markdown</a></div><details class="mobile-toc"><summary>目录 · 8 个章节</summary>'+toc+'</details><div class="article-body">'+body+'</div>'+(related?'<div class="related"><strong>延伸阅读：</strong>'+related+'</div>':'')+'<footer class="last"><a href="../../?issue='+encodeURIComponent(item.issue_ids[0])+'#articles">返回本期</a><a href="#main">回到顶部 ↑</a></footer></article></main></body></html>';
  const target=path.join(dir,id);fs.mkdirSync(target,{recursive:true});
  fs.writeFileSync(path.join(target,'index.html'),page);
  fs.writeFileSync(path.join(target,'article.md'),'# '+item.title+'\n\n'+md+'\n\n## 原始资料\n\n'+refs+'\n');
