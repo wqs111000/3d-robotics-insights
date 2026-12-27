@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-12-26",
+  "title_checked_on": "2026-12-27",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -45,7 +45,9 @@
     "2612.34614": "RewriteSLAM: Rewriting Visual Memory for a Changing World",
     "2612.35478": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
     "2612.39195": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
-    "2612.41437": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents"
+    "2612.41437": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "2612.12589": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+    "2612.26114": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -144,6 +146,31 @@
     "https://huggingface.co/RLinf/RUA-R1": {
       "title": "RLinf/RUA-R1",
       "kind": "模型卡"
+    },
+    "https://github.com/Roboparty/RoboRAS": {
+      "title": "Roboparty/RoboRAS",
+      "kind": "GitHub",
+      "status_note": "12月22–23日作者代码更新；非商业研究许可，未独立执行。"
+    },
+    "https://roboparty.github.io/RoboRAS": {
+      "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+      "kind": "作者项目页",
+      "status_note": "部署演示与210次统计；不是论文§4.2每方案100次对照。"
+    },
+    "https://github.com/Roboparty/RoboRAS/blob/main/scene/examples/smoke_test.py": {
+      "title": "Roboparty/RoboRAS — scene/examples/smoke_test.py",
+      "kind": "测试源码",
+      "status_note": "合成场景构建断言已核对，未运行；非物理接触测试。"
+    },
+    "https://github.com/robota-ai/robota": {
+      "title": "robota-ai/robota",
+      "kind": "GitHub",
+      "status_note": "完整代码 Coming Soon；Apache-2.0 仅为当前仓库许可。"
+    },
+    "https://jin-cao-tma.github.io/narcissus": {
+      "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "kind": "作者项目页",
+      "status_note": "论文方法与作者实机演示；非独立验证。"
     }
   }
 }

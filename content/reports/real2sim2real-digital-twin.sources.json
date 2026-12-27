@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "report_id": "report-real2sim2real-digital-twin",
+  "stable_id": "report-real2sim2real-digital-twin",
+  "title": "Real2Sim2Real 技术全景：从三维场景重建到 Agent 驱动的物理数字孪生",
+  "research_checked_on": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "content_completed_at": "2026-12-27T09:41:42+08:00",
+  "page_published_at": null,
+  "publish_approved": true,
+  "owner_reviewed": false,
+  "independently_tested": false,
+  "publication_status": "approved",
+  "publication_note": "独立专题已获发布及网站更新授权；内容完成日期与后续实际发布验收分别留存。",
+  "history_baseline": {
+    "repository": "wqs111000/3d-robotics-insights",
+    "base_commit": "e0661d962c72847b6e77c4f58a84f65915364d8b",
+    "existing_reports": 16,
+    "existing_observations": 48,
+    "deduplication": "新增综合报告，现有 Real-to-Sim、3D Algorithm Agent 和 Metamorphysics 观察作为上下游或背景；不重发历史内容。",
+    "strict_incremental_news_claim": false
+  },
+  "sources": [
+    {
+      "reference_number": 1,
+      "id": "arxiv:2612.12589",
+      "stable_id": "arxiv:2612.12589",
+      "title": "Huang 等：RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real（v1，2026-12-08）",
+      "url": "https://arxiv.org/html/2612.12589v1",
+      "note": "表 2、§4.2：四个留出集的覆盖率，真实 pick-and-place 100 trials per scheme，88% 为特定 ACT 方案。首次提交和作者结果从 v1 核对。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-12-08",
+      "event_date": "2026-12-08",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 2,
+      "id": "github:Roboparty/RoboRAS",
+      "stable_id": "github:Roboparty/RoboRAS",
+      "title": "RoboParty / RoboRAS，作者官方仓库",
+      "url": "https://github.com/Roboparty/RoboRAS",
+      "note": "News：12 月 22 日测量工位和零硬件测试、12 月 23 日 dr_collect/SAEP 路径；非商业研究许可。公开入口不等同完整复现。",
+      "type": "author_repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "event_date": "2026-12-23",
+      "event_kind": "repository_documented_code_update",
+      "event_note": "仓库 News 12-22 与 12-23，非新论文。"
+    },
+    {
+      "reference_number": 3,
+      "id": "arxiv:2612.26114",
+      "stable_id": "arxiv:2612.26114",
+      "title": "Cao 等：Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution（v1，2026-12-16）",
+      "url": "https://arxiv.org/html/2612.26114v1",
+      "note": "表 4、图 7：1 个 post-freeze Cat 评估、5 个未见布局汇总最终格子；9 次对照 Cat 试验。协议多处不同，非校准单因素消融。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-12-16",
+      "event_date": "2026-12-16",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 4,
+      "id": "github:robota-ai/robota",
+      "stable_id": "github:robota-ai/robota",
+      "title": "Robota Family，作者官方仓库",
+      "url": "https://github.com/robota-ai/robota",
+      "note": "Release Status：Narcissus 论文与演示公开；完整代码 coming soon。",
+      "type": "author_repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "event_kind": "documentation_snapshot"
+    },
+    {
+      "reference_number": 5,
+      "id": "arxiv:2612.21930",
+      "stable_id": "arxiv:2612.21930",
+      "title": "InSpatio Team：InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation（v1，2026-12-14）",
+      "url": "https://arxiv.org/html/2612.21930v1",
+      "note": "原始论文固定 v1，工位、自动数采、三策略真实部署，表 3。Topos 为专有生成引擎。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-12-14",
+      "event_date": "2026-12-14",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 6,
+      "id": "github:inspatio/InSpatio-R2S2R",
+      "stable_id": "github:inspatio/InSpatio-R2S2R",
+      "title": "inspatio / InSpatio-R2S2R，作者官方仓库",
+      "url": "https://github.com/inspatio/InSpatio-R2S2R",
+      "note": "README 明示作者成功率与 Appendix D 分母、4,400 条示范、1,218 资产、Apache-2.0、资产 CC BY 4.0，并注明 INTACT 集成与 CaP Isaac Sim 待办。",
+      "type": "author_repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "event_kind": "documentation_snapshot"
+    },
+    {
+      "reference_number": 7,
+      "id": "arxiv:2611.31098",
+      "stable_id": "arxiv:2611.31098",
+      "title": "Gu 等：Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation（v1，2026-11-23）",
+      "url": "https://arxiv.org/html/2611.31098v1",
+      "note": "表 2/3/§4.2：可见表面 F@1 cm、逆物理任务及数据规模对照，不是实机统一基准。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-11-23",
+      "event_date": "2026-11-23",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 8,
+      "id": "github:real2worlds2real/real2worlds2real",
+      "stable_id": "github:real2worlds2real/real2worlds2real",
+      "title": "Real2Worlds2Real，作者官方仓库",
+      "url": "https://github.com/real2worlds2real/real2worlds2real",
+      "note": "MIT 通用工具许可，任务专用训练/仿真后端及真实工作器不包含；真实验证由人执行。",
+      "type": "author_repository",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "event_kind": "documentation_snapshot"
+    },
+    {
+      "reference_number": 9,
+      "id": "arxiv:2612.29337",
+      "stable_id": "arxiv:2612.29337",
+      "title": "Coumans 等：Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics（v1，2026-12-17）",
+      "url": "https://arxiv.org/html/2612.29337v1",
+      "note": "§VII-A、§IX 和附录：并行预演、半速开环重抓、固定托盘失配，全文后续源码计划；不能解释为真实安全保证和普遍预演收益。",
+      "type": "paper",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-12-17",
+      "event_date": "2026-12-17",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 10,
+      "id": "pypi:metamorphysics:0.1.27",
+      "stable_id": "pypi:metamorphysics:0.1.27",
+      "title": "Metamorphysics 0.1.27 源码预览，PyPI",
+      "url": "https://pypi.org/project/metamorphysics/0.1.27/",
+      "note": "0.1.27 source preview 包描述包括原生引擎、Python 绑定、部分示例；未下载或运行。不能等同完整论文实验代码。",
+      "type": "official_package_page",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "version": "0.1.27",
+      "event_kind": "package_description_snapshot"
+    },
+    {
+      "reference_number": 11,
+      "id": "arxiv:2612.03074",
+      "stable_id": "arxiv:2612.03074",
+      "title": "Chavan 等：SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain（v1，2026-12-02）",
+      "url": "https://arxiv.org/abs/2612.03074v1",
+      "note": "固定 v1 摘要、提交日期及项目链接；HTML 不可访问，本条未独立阅读全文。",
+      "type": "paper_abstract",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "event_kind": "paper_first_submission",
+      "publication_date_basis": "arXiv UTC submission date",
+      "version": "v1",
+      "author_reported": true
+    },
+    {
+      "reference_number": 12,
+      "id": "project:splatslopes",
+      "stable_id": "project:splatslopes",
+      "title": "SplatSlopes 作者项目页",
+      "url": "https://aneeshc12.github.io/SplatSlopes/",
+      "note": "项目页比较合成与重建仿真微调、给出约 23 个百分点及作者真实演示；不能以仿真结果宣称实机平均提升，未下载训练代码与权重。",
+      "type": "official_project_page",
+      "primary_source": true,
+      "last_checked_on": "2026-12-27",
+      "public_material_checked": true,
+      "independently_tested": false,
+      "owner_reviewed": false,
+      "source_published_on": null,
+      "event_kind": "documentation_snapshot"
+    }
+  ],
+  "claims": [
+    {
+      "id": "r2s2r-roboras",
+      "reference_numbers": [
+        1,
+        2
+      ],
+      "fact": "RoboRAS 表 2 逐组留出覆盖率与真实抓放方案 88%，每方案 100 次；代码 12 月 22–23 日更新。",
+      "limits": "覆盖率非任务成功率，88% 不代表所有机器人；源码许可非商业研究。",
+      "source_ids": [
+        "arxiv:2612.12589",
+        "github:Roboparty/RoboRAS"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    },
+    {
+      "id": "r2s2r-narcissus",
+      "reference_numbers": [
+        3,
+        4
+      ],
+      "fact": "Cat 冻结后评估 1 次 35/35，五个留出布局合计 99/99 最终格子，对照协议 0/9 完成。",
+      "limits": "格子不是 rollout，校准锚点不是独立布局，协议合并保护与恢复，完整代码待发布。",
+      "source_ids": [
+        "arxiv:2612.26114",
+        "github:robota-ai/robota"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    },
+    {
+      "id": "r2s2r-inspatio",
+      "reference_numbers": [
+        5,
+        6
+      ],
+      "fact": "同真实工位 ID、环境 OOD、物体 OOD 的试验数为 88、44、40；作者对比三种策略。",
+      "limits": "不视作跨机器人任务基准，INTACT 集成与部分后端待提供；专有资产生成引擎与公开包不同。",
+      "source_ids": [
+        "arxiv:2612.21930",
+        "github:inspatio/InSpatio-R2S2R"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    },
+    {
+      "id": "r2s2r-worlds",
+      "reference_numbers": [
+        7,
+        8
+      ],
+      "fact": "作者有可见表面 F-score、逆物理任务、数据和世界多样性比较；通用 Harness 已发布。",
+      "limits": "任务专用后端和真机工作器未全提供；作者基准不等于厘米级整体几何及真实部署。",
+      "source_ids": [
+        "arxiv:2611.31098",
+        "github:real2worlds2real/real2worlds2real"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    },
+    {
+      "id": "r2s2r-mmp",
+      "reference_numbers": [
+        9,
+        10
+      ],
+      "fact": "作者展示并行预演与局部真实验证，PyPI 有 0.1.27 源码预览。",
+      "limits": "非有无预演的全面实机受控比较；未测试预览包，不能把整条训练栈速度当纯物理速度。",
+      "source_ids": [
+        "arxiv:2612.29337",
+        "pypi:metamorphysics:0.1.27"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    },
+    {
+      "id": "r2s2r-slopes",
+      "reference_numbers": [
+        11,
+        12
+      ],
+      "fact": "作者用 splat 渲染 RGB、网格用于深度和接触，在微调仿真对比中报告约 23 个百分点提升。",
+      "limits": "非真实世界平均成功率增量；本文仅核对摘要与作者项目页，完整训练复现未核实。",
+      "source_ids": [
+        "arxiv:2612.03074",
+        "project:splatslopes"
+      ],
+      "evidence_status": "author_reported_public_primary_checked",
+      "independently_tested": false,
+      "owner_reviewed": false
+    }
+  ],
+  "editorial_recommendations": [
+    {
+      "id": "r2s2r-evidence-ladder",
+      "recommendation": "度量尺度/留出观测、碰撞几何、控制时间语义、独立迁移、真实残差/保护逐层验收。",
+      "evidence_status": "editorial_design_not_implemented"
+    },
+    {
+      "id": "r2s2r-agent-verify",
+      "recommendation": "将 Agent 调度、专业数值工具、只读评价、实机保护设为不同权限；后验修订形成独立版本。",
+      "evidence_status": "editorial_methodology"
+    }
+  ],
+  "proposed_experiments": [
+    {
+      "id": "r2s2r-p0",
+      "title": "合成接口",
+      "status": "not_executed",
+      "method": "固定合成场景、相机和时钟",
+      "measurements": [
+        "坐标往返",
+        "尺寸",
+        "动作语义"
+      ]
+    },
+    {
+      "id": "r2s2r-p1",
+      "title": "资产转换",
+      "status": "not_executed",
+      "method": "同观测变化碰撞或重建",
+      "measurements": [
+        "留出表面",
+        "净空",
+        "漏障碍"
+      ]
+    },
+    {
+      "id": "r2s2r-p2",
+      "title": "控制对齐",
+      "status": "not_executed",
+      "method": "固定场景和目标，变化候选参数与时间",
+      "measurements": [
+        "响应残差",
+        "预测区间",
+        "未用轨迹"
+      ]
+    },
+    {
+      "id": "r2s2r-p3",
+      "title": "数据迁移",
+      "status": "not_executed",
+      "method": "固定策略族、预算与任务，分别改变 DR 与世界数量",
+      "measurements": [
+        "成功率",
+        "OOD",
+        "生成成本"
+      ]
+    },
+    {
+      "id": "r2s2r-p4",
+      "title": "真实反馈",
+      "status": "not_executed",
+      "method": "冻结版本、独立保护及允许条件下的真实验证",
+      "measurements": [
+        "完成率",
+        "恢复次数",
+        "停止原因",
+        "残差"
+      ]
+    }
+  ],
+  "access_and_resources": {
+    "datasets_downloaded": false,
+    "models_downloaded": false,
+    "external_accounts_created": false,
+    "extra_ai_apis_called": false,
+    "resources_purchased": false,
+    "note": "公开网页与固定论文入口核对，未执行仿真、训练、硬件或模型部署。"
+  }
+}

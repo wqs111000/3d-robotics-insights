@@ -6,9 +6,11 @@
 
 - **技术观察**：按期更新，可按专题筛选和搜索。每篇有独立地址，保留论文、代码或官方文档链接。
 - **深度报告**：围绕一个具体工程问题对照不同路线，标明证据与验证边界。报告提供 PDF 和 Markdown 下载；页面可直接分享或复制链接。
+- **长期研究专题**：空间感知与 SLAM、三维重建、具身导航、仿真与 Sim-to-Real、Real2Sim2Real。Real2Sim2Real 独立观察真实场景到可执行仿真、物理标定、迁移、实机反馈的完整闭环，不重新划分历史文章。每期优先 4、6 或 8 篇，不强制所有专题都有更新。
 
 ## 从哪篇读起？
 
+- [Real2Sim2Real 技术全景：从三维场景重建到 Agent 驱动的物理数字孪生](https://wqs111000.github.io/3d-robotics-insights/reports/real2sim2real-digital-twin/)
 - [3D Algorithm Agent：从三维重建到可验证的算法自主调度](https://wqs111000.github.io/3d-robotics-insights/reports/3d-algorithm-agent/)
 - [从固定算法到智能体求解系统：Agentic AI 驱动的算法研发范式变革](https://wqs111000.github.io/3d-robotics-insights/reports/agentic-problem-solving/)
 - [Habitat 室内三维仿真场景是如何构建的？](https://wqs111000.github.io/3d-robotics-insights/reports/habitat-indoor-scene-datasets/)

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edited_on": "2026-12-26",
+  "edited_on": "2026-12-27",
   "scope": "新版独立技术观察；历史详情保留原有扩充层。原创示意图及作者结果重绘。",
   "items": {
     "arxiv-2612-05911": {
@@ -3023,6 +3023,437 @@
         ],
         "caption": "作者项目页留出仿真对照；不是实际 PiPER 或其他实机成功率。",
         "alt": "基础模型 + Harness 10.5%；RUA-R1 34.0%"
+      }
+    },
+    "arxiv-2612-12589": {
+      "paper_title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+      "related": [
+        "real-to-sim-scene-construction",
+        "real2sim2real-digital-twin",
+        "3d-algorithm-agent"
+      ],
+      "diagram": {
+        "title": "图 1 · RoboRAS 技术机制",
+        "alt": "RGB 与量尺：度量工位包；静态与动态观测：联合标定；分组协方差：姿态留出校正；SAEP 等效投影：仿真可调空间；联合域随机化：每回合固定样本；仿真数采与实机：独立验证",
+        "caption": "原创概念流程，据作者公开资料整理；非作者原图或实际运行结果。",
+        "height": 235,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "RGB 与量尺",
+              "度量工位包"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "静态与动态观测",
+              "联合标定"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "分组协方差",
+              "姿态留出校正"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "SAEP 等效投影",
+              "仿真可调空间"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "联合域随机化",
+              "每回合固定样本"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "仿真数采与实机",
+              "独立验证"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 标称 90% 置信区域的留出覆盖率",
+        "axis": "100%",
+        "max": 100,
+        "rows": [
+          {
+            "label": "Piper 独立噪声",
+            "value": 0,
+            "display": "0.0%",
+            "highlight": false
+          },
+          {
+            "label": "Piper RoboRAS",
+            "value": 91.2,
+            "display": "91.2%",
+            "highlight": true
+          },
+          {
+            "label": "Luna 独立噪声",
+            "value": 1.7,
+            "display": "1.7%",
+            "highlight": false
+          },
+          {
+            "label": "Luna RoboRAS",
+            "value": 98.3,
+            "display": "98.3%",
+            "highlight": true
+          }
+        ],
+        "caption": "论文 v3 表2：Piper 为10个机械臂共137个样本，Luna 为59个视图。图为标称90%置信区域覆盖，不是任务成功率。",
+        "alt": "Piper 独立噪声 0.0%、RoboRAS 91.2%；Luna 独立噪声 1.7%、RoboRAS 98.3%；作者置信区域覆盖率。"
+      }
+    },
+    "arxiv-2612-26114": {
+      "paper_title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "related": [
+        "real-to-sim-scene-construction",
+        "real2sim2real-digital-twin",
+        "agentic-problem-solving"
+      ],
+      "diagram": {
+        "title": "图 1 · Narcissus 技术机制",
+        "alt": "机器人视频与几何：注册和尺度；度量资产：碰撞与支撑验证；物理与光学：共享状态、双后端；扰动与迭代：失败分支与整回合验收；冻结控制器：布局、动作前置检查；真实工作站：反馈日志校准；实机反馈返回孪生",
+        "caption": "原创概念流程，据作者公开资料整理；非作者原图或实际运行结果。虚线表示实机日志返回标定与资产更新。",
+        "height": 260,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "机器人视频与几何",
+              "注册和尺度"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "度量资产",
+              "碰撞与支撑验证"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "物理与光学",
+              "共享状态、双后端"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "扰动与迭代",
+              "失败分支与整回合验收"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "冻结控制器",
+              "布局、动作前置检查"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实工作站",
+              "反馈日志校准"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "points": [
+              [
+                598,
+                215
+              ],
+              [
+                598,
+                244
+              ],
+              [
+                6,
+                244
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                360,
+                7
+              ],
+              [
+                360,
+                18
+              ]
+            ],
+            "dashed": true
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 同一输入成对构建的手臂轮廓误差",
+        "axis": "5 px",
+        "max": 5,
+        "rows": [
+          {
+            "label": "裸智能体",
+            "value": 4.5,
+            "display": "4.5 px",
+            "highlight": false
+          },
+          {
+            "label": "智能体 + Harness",
+            "value": 3,
+            "display": "3.0 px",
+            "highlight": true
+          }
+        ],
+        "caption": "论文表5：同一 YAM 输入的两次 fresh session 成对对照，较低值更好。不是跨工作站均值、抓取成功率或独立实测。",
+        "alt": "裸智能体 4.5 像素；配备 Narcissus Harness 的智能体 3.0 像素；手臂轮廓对齐误差。"
       }
     }
   }

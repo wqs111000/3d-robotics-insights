@@ -2,6 +2,66 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "report-real2sim2real-digital-twin",
+      "slug": "real2sim2real-digital-twin",
+      "title": "Real2Sim2Real 技术全景：从三维场景重建到 Agent 驱动的物理数字孪生",
+      "subtitle": "可执行资产、物理标定、仿真数据、真实迁移与反馈验证的证据链",
+      "summary": "以 RoboRAS、Narcissus、InSpatio-R2S2R、Real2Worlds2Real、Metamorphysics 和 SplatSlopes 六项近期研究为线索，比较可执行几何、控制与物理辨识、域随机化、自动数采、策略迁移及运行时反馈，提出 Agent 调度与独立验收分工以及可证伪的小闭环实验。",
+      "category": "Real2Sim2Real",
+      "topics": [
+        "Real2Sim2Real",
+        "三维场景重建",
+        "物理数字孪生",
+        "系统辨识",
+        "域随机化",
+        "自动数采",
+        "策略迁移",
+        "Agent Harness",
+        "运行时验证"
+      ],
+      "content_file": "real2sim2real-digital-twin.md",
+      "sources_file": "real2sim2real-digital-twin.sources.json",
+      "version": "1.0",
+      "series_number": 17,
+      "research_as_of": "2026-12-27",
+      "updated_at": "2026-12-27",
+      "content_completed_at": "2026-12-27T09:41:42+08:00",
+      "page_published_at": null,
+      "timezone": "Asia/Shanghai",
+      "publish_approved": true,
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "figure_count": 0,
+      "flow_count": 2,
+      "reference_count": 12,
+      "rich_components": {
+        "architecture": 1,
+        "chart": 2
+      },
+      "evidence": "六项研究的固定版本论文、官方仓库、作者项目页与源码预览核对",
+      "provenance_note": "图表为作者报告数据重绘；数学、架构及 P0–P4 验证方案为原创编辑综合，未进行独立仿真、硬件试验、模型训练或部署。网站构建不代表算法验证。",
+      "related_items": [
+        "arxiv-2612-12589",
+        "arxiv-2612-26114",
+        "arxiv-2612-29337"
+      ],
+      "related_reports": [
+        "report-real-to-sim-scene-construction",
+        "report-3d-algorithm-agent",
+        "report-agentic-problem-solving",
+        "report-robot-use-agent",
+        "report-mobile-manipulation",
+        "report-geometry-foundation-models-slam"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-27",
+          "version": "1.0",
+          "note": "新增第 017 篇深度报告，15 章正文、12 条原始资料、2 幅流程图、1 幅分层架构及 2 幅作者数据图，分离观察、物理、策略和实测证据。"
+        }
+      ]
+    },
+    {
       "id": "report-3d-algorithm-agent",
       "slug": "3d-algorithm-agent",
       "title": "3D Algorithm Agent：从三维重建到可验证的算法自主调度",

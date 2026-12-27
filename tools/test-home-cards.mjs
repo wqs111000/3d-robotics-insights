@@ -7,18 +7,18 @@ const editorial=JSON.parse(fs.readFileSync('content/observations/editorial-revie
 data.editorial_cards=editorial.cards;
 const source=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('styles.css','utf8');
-function render(issue,query=''){
+function render(issue,query='',topic='all'){
  const nodes=new Map();
  function node(selector){
   if(!nodes.has(selector))nodes.set(selector,{textContent:'',innerHTML:'',value:'',hidden:false,addEventListener(){},scrollIntoView(){}});
   return nodes.get(selector);
  }
  node('#radar-data').textContent=JSON.stringify(data);
- const location={href:'https://example.test/?'+new URLSearchParams({issue,q:query}),search:'?'+new URLSearchParams({issue,q:query}),hash:'',replace(){throw Error('unexpected redirect')}};
+ const location={href:'https://example.test/?'+new URLSearchParams({issue,q:query,topic}),search:'?'+new URLSearchParams({issue,q:query,topic}),hash:'',replace(){throw Error('unexpected redirect')}};
  vm.runInNewContext(source,{document:{querySelector:node,addEventListener(){}},location,URL,URLSearchParams,history:{replaceState(){}},addEventListener(){},matchMedia:()=>({matches:false})});
  return node('#cards').innerHTML;
 }
-const kinds={baseline:'技术基线',new_paper:'论文解析',previous_period_addendum:'论文补录',update:'技术进展'};
+const kinds={baseline:'技术基线',new_paper:'论文解析',previous_period_addendum:'论文补录',code_update:'代码更新',update:'技术进展'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let total=0;
 for(const issue of data.issues){
@@ -43,6 +43,17 @@ for(const issue of data.issues){
 for(const [id,c] of Object.entries(editorial.cards)){assert.ok(c.summary.length>=70&&c.summary.length<=180,id);assert.ok(/[。；]/.test(c.summary),id);}
 const all=render('all');
 assert.equal((all.match(/data-card-id=/g)||[]).length,data.items.filter(i=>i.publish_approved===true).length);
+// Issue 012 adds an independent full-loop track; archived cards and other topics remain unchanged.
+const r2s2r=data.topics.find(t=>t.id==='real2sim2real');
+if(r2s2r){
+ const latest=data.issues.find(i=>i.id==='issue-2026-12-26');
+ assert.equal(latest.item_ids.length,6);
+ assert.equal(data.topics.length,5);
+ const filtered=render(latest.id,'','real2sim2real');
+ assert.equal((filtered.match(/data-card-id=/g)||[]).length,2);
+ assert.ok(filtered.includes('data-card-id="arxiv-2612-12589"')&&filtered.includes('data-card-id="arxiv-2612-26114"'));
+ assert.ok(filtered.includes('代码更新')&&filtered.includes('论文补录'));
+}
 assert.ok(render('all','MessyNav').includes('data-card-id="arxiv-2611-07417"'));
 assert.ok(css.includes('.card.card-v2')&&css.includes('.card-footer')&&css.includes('.card-tags')&&css.includes('@media(max-width:700px)'));
 console.log('Home card regression passed: '+data.issues.length+' issues, '+total+' archived cards; all-content and search render verified.');

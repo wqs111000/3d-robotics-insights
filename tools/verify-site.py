@@ -46,6 +46,14 @@ if '<h1>技术观察</h1>' not in home:
 
 with open('content/articles.json', 'r', encoding='utf-8') as stream:
     observation_data = json.load(stream)
+meter = re.search(r'<script type="application/json" id="radar-data">(.*?)</script>', home, re.S)
+if not meter:
+    raise RuntimeError('Public homepage data is missing')
+public_home = json.loads(meter.group(1))
+# Check filters and issue snapshots as well as the individual public article pages.
+for key in ('topics', 'issues', 'items'):
+    if public_home[key] != observation_data[key]:
+        raise RuntimeError('Public homepage data differs: ' + key)
 navigation = json.loads(fetch('article-navigation.json'))
 public_reports = json.loads(fetch('reports/index.json'))
 if navigation != navigation_manifest(observation_data, public_reports):

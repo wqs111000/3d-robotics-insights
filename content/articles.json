@@ -53,6 +53,12 @@
       "label": "仿真与 Sim-to-Real",
       "short": "Simulation",
       "description": "仿真接口、碰撞几何与系统验证"
+    },
+    {
+      "id": "real2sim2real",
+      "label": "Real2Sim2Real",
+      "short": "R2S2R",
+      "description": "实景度量重建、可交互仿真资产、物理标定与系统辨识、策略迁移、实机反馈闭环"
     }
   ],
   "issues": [
@@ -3470,14 +3476,16 @@
       "kind": "update",
       "status": "pending_verification",
       "published_at": null,
-      "description": "12月21–24日首次提交的四篇预印本；覆盖地图重写、稠密优化、开放世界导航与异构仿真训练。",
+      "description": "保留 12 月 21–24 日首次提交的四篇预印本；12 月 27 日增补 RoboRAS 本周代码更新及 Narcissus 前期研究，独立跟踪 Real2Sim2Real，全期六篇。",
       "focus_title": "从感知预测走向可修订证据与可验证执行",
-      "focus_summary": "RewriteSLAM 修改过时视觉记忆，DMap 显式优化基础模型几何，OpenXNav 以像素目标连接智能体与规划，RUA-R1 在异构仿真中学习闭环工具使用。",
+      "focus_summary": "RewriteSLAM 修改过时视觉记忆，DMap 显式优化基础模型几何，OpenXNav 连接智能体与规划，RUA-R1 以异构仿真学习工具使用；新增 RoboRAS 与 Narcissus 分析标定和实机反馈闭环。",
       "item_ids": [
         "arxiv-2612-34614",
         "arxiv-2612-35478",
         "arxiv-2612-39195",
-        "arxiv-2612-41437"
+        "arxiv-2612-41437",
+        "arxiv-2612-12589",
+        "arxiv-2612-26114"
       ],
       "detail_version": 2,
       "snapshots": [
@@ -3844,6 +3852,222 @@
               "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
             }
           ]
+        },
+        {
+          "id": "arxiv-2612-12589",
+          "topic": "real2sim2real",
+          "name": "RoboRAS",
+          "title": "RoboRAS：联合标定与面向仿真可调空间的不确定性域随机化",
+          "event_date": "2026-12-23",
+          "summary": "RoboRAS 将工位尺度、机器人与相机联合标定以及控制误差辨识串联，把测量得到的联合不确定性映射为仿真可调参数分布。十二月新增实测场景模块、无硬件测试及数采代码；实机抓放结果为作者报告，仓库采用非商业研究许可。",
+          "change_kind": "code_update",
+          "date_label": "作者仓库更新（12月22–23日）",
+          "order": 5,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-27",
+          "checked_on": "2026-12-27",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-27",
+              "kind": "code_update",
+              "note": "12月8日首次提交，12月24日v3；本周为22–23日公开代码更新。已核官方仓库、论文、项目页和合成测试源码；未独立安装或实测。"
+            }
+          ],
+          "tags": [
+            "Real2Sim2Real",
+            "联合标定",
+            "SAEP",
+            "域随机化"
+          ],
+          "facts": [
+            {
+              "text": "十二月22日新增度量工位场景模块、纯Python核心和无硬件检查；23日整理 MuJoCo / Isaac Sim 数采链路与 SAEP 分布。",
+              "source_ids": [
+                "code"
+              ]
+            },
+            {
+              "text": "将姿态共享偏差与像素噪声分开估计，并把标定后的联合协方差投到模拟器的可调参数空间。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者表2：Piper十个机械臂137个样本的标称90%置信覆盖率由0%变91.2%；表3 RP1降维后方向误差由39.33降为11.25 mrad。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "论文§4.2实机抓放每方案100次；SAEP（γ=1）成功率88%，不是项目页另述210次部署总量或跨平台平均值。",
+              "source_ids": [
+                "fulltext",
+                "project"
+              ]
+            }
+          ],
+          "judgment": "将真实测量的联合误差投到引擎可修改的维度，可避免随机化范围依赖同姿态重复角点或人为猜测；先验收留出覆盖和等效残差。",
+          "limitations": "作者结果、未独立运行；仓库非商业许可；局部线性化及材料、接触、未知执行器状态存在迁移残差；无硬件测试检查文件生成，不认证物理正确性。",
+          "experiment": "先在隔离环境运行作者合成场景检查，验证 PnP、USD 和清单；随后固定工位、独立姿态与控制器，比较独立噪声后验、等效投影及留出轨迹。",
+          "watch": "仓库许可、可复现数据包、跨布局独立留出、随机化尺度消融、物理接触验证。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+              "url": "https://arxiv.org/abs/2612.12589",
+              "scope": "arXiv v1 提交及 v3 修订日期；非本周新论文",
+              "checked_on": "2026-12-27",
+              "published_on": "2026-12-08"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real（v3 HTML）",
+              "url": "https://arxiv.org/html/2612.12589v3",
+              "scope": "方法与作者实验，表2、表3、§4.2；非独立复现",
+              "checked_on": "2026-12-27",
+              "published_on": "2026-12-24"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库",
+              "title": "Roboparty/RoboRAS",
+              "url": "https://github.com/Roboparty/RoboRAS",
+              "scope": "README 12月22–23日更新与安装说明；非商业研究许可",
+              "checked_on": "2026-12-27"
+            },
+            {
+              "id": "project",
+              "label": "项目页",
+              "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+              "url": "https://roboparty.github.io/RoboRAS/",
+              "scope": "作者演示、四段系统流程及210次部署统计，与论文每方案100次对照区分",
+              "checked_on": "2026-12-27"
+            },
+            {
+              "id": "smoke",
+              "label": "合成测试源码",
+              "title": "Roboparty/RoboRAS — scene/examples/smoke_test.py",
+              "url": "https://github.com/Roboparty/RoboRAS/blob/main/scene/examples/smoke_test.py",
+              "scope": "源码静态核对：PnP RMS、overlay、USD 入口及清单哈希断言；未执行",
+              "checked_on": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-26114",
+          "topic": "real2sim2real",
+          "name": "Narcissus",
+          "title": "Narcissus：可执行物理孪生、真实反馈校准与智能体进化",
+          "event_date": "2026-12-16",
+          "summary": "Narcissus 把机器人视频与已知几何转换为可执行孪生，分离实时物理与离线光学，并利用真实执行日志修订仿真参数及共享检查逻辑。作者报告五个未见布局最终板格全部完成；这是同一工位的验证，完整代码仍待发布。",
+          "change_kind": "previous_period_addendum",
+          "date_label": "arXiv v1 提交（前期补录）",
+          "order": 6,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2026-12-27",
+          "checked_on": "2026-12-27",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2026-12-26"
+          ],
+          "changes": [
+            {
+              "date": "2026-12-27",
+              "kind": "previous_period_addendum",
+              "note": "12月16日首次提交、17日项目公布，为前期补录；官方仓库注明完整代码待发布。核对作者表3–5及项目演示，未独立实测。"
+            }
+          ],
+          "tags": [
+            "Real2Sim2Real",
+            "数字孪生",
+            "反馈校准",
+            "Agent"
+          ],
+          "facts": [
+            {
+              "text": "五阶段 Harness 将观测定标、资产细化、接触物理、相机光学与硬件扰动验证串联，快速 MuJoCo 与离线光追共享状态。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者重建覆盖24种平台；实机端到端迁移仅在双臂 YAM 工作站评估。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "Cat 为校准锚点，冻结后1次完成35/35格，随后五个未见布局99/99最终目标板格，三个其他Cat协议各0/3次，不把板格数标为回合数。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "官方仓库注明完整代码 Coming Soon；已有论文及演示，不视为可完整复现。",
+              "source_ids": [
+                "code",
+                "project"
+              ]
+            }
+          ],
+          "judgment": "从场景视觉可信过渡到执行可验证的孪生，应以共享状态、离线真机回放和独立故障检查关联多个专业模块，并冻结留出任务。",
+          "limitations": "作者结果；24平台是重建覆盖非实机迁移；Cat对照1次与其他协议各3次且包含校准/检查/恢复联合变化；99/99指五布局板格；代码未开放。",
+          "experiment": "以固定桌面与已知尺寸机械臂几何为基线，先独立验证注册、碰撞和日志重放，冻结输入、控制器、测试规则，再比较名义模型与反馈校准；官方代码发布前只称独立验证。",
+          "watch": "完整代码、依赖及数据许可、不同实体工作站和接触类型的证据、匹配回合数的独立对照。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+              "url": "https://arxiv.org/abs/2612.26114",
+              "scope": "arXiv v1 元数据，前期研究补录",
+              "checked_on": "2026-12-27",
+              "published_on": "2026-12-16"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.26114v1",
+              "scope": "作者方法、表1、表3–5 与实验协议；非独立复现",
+              "checked_on": "2026-12-27",
+              "published_on": "2026-12-16"
+            },
+            {
+              "id": "code",
+              "label": "作者仓库",
+              "title": "robota-ai/robota",
+              "url": "https://github.com/robota-ai/robota",
+              "scope": "12月17日论文/项目公布；完整代码待发布",
+              "checked_on": "2026-12-27"
+            },
+            {
+              "id": "project",
+              "label": "项目页",
+              "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+              "url": "https://jin-cao-tma.github.io/narcissus/",
+              "scope": "作者系统演示及实机例子，非独立验证",
+              "checked_on": "2026-12-27"
+            }
+          ]
         }
       ]
     }
@@ -3871,6 +4095,12 @@
       "baseline_established_on": "2026-10-11",
       "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
+      "coverage": "selected_sources_only"
+    },
+    "real2sim2real": {
+      "baseline_established_on": "2026-12-27",
+      "last_successful_scan": "2026-12-27",
+      "last_successful_publish": null,
       "coverage": "selected_sources_only"
     }
   },
@@ -7421,6 +7651,222 @@
           "note": "本期首次收录预印本；核对公开论文与资源入口，未独立实测。"
         }
       ]
+    },
+    {
+      "id": "arxiv-2612-12589",
+      "topic": "real2sim2real",
+      "name": "RoboRAS",
+      "title": "RoboRAS：联合标定与面向仿真可调空间的不确定性域随机化",
+      "event_date": "2026-12-23",
+      "summary": "RoboRAS 将工位尺度、机器人与相机联合标定以及控制误差辨识串联，把测量得到的联合不确定性映射为仿真可调参数分布。十二月新增实测场景模块、无硬件测试及数采代码；实机抓放结果为作者报告，仓库采用非商业研究许可。",
+      "change_kind": "code_update",
+      "date_label": "作者仓库更新（12月22–23日）",
+      "order": 5,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-27",
+      "checked_on": "2026-12-27",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-27",
+          "kind": "code_update",
+          "note": "12月8日首次提交，12月24日v3；本周为22–23日公开代码更新。已核官方仓库、论文、项目页和合成测试源码；未独立安装或实测。"
+        }
+      ],
+      "tags": [
+        "Real2Sim2Real",
+        "联合标定",
+        "SAEP",
+        "域随机化"
+      ],
+      "facts": [
+        {
+          "text": "十二月22日新增度量工位场景模块、纯Python核心和无硬件检查；23日整理 MuJoCo / Isaac Sim 数采链路与 SAEP 分布。",
+          "source_ids": [
+            "code"
+          ]
+        },
+        {
+          "text": "将姿态共享偏差与像素噪声分开估计，并把标定后的联合协方差投到模拟器的可调参数空间。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者表2：Piper十个机械臂137个样本的标称90%置信覆盖率由0%变91.2%；表3 RP1降维后方向误差由39.33降为11.25 mrad。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "论文§4.2实机抓放每方案100次；SAEP（γ=1）成功率88%，不是项目页另述210次部署总量或跨平台平均值。",
+          "source_ids": [
+            "fulltext",
+            "project"
+          ]
+        }
+      ],
+      "judgment": "将真实测量的联合误差投到引擎可修改的维度，可避免随机化范围依赖同姿态重复角点或人为猜测；先验收留出覆盖和等效残差。",
+      "limitations": "作者结果、未独立运行；仓库非商业许可；局部线性化及材料、接触、未知执行器状态存在迁移残差；无硬件测试检查文件生成，不认证物理正确性。",
+      "experiment": "先在隔离环境运行作者合成场景检查，验证 PnP、USD 和清单；随后固定工位、独立姿态与控制器，比较独立噪声后验、等效投影及留出轨迹。",
+      "watch": "仓库许可、可复现数据包、跨布局独立留出、随机化尺度消融、物理接触验证。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+          "url": "https://arxiv.org/abs/2612.12589",
+          "scope": "arXiv v1 提交及 v3 修订日期；非本周新论文",
+          "checked_on": "2026-12-27",
+          "published_on": "2026-12-08"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real（v3 HTML）",
+          "url": "https://arxiv.org/html/2612.12589v3",
+          "scope": "方法与作者实验，表2、表3、§4.2；非独立复现",
+          "checked_on": "2026-12-27",
+          "published_on": "2026-12-24"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库",
+          "title": "Roboparty/RoboRAS",
+          "url": "https://github.com/Roboparty/RoboRAS",
+          "scope": "README 12月22–23日更新与安装说明；非商业研究许可",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "id": "project",
+          "label": "项目页",
+          "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+          "url": "https://roboparty.github.io/RoboRAS/",
+          "scope": "作者演示、四段系统流程及210次部署统计，与论文每方案100次对照区分",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "id": "smoke",
+          "label": "合成测试源码",
+          "title": "Roboparty/RoboRAS — scene/examples/smoke_test.py",
+          "url": "https://github.com/Roboparty/RoboRAS/blob/main/scene/examples/smoke_test.py",
+          "scope": "源码静态核对：PnP RMS、overlay、USD 入口及清单哈希断言；未执行",
+          "checked_on": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-26114",
+      "topic": "real2sim2real",
+      "name": "Narcissus",
+      "title": "Narcissus：可执行物理孪生、真实反馈校准与智能体进化",
+      "event_date": "2026-12-16",
+      "summary": "Narcissus 把机器人视频与已知几何转换为可执行孪生，分离实时物理与离线光学，并利用真实执行日志修订仿真参数及共享检查逻辑。作者报告五个未见布局最终板格全部完成；这是同一工位的验证，完整代码仍待发布。",
+      "change_kind": "previous_period_addendum",
+      "date_label": "arXiv v1 提交（前期补录）",
+      "order": 6,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2026-12-27",
+      "checked_on": "2026-12-27",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2026-12-26"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-27",
+          "kind": "previous_period_addendum",
+          "note": "12月16日首次提交、17日项目公布，为前期补录；官方仓库注明完整代码待发布。核对作者表3–5及项目演示，未独立实测。"
+        }
+      ],
+      "tags": [
+        "Real2Sim2Real",
+        "数字孪生",
+        "反馈校准",
+        "Agent"
+      ],
+      "facts": [
+        {
+          "text": "五阶段 Harness 将观测定标、资产细化、接触物理、相机光学与硬件扰动验证串联，快速 MuJoCo 与离线光追共享状态。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者重建覆盖24种平台；实机端到端迁移仅在双臂 YAM 工作站评估。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "Cat 为校准锚点，冻结后1次完成35/35格，随后五个未见布局99/99最终目标板格，三个其他Cat协议各0/3次，不把板格数标为回合数。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "官方仓库注明完整代码 Coming Soon；已有论文及演示，不视为可完整复现。",
+          "source_ids": [
+            "code",
+            "project"
+          ]
+        }
+      ],
+      "judgment": "从场景视觉可信过渡到执行可验证的孪生，应以共享状态、离线真机回放和独立故障检查关联多个专业模块，并冻结留出任务。",
+      "limitations": "作者结果；24平台是重建覆盖非实机迁移；Cat对照1次与其他协议各3次且包含校准/检查/恢复联合变化；99/99指五布局板格；代码未开放。",
+      "experiment": "以固定桌面与已知尺寸机械臂几何为基线，先独立验证注册、碰撞和日志重放，冻结输入、控制器、测试规则，再比较名义模型与反馈校准；官方代码发布前只称独立验证。",
+      "watch": "完整代码、依赖及数据许可、不同实体工作站和接触类型的证据、匹配回合数的独立对照。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+          "url": "https://arxiv.org/abs/2612.26114",
+          "scope": "arXiv v1 元数据，前期研究补录",
+          "checked_on": "2026-12-27",
+          "published_on": "2026-12-16"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.26114v1",
+          "scope": "作者方法、表1、表3–5 与实验协议；非独立复现",
+          "checked_on": "2026-12-27",
+          "published_on": "2026-12-16"
+        },
+        {
+          "id": "code",
+          "label": "作者仓库",
+          "title": "robota-ai/robota",
+          "url": "https://github.com/robota-ai/robota",
+          "scope": "12月17日论文/项目公布；完整代码待发布",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "id": "project",
+          "label": "项目页",
+          "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+          "url": "https://jin-cao-tma.github.io/narcissus/",
+          "scope": "作者系统演示及实机例子，非独立验证",
+          "checked_on": "2026-12-27"
+        }
+      ]
     }
   ],
   "update_log": [
@@ -7502,6 +7948,17 @@
       ],
       "source_checked_on": "2026-12-26",
       "notes": "基于 main 的44条/11期去重。选择性查阅12月21–25日 arXiv 公告、四篇作者全文及五个存量基线入口；不宣称全量提交审计。DMap 源码可见，OpenXNav 代码待发布，RewriteSLAM 代码入口及 RUA-R1 训练分支不可访问，RUA-R1 模型卡可见。未独立实测，部署待核验。"
+    },
+    {
+      "date": "2026-12-27",
+      "issue_id": "issue-2026-12-26",
+      "kind": "content_prepared",
+      "added_item_ids": [
+        "arxiv-2612-12589",
+        "arxiv-2612-26114"
+      ],
+      "source_checked_on": "2026-12-27",
+      "notes": "用户确认新增独立 Real2Sim2Real 专题；保持此前48条内容、11期历史及第012期原四篇，追加本周代码更新与前期论文补录。引用原论文与官方资源，作者结果与拟议最小实验区分，未复现。部署以公开构建标记与自动验收为准。"
     }
   ]
 }
