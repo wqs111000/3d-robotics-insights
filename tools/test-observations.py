@@ -87,10 +87,10 @@ for entry in v2['articles']:
     assert all('source-'+str(n) in page.ids for n in range(1,entry['source_count']+1))
     assert entry['han']>=2000,entry['id']
     if entry['id']=='arxiv-2612-12589':
-        assert '<p class="eyebrow">Real2Sim2Real · 代码更新</p>' in raw and '论文首次提交 2026-12-23' not in raw
+        assert '<p class="eyebrow">仿真与 Real2Sim2Real · 代码更新</p>' in raw and '论文首次提交 2026-12-23' not in raw
         assert '作者仓库更新（12月22–23日） 2026-12-23' in raw
     if entry['id']=='arxiv-2612-26114':
-        assert '<p class="eyebrow">Real2Sim2Real · 前期补录</p>' in raw and '2026-12-16' in raw
+        assert '<p class="eyebrow">仿真与 Real2Sim2Real · 前期补录</p>' in raw and '2026-12-16' in raw
     assert (folder/'article.md').is_file()
     checks+=10
 
