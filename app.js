@@ -3,7 +3,9 @@
  const data = JSON.parse(document.querySelector('#radar-data').textContent);
  const $ = selector => document.querySelector(selector);
  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const topics = Object.fromEntries(data.topics.map(t => [t.id, t]));
+ const choices = [...data.topics,...(data.filters||[])];
+ const topics = Object.fromEntries(choices.map(t => [t.id, t]));
+ const matches = (item,id) => item.topic===id || topics[id]?.items?.includes(item.id);
  const issues = [...data.issues].sort((a,b) => b.date.localeCompare(a.date));
  const published = new Set(data.items.filter(i => i.publish_approved === true).map(i => i.id));
  const articleURL = id => 'observations/' + encodeURIComponent(id) + '/';
@@ -16,7 +18,7 @@
   return false;
  }
  if (legacyRedirect()) return;
- addEventListener('hashchange', legacyRedirect);
+
  const params = new URLSearchParams(location.search);
  const topic = Object.hasOwn(topics,params.get('topic')) ? params.get('topic') : 'all';
  const requested = params.get('issue') || (topic !== 'all' ? 'all' : null);
@@ -35,7 +37,7 @@
   history.replaceState(null, '', url);
  }
  function renderTopics() {
-  const available = data.topics.filter(t => t.id===state.topic || selected().some(i => i.topic === t.id));
+  const available = choices.filter(t => t.id===state.topic || selected().some(i => matches(i,t.id)));
   $('#topics').innerHTML = [{id:'all',label:'全部'}, ...available].map(t => `<button class="topic ${t.id === state.topic ? 'active' : ''}" data-topic="${esc(t.id)}" aria-pressed="${t.id === state.topic}">${esc(t.label)}</button>`).join('');
  }
  function cardKind(item) {
@@ -50,7 +52,7 @@
  }
  function renderCards() {
   const query = state.query.trim().toLowerCase();
-  const items = selected().filter(i => (state.topic === 'all' || i.topic === state.topic) && (!query || [i.name,i.title,i.summary,cardSummary(i),i.judgment,...(i.tags || [])].join(' ').toLowerCase().includes(query))).sort((a,b) => (b.event_date || '').localeCompare(a.event_date || '') || (a.order || 0) - (b.order || 0));
+  const items = selected().filter(i => (state.topic === 'all' || matches(i,state.topic)) && (!query || [i.name,i.title,i.summary,cardSummary(i),i.judgment,...(i.tags || [])].join(' ').toLowerCase().includes(query))).sort((a,b) => (b.event_date || '').localeCompare(a.event_date || '') || (a.order || 0) - (b.order || 0));
   const issue = issueData();
   $('#issue-heading').textContent = issue ? `第 ${issue.number || issue.id.split('-').pop()} 期 · ${issue.date.replaceAll('-','.')}` : '全部内容';
   $('#result-count').textContent = `${items.length} 篇`;
@@ -70,5 +72,22 @@
  $('#search').value = state.query;
  $('#search').addEventListener('input', e => { state.query = e.target.value; renderCards(); remember(); });
  $('#show-all').addEventListener('click', () => { state.issue = null; renderTopics(); renderCards(); remember(); });
- renderTopics(); renderCards(); renderArchive();
+ // Keep shared issue URLs and the original in-page archive links functional.
+ function showView() {
+  if (legacyRedirect()) return;
+  const archive = location.hash === '#archive';
+  const listing = !archive && (location.hash === '#articles' || ['issue','topic','q'].some(k=>params.has(k)));
+  $('#latest').hidden = listing || archive;
+  $('#articles').hidden = !listing;
+  $('#archive').hidden = !archive;
+  for(const name of ['home','observations']) {
+   const node=$('[data-nav="'+name+'"]');
+   if ((name === 'home') === !(listing || archive)) node.setAttribute('aria-current','page');
+   else node.removeAttribute('aria-current');
+  }
+  if (archive) renderArchive();
+  if (listing) { renderTopics(); renderCards(); }
+ }
+ addEventListener('hashchange',showView);
+ showView();
 })();

@@ -13,7 +13,7 @@ const fmt = n => String(n).padStart(2,'0');
 const date = text => esc(text.replaceAll('-', '.'));
 const check = (ok, message) => { if (!ok) throw Error('Portal: '+message); };
 export function portal(data) {
-  const {topics, guides, connections} = read('content/portal.json');
+  const {topics, guides, connections, briefs, filters} = read('content/portal.json');
   const reports = read('content/reports/index.json').reports.filter(r=>r.publish_approved===true)
     .sort((a,b)=>b.updated_at.localeCompare(a.updated_at));
   const articles = data.items.filter(i=>i.publish_approved===true)
@@ -47,24 +47,40 @@ export function portal(data) {
   const questions = (root='') => `<div class="questions">${guides.map(g=>
     `<a href="${root}${guideURL(g)}"><small>${esc(g.label)}</small><strong>${esc(g.question)}</strong><span>→</span></a>`
   ).join('')}</div>`;
-  const lead = guides[0], report = reports[0];
-  const home = `<div class="wrap portal">
-    <div class="mast"><strong>三维视觉 · 机器人 · 具身智能</strong><span>${data.issues.length} 期周刊　/　${articles.length} 篇观察　/　${reports.length} 篇深度报告</span></div>
-    <div class="front">
-      <section class="spotlight"><div class="kicker">问题导读　/　${esc(lead.label)}</div>
-        <h2><a href="${guideURL(lead)}">${esc(lead.question)}</a></h2>
-        <p>${esc(lead.intro)}</p>
-        <div class="route">${lead.steps.map(([id,name],n)=>`<a href="${url(id)}"><small>${fmt(n+1)}</small>${esc(name)}</a>`).join('')}</div>
-      </section>
-      <div class="news">
-        <section data-report-feature><div class="kicker"><a href="reports/">深度研究 ↗</a><time>${date(report.updated_at)}</time></div>
-        <h2><a href="${url(report.slug)}">${esc(report.title)}</a></h2></section>
-        <section><div class="kicker"><a href="?issue=${encodeURIComponent(latest.id)}#articles">技术观察 · 第 ${esc(latest.number)} 期 ↘</a><time>${date(latest.date)}</time></div>
-        <h2><a href="?issue=${encodeURIComponent(latest.id)}#articles">${esc(latest.focus_title||latest.title)}</a></h2></section>
+  // Supplementary filters do not change a paper's primary topic or its archive record.
+  const labels = new Map(data.topics.map(t=>[t.id,t.label]));
+  for(const f of filters) {
+    check(!labels.has(f.id) && /^[a-z0-9-]+$/.test(f.id) && f.items.every(id=>ids.has(id))
+      && f.reports.every(slug=>slugs.has(slug)), 'invalid secondary filter '+f.id);
+    labels.set(f.id,f.label);
+  }
+  const reportFilters = [...labels].map(([id,label])=>({
+    id,label,reports:topics[id]?.reports || filters.find(f=>f.id===id).reports
+  }));
+  const guideList = '<details class="report-guides"><summary>按研究问题阅读</summary>'+questions('../')+'</details>';
+  const latestItems = latest.snapshots || latest.item_ids.map(id=>ids.get(id));
+  const home = `<div class="wrap" id="latest">
+    <section aria-labelledby="weekly">
+      <div class="digest-heading">
+        <div><h1 id="weekly">最新技术观察</h1><span>第 ${esc(latest.number)} 期 <b>·</b> ${date(latest.date)}</span></div>
+        <a href="?issue=all" aria-label="查看全部技术观察">查看全部 →</a>
       </div>
-    </div>
-    <div class="port-heading"><h2>研究专题</h2><a href="topics/">全部专题与导读 →</a></div>${strip()}
-    <div class="more-guides">${guides.slice(1,3).map(g=>`<a href="${guideURL(g)}">${esc(g.question)}</a>`).join('')}<a href="topics/#guides">更多问题 →</a></div>
+      <div class="digest-grid">${latestItems.map(i=>{
+        check(ids.has(i.id) && i.publish_approved===true, 'unpublished homepage item');
+        const summary=briefs[i.id]||i.summary.split('。')[0]+'。';
+        return `<a class="digest-story" href="${url(i.id)}">
+          <small>${esc(labels.get(i.topic))}</small>
+          <h2>${esc(i.title)}</h2><p>${esc(summary)}</p>
+        </a>`;
+      }).join('')}</div>
+    </section>
+    <section data-report-feature aria-labelledby="research">
+      <div class="digest-heading"><h2 id="research">最新深度研究</h2>
+        <a href="reports/" aria-label="查看全部深度研究">查看全部 →</a>
+      </div>
+      ${reports.slice(0,3).map(r=>`<a class="digest-report" href="${url(r.slug)}">
+        <h3>${esc(r.title)}</h3><time datetime="${esc(r.updated_at)}">${date(r.updated_at)}</time></a>`).join('')}
+    </section>
   </div>`;
   function page(route,title,description,body) {
     const root = '../'.repeat(route.split('/').length-1);
@@ -72,7 +88,7 @@ export function portal(data) {
       <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · 3D &amp; Robotics Insights</title>
       <meta name="description" content="${esc(description)}">${shareHead({base,root,title,description,canonical:new URL(route,base).href})}
       <link rel="stylesheet" href="${root}styles.css"><link rel="stylesheet" href="${root}portal.css"></head>
-      <body><header class="site-header">${header(root)}</header><main class="wrap portal subpage">
+      <body><header class="site-header">${header(root,route==='search/'?'search':'reports')}</header><main class="wrap portal subpage">
       <div class="port-heading"><h1>${esc(title)}</h1>${actionBar()}</div><p class="dek">${esc(description)}</p>
       ${body}</main></body></html>`);
   }
@@ -142,5 +158,5 @@ export function portal(data) {
     fs.copyFileSync('search.js','dist/search/search.js');
     for(const f of ['styles.css','portal.css'])fs.copyFileSync(f,'dist/'+f);
   }
-  return {home,connections,finish};
+  return {home,connections,filters,reportFilters,guideList,finish};
 }

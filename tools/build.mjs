@@ -17,8 +17,8 @@ for (const i of d.items) {
  if(!i.sources?.length || i.sources.some(s=>{try{return new URL(s.url).protocol!=='https:'}catch{return true}})) throw Error('Valid HTTPS source required');
 }
 for(const issue of d.issues){if(issue.snapshots?.some(i=>i.publish_approved!==true))throw Error('Archive snapshot requires publication approval');}
-const json=JSON.stringify({...d,editorial_cards:editorial.cards}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 const research=portal(d);
+const json=JSON.stringify({...d,filters:research.filters,editorial_cards:editorial.cards}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 const html=read('template.html')
  .replace('<!--__HEAD_NAV__-->',()=>header())
  .replace('<!--__PORTAL__-->',()=>research.home)
@@ -26,7 +26,7 @@ const html=read('template.html')
  .replace('<!--__SHARE_PANEL__-->',()=>actionBar())
  .replace('/*__CSS__*/',()=>read('styles.css')).replace('/*__DATA__*/',()=>json).replace('/*__JS__*/',()=>read('app.js'));
 fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);fs.writeFileSync('dist/.nojekyll','');fs.cpSync('share','dist/share',{recursive:true});console.log(`Built ${d.items.length} publication-approved entries`);
-buildReports({siteData:d,connections:research.connections});
+buildReports({siteData:d,connections:research.connections,reportFilters:research.reportFilters,guideList:research.guideList});
 buildObservations({data:d});
 const cardTest=spawnSync(process.execPath,['tools/test-home-cards.mjs'],{stdio:'inherit'});
 if(cardTest.error||cardTest.status!==0)throw new Error('Home card regression failed');

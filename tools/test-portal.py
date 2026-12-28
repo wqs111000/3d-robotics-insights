@@ -9,9 +9,14 @@ class Links(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.ids, self.paths = set(), []
+        self.stories, self.research = [], []
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'a' and a.get('class') == 'digest-story':
+            self.stories.append(a['href'])
+        if tag == 'a' and a.get('class') == 'digest-report':
+            self.research.append(a['href'])
         if 'id' in a:
             self.ids.add(a['id'])
         if tag in ('a', 'link', 'img', 'script', 'source'):
@@ -32,6 +37,11 @@ routes = {f"reports/{r['slug']}/" for r in reports} | {f'observations/{i}/' for 
 assert len(docs) == len(routes) and {d['route'] for d in docs} == routes
 assert all(len(d['text']) > 400 for d in docs)
 pages = {f.relative_to(root).as_posix(): Links(f.read_text()) for f in root.rglob('*.html')}
+home = pages['index.html']
+latest = max(data['issues'], key=lambda i:i['date'])
+assert home.stories == ['observations/'+item+'/' for item in latest['item_ids']]
+recent = sorted(reports, key=lambda r:r['updated_at'], reverse=True)[:3]
+assert home.research == ['reports/'+r['slug']+'/' for r in recent]
 base = 'https://example.test/insights/'
 refs = 0
 for src, page in pages.items():
