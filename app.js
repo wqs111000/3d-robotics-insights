@@ -19,9 +19,10 @@
  addEventListener('hashchange', legacyRedirect);
  const params = new URLSearchParams(location.search);
  const requested = params.get('issue');
+ const requestedTopic = params.get('topic') === 'real2sim2real' ? 'simulation' : params.get('topic');
  const state = {
   issue: requested === 'all' ? null : issues.some(i => i.id === requested) ? requested : issues[0]?.id ?? null,
-  topic: topics[params.get('topic')] ? params.get('topic') : 'all', query: params.get('q') || ''
+  topic: topics[requestedTopic] ? requestedTopic : 'all', query: params.get('q') || ''
  };
  const issueData = () => issues.find(i => i.id === state.issue);
  const selected = () => (issueData()?.snapshots || data.items).filter(i => i.publish_approved === true);
