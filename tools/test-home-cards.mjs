@@ -43,17 +43,21 @@ for(const issue of data.issues){
 for(const [id,c] of Object.entries(editorial.cards)){assert.ok(c.summary.length>=70&&c.summary.length<=180,id);assert.ok(/[。；]/.test(c.summary),id);}
 const all=render('all');
 assert.equal((all.match(/data-card-id=/g)||[]).length,data.items.filter(i=>i.publish_approved===true).length);
-// Issue 012 adds an independent full-loop track; archived cards and other topics remain unchanged.
-const r2s2r=data.topics.find(t=>t.id==='real2sim2real');
-if(r2s2r){
- const latest=data.issues.find(i=>i.id==='issue-2026-12-26');
- assert.equal(latest.item_ids.length,6);
- assert.equal(data.topics.length,5);
- const filtered=render(latest.id,'','real2sim2real');
- assert.equal((filtered.match(/data-card-id=/g)||[]).length,2);
- assert.ok(filtered.includes('data-card-id="arxiv-2612-12589"')&&filtered.includes('data-card-id="arxiv-2612-26114"'));
- assert.ok(filtered.includes('代码更新')&&filtered.includes('论文补录'));
-}
+// Both former tracks are now one topic; preserve the legacy query parameter.
+const simulation=data.topics.find(t=>t.id==='simulation');
+assert.equal(data.topics.length,4);
+assert.equal(simulation.label,'仿真与 Real2Sim2Real');
+assert.ok(!data.topics.some(t=>t.id==='real2sim2real'));
+for(const i of [...data.items,...data.issues.flatMap(issue=>issue.snapshots)])assert.ok(data.topics.some(t=>t.id===i.topic),i.id);
+const latest=data.issues.find(i=>i.id==='issue-2026-12-26');
+assert.equal(latest.item_ids.length,6);
+const filtered=render(latest.id,'','simulation');
+assert.equal((filtered.match(/data-card-id=/g)||[]).length,3);
+for(const id of ['arxiv-2612-41437','arxiv-2612-12589','arxiv-2612-26114'])assert.ok(filtered.includes('data-card-id="'+id+'"'));
+assert.ok(filtered.includes('代码更新')&&filtered.includes('论文补录'));
+assert.equal(render(latest.id,'','real2sim2real'),filtered);
+assert.equal((render('all','','simulation').match(/data-card-id=/g)||[]).length,data.items.filter(i=>i.topic==='simulation'&&i.publish_approved).length);
+assert.equal(render('all','','real2sim2real'),render('all','','simulation'));
 assert.ok(render('all','MessyNav').includes('data-card-id="arxiv-2611-07417"'));
 assert.ok(css.includes('.card.card-v2')&&css.includes('.card-footer')&&css.includes('.card-tags')&&css.includes('@media(max-width:700px)'));
 console.log('Home card regression passed: '+data.issues.length+' issues, '+total+' archived cards; all-content and search render verified.');

@@ -50,15 +50,9 @@
     },
     {
       "id": "simulation",
-      "label": "仿真与 Sim-to-Real",
+      "label": "仿真与 Real2Sim2Real",
       "short": "Simulation",
-      "description": "仿真接口、碰撞几何与系统验证"
-    },
-    {
-      "id": "real2sim2real",
-      "label": "Real2Sim2Real",
-      "short": "R2S2R",
-      "description": "实景度量重建、可交互仿真资产、物理标定与系统辨识、策略迁移、实机反馈闭环"
+      "description": "物理仿真、碰撞几何、仿真学习与策略迁移、实景重建与仿真资产、系统辨识及实机反馈闭环"
     }
   ],
   "issues": [
@@ -3476,7 +3470,7 @@
       "kind": "update",
       "status": "pending_verification",
       "published_at": null,
-      "description": "保留 12 月 21–24 日首次提交的四篇预印本；12 月 27 日增补 RoboRAS 本周代码更新及 Narcissus 前期研究，独立跟踪 Real2Sim2Real，全期六篇。",
+      "description": "保留 12 月 21–24 日首次提交的四篇预印本；12 月 27 日增补 RoboRAS 本周代码更新及 Narcissus 前期研究，覆盖仿真与 Real2Sim2Real，全期六篇。",
       "focus_title": "从感知预测走向可修订证据与可验证执行",
       "focus_summary": "RewriteSLAM 修改过时视觉记忆，DMap 显式优化基础模型几何，OpenXNav 连接智能体与规划，RUA-R1 以异构仿真学习工具使用；新增 RoboRAS 与 Narcissus 分析标定和实机反馈闭环。",
       "item_ids": [
@@ -3855,7 +3849,7 @@
         },
         {
           "id": "arxiv-2612-12589",
-          "topic": "real2sim2real",
+          "topic": "simulation",
           "name": "RoboRAS",
           "title": "RoboRAS：联合标定与面向仿真可调空间的不确定性域随机化",
           "event_date": "2026-12-23",
@@ -3967,7 +3961,7 @@
         },
         {
           "id": "arxiv-2612-26114",
-          "topic": "real2sim2real",
+          "topic": "simulation",
           "name": "Narcissus",
           "title": "Narcissus：可执行物理孪生、真实反馈校准与智能体进化",
           "event_date": "2026-12-16",
@@ -4095,12 +4089,6 @@
       "baseline_established_on": "2026-10-11",
       "last_successful_scan": "2026-12-26",
       "last_successful_publish": "2026-11-21",
-      "coverage": "selected_sources_only"
-    },
-    "real2sim2real": {
-      "baseline_established_on": "2026-12-27",
-      "last_successful_scan": "2026-12-27",
-      "last_successful_publish": null,
       "coverage": "selected_sources_only"
     }
   },
@@ -7658,7 +7646,7 @@
     },
     {
       "id": "arxiv-2612-12589",
-      "topic": "real2sim2real",
+      "topic": "simulation",
       "name": "RoboRAS",
       "title": "RoboRAS：联合标定与面向仿真可调空间的不确定性域随机化",
       "event_date": "2026-12-23",
@@ -7770,7 +7758,7 @@
     },
     {
       "id": "arxiv-2612-26114",
-      "topic": "real2sim2real",
+      "topic": "simulation",
       "name": "Narcissus",
       "title": "Narcissus：可执行物理孪生、真实反馈校准与智能体进化",
       "event_date": "2026-12-16",

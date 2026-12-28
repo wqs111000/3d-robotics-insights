@@ -20,7 +20,8 @@
  if (legacyRedirect()) return;
 
  const params = new URLSearchParams(location.search);
- const topic = Object.hasOwn(topics,params.get('topic')) ? params.get('topic') : 'all';
+ const requestedTopic = params.get('topic') === 'real2sim2real' ? 'simulation' : params.get('topic');
+ const topic = Object.hasOwn(topics,requestedTopic) ? requestedTopic : 'all';
  const requested = params.get('issue') || (topic !== 'all' ? 'all' : null);
  const state = {
   issue: requested === 'all' ? null : issues.some(i => i.id === requested) ? requested : issues[0]?.id ?? null,

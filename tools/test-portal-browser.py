@@ -119,7 +119,12 @@ with sync_playwright() as pw:
             assert page.locator('.report-card:visible').count()==1
         visit('?topic=navigation#articles')
         contains('#cards','MessyNav')
-        visit('?issue=baseline-001&topic=real2sim2real#articles')
+        visit('topics/real2sim2real/#twin')
+        check('topics/simulation/#twin')
+        visit('?topic=real2sim2real#articles')
+        assert page.locator('.topic.active').get_attribute('data-topic')=='simulation'
+        contains('#cards','RoboRAS')
+        visit('?issue=baseline-001&topic=real2sim2real&q=RoboRAS#articles')
         assert page.locator('#empty').is_visible()
         click('#show-all')
         contains('#cards','RoboRAS')

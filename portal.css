@@ -17,7 +17,7 @@
 .port-heading{margin:26px 0 13px}
 .port-heading h2,.shelves h2,#guides{font-size:20px;letter-spacing:-.02em}
 .port-heading>a,.portal .all-topic{color:#20704e;font-size:13px;font-weight:600}
-.tracks{display:grid;grid-template-columns:repeat(5,1fr);background:#fffeFA;border:1px solid #d9e2d9;border-radius:10px;overflow:hidden}
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);background:#fffeFA;border:1px solid #d9e2d9;border-radius:10px;overflow:hidden}
 .tracks a{display:flex;align-items:center;padding:17px 12px;justify-content:center;gap:11px;font-size:14px;font-weight:650}
 .tracks a+a{border-left:1px solid #e1e8de}
 .tracks a:hover,.tracks a[aria-current]{background:#e8f2e9;text-decoration:none}
@@ -80,8 +80,6 @@
  .tracks a:nth-child(even){border-left:1px solid #e1e8de}
  .tracks a:nth-child(n+3){border-top:1px solid #e1e8de}
  .tracks svg{width:18px}
- .tracks a:last-child{grid-column:span 2}
- .tracks a:last-child span{display:flex;gap:12px;align-items:center}
  .tracks small{font-size:10px}
  #articles .section-title{display:block}
  .topic{font-size:12px;padding:7px 9px}

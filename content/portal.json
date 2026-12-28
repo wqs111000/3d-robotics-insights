@@ -13,12 +13,8 @@
       "reports": ["interactive-navigation", "mobile-manipulation", "memory-driven-objectnav-vln", "vision-language-navigation", "dynamic-spatial-memory", "active-perception-exploration"]
     },
     "simulation": {
-      "intro": "怎样判断一次仿真成功能说明什么？从碰撞与接触、任务判据到策略迁移，核对资产版本、机器人接口和作者实际评测的环境。",
-      "reports": ["robot-use-agent", "agentic-problem-solving", "nvidia-simready-central", "habitat-indoor-scene-datasets", "real-to-sim-scene-construction"]
-    },
-    "real2sim2real": {
-      "intro": "从真实测量出发，沿着可执行几何、物理参数、策略迁移与实机反馈回到原场景。重点看误差从何而来，以及证据能否跨工位成立。",
-      "reports": ["real2sim2real-digital-twin", "real-to-sim-scene-construction", "nvidia-simready-central", "robot-use-agent"]
+      "intro": "从真实测量到物理仿真，再看策略回到实机后的表现。沿着碰撞与接触、任务判据和策略迁移，判断仿真中的成功能在多大程度上说明真实表现。",
+      "reports": ["real2sim2real-digital-twin", "robot-use-agent", "agentic-problem-solving", "nvidia-simready-central", "habitat-indoor-scene-datasets", "real-to-sim-scene-construction"]
     }
   },
   "guides": [
@@ -63,7 +59,7 @@
       ]
     },
     {
-      "id": "twin", "topic": "real2sim2real", "label": "物理数字孪生",
+      "id": "twin", "topic": "simulation", "label": "物理数字孪生",
       "question": "数字孪生怎样知道自己错了？",
       "intro": "先把场景重建和控制误差分开，再看真实执行反馈能修正哪些仿真假设。",
       "steps": [

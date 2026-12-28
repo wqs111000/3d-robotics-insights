@@ -93,8 +93,10 @@ export function portal(data) {
       ${body}</main></body></html>`);
   }
   function renderTopics() {
-    page('topics/','研究专题','沿着五条研究线索查阅历期观察与深度报告，也可以从一个具体问题开始。',
+    page('topics/','研究专题','按专题查阅历期观察与深度报告，也可以从一个具体问题开始。',
       strip('../')+'<h2 id="guides">问题导读</h2>'+questions('../'));
+    // Preserve the old draft topic URL and its #twin reading path.
+    write('dist/topics/real2sim2real/index.html', '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仿真与 Real2Sim2Real</title><script>location.replace("../simulation/"+location.search+(location.hash||"#twin"))</script><a href="../simulation/#twin">仿真与 Real2Sim2Real</a></html>');
     for(const t of data.topics) {
       const topic = topics[t.id];
       const guide = guides.filter(g=>g.topic===t.id).map(g=>`<section id="${g.id}" class="guide">

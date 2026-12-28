@@ -154,7 +154,7 @@ const js = `(()=>{const q=s=>document.querySelector(s);const progress=q('#readin
  if(search) {
   const topic=q('#report-topic'), params=new URLSearchParams(location.search);
   search.value=params.get('q')||'';
-  if(topic)topic.value=params.get('topic')||'';
+  if(topic)topic.value=params.get('topic')==='real2sim2real'?'simulation':params.get('topic')||'';
   function filterReports(){
    const term=search.value.trim().toLowerCase(), id=topic?.value||'';
    let n=0;

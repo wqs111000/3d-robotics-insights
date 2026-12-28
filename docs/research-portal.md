@@ -20,7 +20,7 @@
 
 ## 导读、互链和搜索
 
-- 专题保留 articles.json 里的五个 ID。主分类决定历期观察列表。专题报告可以跨主题，计数不可直接相加。每个专题必须有导读、已批准的报告和实际观察内容。
+- 专题沿用 articles.json 的四个主分类。原 real2sim2real 查询参数和旧专题地址指向合并后的 simulation，保留 #twin 导读。主分类决定历期观察列表。专题报告可以跨主题，计数不可直接相加。每个专题必须有导读、已批准的报告和实际观察内容。
 - 在 content/portal.json 维护导语、专题报告和问题导读。每一步依次填写稳定 ID 或报告 slug、短标题、阅读理由。机器人操作与控制、机器人学习与具身大模型先在 filters 中维护跨专题筛选，分别列明观察 ID 与报告 slug，不改原文分类。待积累更多不同场景、路线和持续更新的证据，再评估独立专题。
 - content/reports/index.json 中的 related_items 同时生成反向入口。新增关联在 portal.json 的 connections 中写清共同问题与证据差异。观察 v2 原有补充书目单独保留。缺少合适报告时只提供主专题入口。多机器人配准和受限通信建图可列入后续调研选题。
 - 全期专题链接用 ?issue=all&topic=navigation#articles。归档保留 ?issue=原期号#articles。旧 #item/ID 链接继续跳转。
