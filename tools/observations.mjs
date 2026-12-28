@@ -1,3 +1,4 @@
+import {header} from './header.mjs';
 import { shareHead, actionBar, publicBase } from './share.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -83,12 +84,12 @@ export function buildObservations({data,outDir='dist'}={}){
    '<h2>研究问题与技术机制</h2><p>'+escape(i.summary)+'</p>'+flowSvg(flows[i.id],i.name)+
    '<h2>关键技术进展</h2>'+facts+
    '<h2>工程意义与适用边界</h2><p>'+escape(i.judgment||'')+'</p><p class="note">'+escape(i.limitations||'')+'</p>'+
-   '<h2>如何做最小验证</h2><p>'+escape(i.experiment||'')+'</p>'+
+   '<h2>评测条件与技术边界</h2><p>'+escape(i.experiment||'')+'</p>'+
    (i.watch?'<h2>继续跟踪什么</h2><p>'+escape(i.watch)+'</p>':'')+
    '<h2>原始资料</h2><ul class="sources">'+sources+'</ul><div class="last"><a href="../../#articles">返回技术观察</a><a href="../../reports/">深度报告</a></div>';
   const base=data.site?.public_url||publicBase;
   const canon=new URL('observations/'+i.id+'/',base).href;
-  const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+escape(i.summary)+'"><title>'+escape(i.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:i.title,description:i.summary,article:true,root:'../../'})+'<style>'+css+'</style></head><body><header class="site-header"><div class="header-inner"><a href="../../" class="brand"><span class="obs-logo" aria-hidden="true"></span><span>3D &amp; Robotics<small>Insights</small></span></a><nav><a href="../../#articles">技术观察</a><a href="../../reports/">深度报告</a></nav></div></header><main><article>'+body+'</article></main></body></html>';
+  const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+escape(i.summary)+'"><title>'+escape(i.title)+' · 技术观察</title>'+shareHead({base,canonical:canon,title:i.title,description:i.summary,article:true,root:'../../'})+'<style>'+css+'</style></head><body><header class="site-header">'+header('../../','observations')+'</header><main><article>'+body+'</article></main></body></html>';
   const target=path.join(dir,i.id);fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,'index.html'),html);
  }
  fs.writeFileSync(path.join(dir,'v2-manifest.json'),JSON.stringify({schema_version:2,articles:v2},null,2)+'\n');

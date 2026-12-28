@@ -61,7 +61,9 @@ for item in data['items']:
         if item['id']=='arxiv-2611-07417':
             assert '10/15' in raw and '6/15' in raw and '825' in raw and '夜间' in raw
         if item['id']=='arxiv-2611-26046':
-            assert '已撤回' in raw and '仅保留' in raw
+            for output in (raw,(file.parent/'article.md').read_text()):
+                assert all(key in output for key in ('2611.26046v1','2611.26046v3','2026-11-24','2026-12-07 11:00:33 UTC','未逐项比较 v3'))
+                assert '已撤回' not in output and '论文已于' not in output
         checks+=6
     checks+=10
 for fig in manifest['figures']:
@@ -85,10 +87,10 @@ for entry in v2['articles']:
     assert all('source-'+str(n) in page.ids for n in range(1,entry['source_count']+1))
     assert entry['han']>=2000,entry['id']
     if entry['id']=='arxiv-2612-12589':
-        assert '<p class="eyebrow">Real2Sim2Real · 代码更新</p>' in raw and '论文首次提交 2026-12-23' not in raw
+        assert '<p class="eyebrow">仿真与 Real2Sim2Real · 代码更新</p>' in raw and '论文首次提交 2026-12-23' not in raw
         assert '作者仓库更新（12月22–23日） 2026-12-23' in raw
     if entry['id']=='arxiv-2612-26114':
-        assert '<p class="eyebrow">Real2Sim2Real · 前期补录</p>' in raw and '2026-12-16' in raw
+        assert '<p class="eyebrow">仿真与 Real2Sim2Real · 前期补录</p>' in raw and '2026-12-16' in raw
     assert (folder/'article.md').is_file()
     checks+=10
 

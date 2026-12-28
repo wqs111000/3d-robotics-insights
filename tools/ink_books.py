@@ -71,7 +71,7 @@ def edition(issues, title):
             mark(10000+idx*100+j)
             chunks += [f'<h2>{escape(a["title"])}</h2>', f'<p>{escape(a["summary"])}</p>', '<h3>技术要点</h3>']
             chunks.extend('<p>'+escape(f["text"])+'</p>' for f in a["facts"])
-            for k,label in [("judgment","判断"),("limitations","局限"),("experiment","验证建议"),("watch","后续关注")]:
+            for k,label in [("judgment","判断"),("limitations","局限"),("experiment","历史评测建议（未执行）"),("watch","后续关注")]:
                 if a.get(k):
                     chunks.append(f'<h3>{label}</h3><p>{escape(a[k])}</p>')
             chunks.append('<p>'+jump(idx,"本期目录")+'　'+jump(0,"返回首页")+'</p>')

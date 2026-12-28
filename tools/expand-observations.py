@@ -131,7 +131,7 @@ def reviewed_article(item,n,review,summary,topic,first,diagram,figure,sources,by
     slug=item['id']
     if len(review['mechanism']) != len(review['module_titles']) or len(review['mechanism']) < 3:
         raise ValueError('Incomplete module explanation: '+slug)
-    withdrawn=slug=='arxiv-2611-26046'
+    update=item.get('source_update')
     data_facts=[dict(f) for f in item.get('facts',[])]
     if review.get('corrected_fact'):
         # Correct the reader view, retaining the original archived fact in articles.json.
@@ -146,7 +146,7 @@ def reviewed_article(item,n,review,summary,topic,first,diagram,figure,sources,by
             refs.append('<a class="cite" href="#source-'+str(by_id[sid])+'">['+str(by_id[sid])+']</a>')
         fact_parts.append('<p class="fact">'+esc(f['text'])+' '+' '.join(refs)+'</p>')
     facts=''.join(fact_parts)
-    sections=[('overview','01. 项目概览'),('problem','02. 研究背景与问题定义'),('difference','03. 核心创新与技术对照'),('mechanism','04. 系统架构与算法原理'),('evidence','05. 实验与性能分析'),('limitations','06. 技术优势与适用边界'),('experiment','07. 开源与工程复现'),('judgment','08. 技术判断与延伸研究')]
+    sections=[('overview','01. 项目概览'),('problem','02. 研究背景与问题定义'),('difference','03. 核心创新与技术对照'),('mechanism','04. 系统架构与算法原理'),('evidence','05. 实验与性能分析'),('limitations','06. 技术优势与适用边界'),('experiment','07. 评测条件与技术边界'),('judgment','08. 技术判断与延伸研究')]
     nav=''.join('<a href="#'+a+'">'+b+'</a>' for a,b in sections)
     def section(id,body):
         return '<section id="'+id+'"><h2>'+dict(sections)[id]+'</h2>'+body+'</section>'
@@ -156,7 +156,10 @@ def reviewed_article(item,n,review,summary,topic,first,diagram,figure,sources,by
                     for i,(title,text) in enumerate(zip(review['module_titles'],review['mechanism'])))
     primary_links=''.join('<a href="'+esc(safe_url(s['url']))+'" target="_blank" rel="noopener noreferrer">'+esc(s.get('label') or '原始资料')+'</a>' for s in sources[:3])
     primary_links+='<a href="article.md" download>Markdown</a>'
-    warning='<p class="review-warning">论文已于 2026 年 11 月 24 日撤回。本页仅保留 v1 历史阅读，不作为有效新成果或当前复现推荐。</p>' if withdrawn else ''
+    warning=''
+    if update:
+        url=safe_url(update['url'])
+        warning=p(update['note'],'review-warning')+'<a href="'+esc(url)+'">查看 arXiv v3 提交历史 ↗</a>'
     caption=p('证据口径：沿用原研究记录及已核对的资料；本次为历史解读扩充，机制与验证建议包含编辑分析，不代表已重新核对所有原论文全文或独立实测。','review-caption')
     overview=p(item['name']+'｜'+item['title'])+p(item['summary'])+caption
     innovation='<div class="table-scroll" role="region" tabindex="0" aria-label="技术方案对照表"><table><thead><tr><th>对照维度</th><th>常见简化做法</th><th>本项目的技术处理</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="table-note">技术设计对照，不代表统一协议下的性能排名。</p>'
@@ -165,12 +168,12 @@ def reviewed_article(item,n,review,summary,topic,first,diagram,figure,sources,by
         evidence+=p(review['correction_note'],'review-caption')
     limitation=p(item.get('limitations','未独立实测。'))+'<h3>值得保留的技术优势</h3>'+p(n['focus'])
     reproduction='<h3>原始实现与可用性</h3>'+p('代码、权重、许可证及运行条件以原始入口和各自版本为准；本次未在本地安装或执行。原记录中的可用性限制见第 06 节。')
-    reproduction+='<h3>建议的最小验证</h3>'+p(review['validation'])+p(item.get('experiment',''))+'<div class="metrics" aria-label="建议记录的指标">'+''.join('<span>'+esc(x)+'</span>' for x in n['metrics'])+'</div>'
+    reproduction+='<h3>历史评测建议（未执行）</h3>'+p(review['validation'])+p(item.get('experiment',''))+'<div class="metrics" aria-label="建议记录的指标">'+''.join('<span>'+esc(x)+'</span>' for x in n['metrics'])+'</div>'
     judgment=p(item['judgment'])+('<h3 id="watch">继续跟踪</h3>'+p(item['watch']) if item.get('watch') else '')
     if related:
         judgment+='<h3>相关深度报告</h3><div class="related-reading">'+related+'</div>'
     body=('<a class="skip" href="#main">跳到正文</a><main id="main"><article class="article-content" data-expanded="true" data-reader-layout="v2">'
-          '<p class="breadcrumb"><a href="../../#articles">技术观察</a> / '+esc(topic)+'</p>'
+          '<p class="breadcrumb"><a href="../../?issue='+esc(item['issue_ids'][0])+'#articles">技术观察</a> / '+esc(topic)+'</p>'
           '<p class="eyebrow">'+esc(item['name'])+'</p><h1>'+esc(item['title'])+'</h1>'
           +('<p class="review-paper-title">'+esc(original_title)+'</p>' if original_title else '')
           +'<p class="sub review-intro">'+esc(summary)+'</p>'
@@ -182,12 +185,12 @@ def reviewed_article(item,n,review,summary,topic,first,diagram,figure,sources,by
           +section('difference',innovation)+section('mechanism',figure_markup(figure)+diagram+methods+'<p class="flow-note">机制与工程解读依据：'+citations+'</p>')
           +section('evidence',evidence)+section('limitations',limitation)+section('experiment',reproduction)+section('judgment',judgment)
           +'<section id="sources"><h2>原始资料</h2><ul class="sources">'+reference_list+'</ul></section>'
-          '<footer class="last"><a href="../../#articles">返回技术观察</a><a href="#main">回到顶部 ↑</a></footer></article></main>')
+          '<footer class="last"><a href="../../?issue='+esc(item['issue_ids'][0])+'#articles">返回本期</a><a href="#main">回到顶部 ↑</a></footer></article></main>')
     # Keep a clean, self-contained text export of all substantive sections.
     md=['# '+item['title'],'',item['name']+(' · '+original_title if original_title else ''),'',summary,'',
         '原资料核查：'+str(item.get('checked_on','未注明'))+'；内容扩充：'+edited_on+'。历史资料和编辑分析，未独立实测。']
-    if withdrawn:
-        md+=['','**已撤回：仅保留 v1 历史阅读。**']
+    if update:
+        md+=['',update['note'],'','[arXiv v3 提交历史]('+url+')']
     md+=['','## '+sections[0][1],'',item['summary'],'','## '+sections[1][1],'',n['problem'],'','## '+sections[2][1],'',
          '| 对照维度 | 常见简化做法 | 本项目的技术处理 |','| --- | --- | --- |']
     md+=['| '+' | '.join(str(c).replace('|','\\|') for c in row)+' |' for row in n['comparison']]
@@ -222,8 +225,6 @@ def build(root=ROOT, downloader=download):
     topics = {t['id']: t['label'] for t in data['topics']}
     editorial = json.loads((root/'content/observations/editorial-review.json').read_text())
     catalog = json.loads((root/'content/observations/source-titles.json').read_text())
-    report_meta = root / 'content/reports/index.json'
-    public_reports = {r['slug'] for r in json.loads(report_meta.read_text())['reports'] if r.get('publish_approved')} if report_meta.exists() else set()
     result = {'articles': [], 'figures': [], 'image_warnings': []}
     for item in data['items']:
         slug = item['id']
@@ -270,10 +271,7 @@ def build(root=ROOT, downloader=download):
                 refs.append('<a class="cite" href="#source-' + str(num) + '">[' + str(num) + ']</a>')
             facts += '<p class="fact">' + esc(f['text']) + ' ' + ' '.join(refs) + '</p>'
         reference_list = ''.join('<li id="source-' + str(k+1) + '"><a href="' + esc(s['url']) + '" target="_blank" rel="noopener noreferrer">[' + str(k+1) + '] ' + esc(s['label']) + '</a></li>' for k,s in enumerate(sources))
-        related_slugs = [('vision-language-navigation','视觉语言导航技术深度调研'),('mobile-manipulation','移动操作技术深度调研')]
-        if item['topic'] in ('slam','reconstruction','simulation'):
-            related_slugs.reverse()
-        related = ''.join('<a href="../../reports/' + s + '/">' + t + ' →</a>' for s,t in related_slugs if s in public_reports)
+        related = '<!--portal-reading-->'
         first = esc(item.get('date_label') or '事件日期') + ' ' + esc(item.get('event_date') or '未注明')
         experiment_steps = [item.get('experiment','先固定输入、环境与比较基线。'), '使用相同输入、任务和预算，一次只改变上文对照表中的一个因素，保留失败样本而非只保存成功截图。', '同时记录收益、运行代价和异常情况；结果不足时维持待验证结论，不把作者成绩直接作为本地性能。']
         body = ('<a class="skip" href="#main">跳到正文</a><main id="main"><article class="article-content" data-expanded="true">'
@@ -281,16 +279,16 @@ def build(root=ROOT, downloader=download):
           '<p class="eyebrow">' + esc(item['name']) + '</p><h1>' + esc(item['title']) + '</h1><p class="sub">' + esc(item['summary']) + '</p>'
           '<div class="metadata"><span>' + first + '</span><span>原条目核查 ' + esc(item.get('checked_on','未注明')) + '</span></div>'
           '<div class="takeaway"><strong>阅读重点</strong>' + esc(n['focus']) + '</div>'
-          '<nav class="article-nav" aria-label="文章导航"><a href="#problem">研究问题</a><a href="#mechanism">技术机制</a><a href="#difference">方案对照</a><a href="#evidence">证据与边界</a><a href="#experiment">最小验证</a></nav>'
+          '<nav class="article-nav" aria-label="文章导航"><a href="#problem">研究问题</a><a href="#mechanism">技术机制</a><a href="#difference">方案对照</a><a href="#evidence">证据与边界</a><a href="#experiment">评测条件</a></nav>'
           '<section id="problem"><h2>要解决什么问题</h2><p>' + esc(n['problem']) + '</p></section>'
           '<section id="mechanism"><h2>关键技术怎么工作</h2>' + figure_markup(figure) + diagram + methods + '<p class="flow-note">机制与工程解读依据：' + citations + '</p></section>'
           '<section id="difference"><h2>与常见做法相比，改变在哪里</h2><div class="table-scroll" role="region" tabindex="0" aria-label="技术方案对照表"><table><thead><tr><th>对照维度</th><th>常见简化做法</th><th>本项值得关注的处理</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="table-note">按设计思路对照，不代表统一条件下的性能排名。</p></section>'
           '<section id="evidence"><h2>已公开的证据与适用边界</h2>' + facts + '<h3>工程上怎样解读</h3><p>' + esc(item.get('judgment','')) + '</p><p class="facts-note">' + esc(item.get('limitations','未独立实测。')) + '</p></section>'
-          '<section id="experiment"><h2>怎样做一个最小验证</h2><ol class="experiment-steps">' + ''.join('<li>' + esc(x) + '</li>' for x in experiment_steps) + '</ol><div class="metrics" aria-label="建议记录的指标">' + ''.join('<span>' + esc(x) + '</span>' for x in n['metrics']) + '</div></section>' +
+          '<section id="experiment"><h2>评测条件与技术边界</h2><ol class="experiment-steps">' + ''.join('<li>' + esc(x) + '</li>' for x in experiment_steps) + '</ol><div class="metrics" aria-label="建议记录的指标">' + ''.join('<span>' + esc(x) + '</span>' for x in n['metrics']) + '</div></section>' +
           ('<section id="watch"><h2>下一步跟踪重点</h2><p>' + esc(item['watch']) + '</p></section>' if item.get('watch') else '') +
           '<section id="sources"><h2>原始资料</h2><ul class="sources">' + reference_list + '</ul></section>' +
           ('<section><h2>延伸阅读</h2><div class="related-reading">' + related + '</div></section>' if related else '') +
-          '<footer class="last"><a href="../../#articles">返回技术观察</a><a href="#main">回到顶部 ↑</a></footer></article></main>')
+          '<footer class="last"><a href="../../?issue='+esc(item['issue_ids'][0])+'#articles">返回本期</a><a href="#main">回到顶部 ↑</a></footer></article></main>')
         review=editorial['legacy'].get(slug)
         if review:
             paper_title=''

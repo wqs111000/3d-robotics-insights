@@ -10,7 +10,7 @@ const css=fs.readFileSync('styles.css','utf8');
 function render(issue,query='',topic='all'){
  const nodes=new Map();
  function node(selector){
-  if(!nodes.has(selector))nodes.set(selector,{textContent:'',innerHTML:'',value:'',hidden:false,addEventListener(){},scrollIntoView(){}});
+  if(!nodes.has(selector))nodes.set(selector,{textContent:'',innerHTML:'',value:'',hidden:false,addEventListener(){},scrollIntoView(){},setAttribute(){},removeAttribute(){}});
   return nodes.get(selector);
  }
  node('#radar-data').textContent=JSON.stringify(data);

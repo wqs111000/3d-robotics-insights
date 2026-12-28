@@ -3,7 +3,9 @@
  const data = JSON.parse(document.querySelector('#radar-data').textContent);
  const $ = selector => document.querySelector(selector);
  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const topics = Object.fromEntries(data.topics.map(t => [t.id, t]));
+ const choices = [...data.topics,...(data.filters||[])];
+ const topics = Object.fromEntries(choices.map(t => [t.id, t]));
+ const matches = (item,id) => item.topic===id || topics[id]?.items?.includes(item.id);
  const issues = [...data.issues].sort((a,b) => b.date.localeCompare(a.date));
  const published = new Set(data.items.filter(i => i.publish_approved === true).map(i => i.id));
  const articleURL = id => 'observations/' + encodeURIComponent(id) + '/';
@@ -16,13 +18,14 @@
   return false;
  }
  if (legacyRedirect()) return;
- addEventListener('hashchange', legacyRedirect);
+
  const params = new URLSearchParams(location.search);
- const requested = params.get('issue');
  const requestedTopic = params.get('topic') === 'real2sim2real' ? 'simulation' : params.get('topic');
+ const topic = Object.hasOwn(topics,requestedTopic) ? requestedTopic : 'all';
+ const requested = params.get('issue') || (topic !== 'all' ? 'all' : null);
  const state = {
   issue: requested === 'all' ? null : issues.some(i => i.id === requested) ? requested : issues[0]?.id ?? null,
-  topic: topics[requestedTopic] ? requestedTopic : 'all', query: params.get('q') || ''
+  topic, query: params.get('q') || ''
  };
  const issueData = () => issues.find(i => i.id === state.issue);
  const selected = () => (issueData()?.snapshots || data.items).filter(i => i.publish_approved === true);
@@ -31,11 +34,11 @@
   url.searchParams.set('issue', state.issue || 'all');
   if (state.topic === 'all') url.searchParams.delete('topic'); else url.searchParams.set('topic', state.topic);
   if (state.query) url.searchParams.set('q', state.query); else url.searchParams.delete('q');
+  url.hash = 'articles';
   history.replaceState(null, '', url);
  }
  function renderTopics() {
-  const available = data.topics.filter(t => selected().some(i => i.topic === t.id));
-  if (state.topic !== 'all' && !available.some(t => t.id === state.topic)) state.topic = 'all';
+  const available = choices.filter(t => t.id===state.topic || selected().some(i => matches(i,t.id)));
   $('#topics').innerHTML = [{id:'all',label:'全部'}, ...available].map(t => `<button class="topic ${t.id === state.topic ? 'active' : ''}" data-topic="${esc(t.id)}" aria-pressed="${t.id === state.topic}">${esc(t.label)}</button>`).join('');
  }
  function cardKind(item) {
@@ -50,7 +53,7 @@
  }
  function renderCards() {
   const query = state.query.trim().toLowerCase();
-  const items = selected().filter(i => (state.topic === 'all' || i.topic === state.topic) && (!query || [i.name,i.title,i.summary,cardSummary(i),i.judgment,...(i.tags || [])].join(' ').toLowerCase().includes(query))).sort((a,b) => (b.event_date || '').localeCompare(a.event_date || '') || (a.order || 0) - (b.order || 0));
+  const items = selected().filter(i => (state.topic === 'all' || matches(i,state.topic)) && (!query || [i.name,i.title,i.summary,cardSummary(i),i.judgment,...(i.tags || [])].join(' ').toLowerCase().includes(query))).sort((a,b) => (b.event_date || '').localeCompare(a.event_date || '') || (a.order || 0) - (b.order || 0));
   const issue = issueData();
   $('#issue-heading').textContent = issue ? `第 ${issue.number || issue.id.split('-').pop()} 期 · ${issue.date.replaceAll('-','.')}` : '全部内容';
   $('#result-count').textContent = `${items.length} 篇`;
@@ -59,18 +62,33 @@
   $('#show-all').hidden = state.issue === null;
  }
  function renderArchive() {
-  $('#archives').innerHTML = issues.map(i => `<button class="archive-item" data-issue="${esc(i.id)}"><span class="archive-number">${esc(i.number || '—')}</span><span class="archive-info"><strong>${esc(i.title.replace(/^\d+\s*·\s*/,''))}</strong><small>${esc(i.date.replaceAll('-','.'))} · ${(i.item_ids || []).length} 篇</small></span><span class="archive-arrow">↗</span></button>`).join('');
+  $('#archives').innerHTML = issues.map(i => `<a class="archive-item" href="?issue=${encodeURIComponent(i.id)}#articles" data-issue="${esc(i.id)}"><span class="archive-number">${esc(i.number || '—')}</span><span class="archive-info"><strong>${esc(i.title.replace(/^\d+\s*·\s*/,''))}</strong><small>${esc(i.date.replaceAll('-','.'))} · ${(i.item_ids || []).length} 篇</small></span><span class="archive-arrow">↗</span></a>`).join('');
  }
  document.addEventListener('click', e => {
-  const el = e.target.closest('[data-topic],[data-issue]');
+  const el = e.target.closest('[data-topic]');
   if (!el) return;
   if (el.dataset.topic) state.topic = el.dataset.topic;
-  if (el.dataset.issue) { state.issue = el.dataset.issue; state.topic = 'all'; state.query = ''; $('#search').value = ''; }
   renderTopics(); renderCards(); remember();
-  if (el.dataset.issue) $('#articles').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
  });
  $('#search').value = state.query;
  $('#search').addEventListener('input', e => { state.query = e.target.value; renderCards(); remember(); });
- $('#show-all').addEventListener('click', () => { state.issue = null; state.topic = 'all'; state.query = ''; $('#search').value = ''; renderTopics(); renderCards(); remember(); });
- renderTopics(); renderCards(); renderArchive();
+ $('#show-all').addEventListener('click', () => { state.issue = null; renderTopics(); renderCards(); remember(); });
+ // Keep shared issue URLs and the original in-page archive links functional.
+ function showView() {
+  if (legacyRedirect()) return;
+  const archive = location.hash === '#archive';
+  const listing = !archive && (location.hash === '#articles' || ['issue','topic','q'].some(k=>params.has(k)));
+  $('#latest').hidden = listing || archive;
+  $('#articles').hidden = !listing;
+  $('#archive').hidden = !archive;
+  for(const name of ['home','observations']) {
+   const node=$('[data-nav="'+name+'"]');
+   if ((name === 'home') === !(listing || archive)) node.setAttribute('aria-current','page');
+   else node.removeAttribute('aria-current');
+  }
+  if (archive) renderArchive();
+  if (listing) { renderTopics(); renderCards(); }
+ }
+ addEventListener('hashchange',showView);
+ showView();
 })();

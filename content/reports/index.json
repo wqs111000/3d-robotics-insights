@@ -96,7 +96,9 @@
       "reference_count": 24,
       "evidence": "固定版本原始论文实验表、作者项目页及公开仓库",
       "provenance_note": "图表依据作者数据重绘；数学模型、工具契约、研究路线及对照组为编辑综合。未下载全部数据、运行模型或独立复现实验；不能将网站格式校验视为算法验证。",
-      "related_items": [],
+      "related_items": [
+        "arxiv-2612-35478"
+      ],
       "related_reports": [
         "report-agentic-problem-solving",
         "report-real-to-sim-scene-construction",
@@ -151,7 +153,9 @@
       "reference_count": 18,
       "evidence": "原始论文、作者项目页与工程文档",
       "provenance_note": "研究定量结果来自原作者；架构、公式、能力分级、流程图和独立步骤可靠性实验为编辑综合，未进行独立复现。",
-      "related_items": [],
+      "related_items": [
+        "arxiv-2612-41437"
+      ],
       "related_reports": [
         "report-3d-algorithm-agent",
         "report-robot-use-agent",
@@ -213,7 +217,9 @@
       "reference_count": 24,
       "evidence": "原始论文、作者数据集页面、官方仿真器文档与公开实现",
       "provenance_note": "数据规模与研究结果为作者报告；三幅原创示意与工程流程为编辑综合；未独立采集或运行训练，不打包第三方扫描素材。",
-      "related_items": [],
+      "related_items": [
+        "arxiv-2612-06201"
+      ],
       "related_reports": [
         "report-real-to-sim-scene-construction",
         "report-scene-representation-semantic-memory",
@@ -263,6 +269,7 @@
       "evidence": "研究论文、作者项目页与仓库、基准评测协议和第三方真机记录",
       "provenance_note": "原始实验数据来自所引团队。架构与复现方案为编辑综合；7 幅新增原创概念图采用英文短标签、中文标题与图注；保留 3 幅原版原创图。本站未独立复现实机。",
       "related_items": [
+        "arxiv-2612-41437",
         "arxiv-2611-26046",
         "arxiv-2611-17163"
       ],
@@ -318,6 +325,8 @@
       "provenance_note": "研究结果采用作者报告。图示与耗时算例为原创整理，未独立复现实机试验。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
         "arxiv-2611-07417",
+        "arxiv-2611-11148",
+        "arxiv-2611-25788",
         "isaac-sim-nav2"
       ],
       "related_reports": [
@@ -372,6 +381,7 @@
       "evidence": "官方规范、索引清点、OpenUSD 加载核查与供应商测试记录",
       "provenance_note": "本站独立核对固定索引、35 个 BOM 文件与 OpenUSD 场景依赖，并重新统计供应商运行记录。两幅图为原创示意。物理仿真和实机测试未重跑。",
       "related_items": [
+        "arxiv-2612-06124",
         "isaac-sim-nav2"
       ],
       "related_reports": [
@@ -419,6 +429,9 @@
       "evidence": "论文 v2、完整实验表与固定源码核对 · 作者结果未独立复现",
       "provenance_note": "客观技术分析，无个人硬件定制内容。三幅原创机制示意、一幅依据作者数据重绘的统计图。未运行 DALIO、数据集回放或机器人实验；数学反例是解析分析。网页与 PDF 验证不属于算法实测。",
       "related_items": [
+        "arxiv-2611-16205",
+        "arxiv-2611-16918",
+        "arxiv-2612-06255",
         "fast-livo2"
       ],
       "related_reports": [
@@ -467,6 +480,8 @@
       "evidence": "原始论文、固定仓库与官方接口文档核对 · 场景及实验均待验证",
       "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者实验未独立复现，未采集场景、训练模型、运行仿真或真机。网页构建验证不属于机器人实测。未调用额外模型 API 或购买资源。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
+        "gofish",
+        "arxiv-2611-34849",
         "gsplat",
         "isaac-sim-nav2",
         "isaac-ros-nvblox"
@@ -524,6 +539,10 @@
       "evidence": "原始论文与固定仓库快照核对 · 地图接口及实验均待验证",
       "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现；未运行模型、仿真或真机。网页构建和发布检查不属于算法实测。未调用额外模型 API。 新增空间组件为原创数学或程序化示意。",
       "related_items": [
+        "arxiv-2611-06308",
+        "arxiv-2612-05911",
+        "arxiv-2612-26849",
+        "arxiv-2611-13528",
         "fast-livo2",
         "isaac-ros-nvblox",
         "gsplat"
@@ -580,6 +599,8 @@
       "evidence": "原始论文与固定仓库版本核对 · 记忆接口及实验均待验证",
       "provenance_note": "公开资料分析；三幅图为原创编辑示意。作者结果未独立复现，未运行算法、仿真或真机。网页验证不属于机器人实测。未调用额外模型 API。",
       "related_items": [
+        "arxiv-2612-05553",
+        "arxiv-2612-39195",
         "navigator-memory",
         "internnav",
         "isaac-sim-nav2"
@@ -636,6 +657,9 @@
         }
       ],
       "related_items": [
+        "arxiv-2612-23926",
+        "arxiv-2612-34614",
+        "arxiv-2611-34932",
         "fast-livo2",
         "isaac-ros-nvblox",
         "isaac-sim-nav2"
@@ -692,6 +716,8 @@
         }
       ],
       "related_items": [
+        "arxiv-2612-16950",
+        "arxiv-2611-31918",
         "isaac-ros-nvblox",
         "gsplat"
       ],
@@ -752,6 +778,8 @@
         }
       ],
       "related_items": [
+        "arxiv-2611-15689",
+        "arxiv-2612-16977",
         "fast-livo2",
         "isaac-sim-nav2",
         "arxiv-2611-26048"
@@ -809,11 +837,13 @@
         }
       ],
       "related_items": [
+        "arxiv-2611-03498",
+        "arxiv-2611-34915",
+        "arxiv-2612-06469",
         "fast-livo2",
         "isaac-ros-nvblox",
         "gsplat",
-        "isaac-sim-nav2",
-        "arxiv-2611-34915"
+        "isaac-sim-nav2"
       ],
       "related_reports": [
         "report-vision-language-navigation",
@@ -854,6 +884,12 @@
         }
       ],
       "related_items": [
+        "arxiv-2611-04972",
+        "openflyv2",
+        "arxiv-2611-23930",
+        "arxiv-2612-17206",
+        "arxiv-2612-22314",
+        "arxiv-2611-08100",
         "internnav",
         "fast-livo2",
         "isaac-ros-nvblox",
@@ -905,10 +941,11 @@
         }
       ],
       "related_items": [
+        "arxiv-2611-07417",
+        "arxiv-2612-11007",
         "fast-livo2",
         "isaac-ros-nvblox",
-        "isaac-sim-nav2",
-        "arxiv-2611-07417"
+        "isaac-sim-nav2"
       ],
       "presentation_updated_on": "2026-12-03",
       "presentation_note": "公式由文本代码块改为构建期数学排版，补充变量说明；原资料截止日期和实测状态不变。",

@@ -26,7 +26,14 @@ try{
    for(const item of items){
     const q=s=>item.querySelector(s),kind=item.dataset.spatialKind,button=q('.spatial-launch'),staticView=q('.spatial-static');
     assert(!staticView.hidden&&!button.hidden,'static fallback '+kind);
-    item.scrollIntoView({block:'center'});button.click();
+    // Smooth scrolling may still be in flight under Chrome's virtual clock.
+    // The viewer intentionally stops playback for offscreen figures.
+    const center=()=>{
+     item.scrollIntoView({block:'center',behavior:'instant'});
+     const rect=item.getBoundingClientRect();
+     assert(rect.bottom>0&&rect.top<innerHeight,'figure outside viewport '+kind);
+    };
+    center();button.click();
     await until(()=>button.getAttribute('aria-expanded')==='true'||!q('.spatial-error').hidden);
     assert(button.getAttribute('aria-expanded')==='true','open '+kind);
     const before=q('.spatial-view').innerHTML;
@@ -43,7 +50,7 @@ try{
     if(q('[data-control="step"]')){
      const step=q('[data-control="step"]');step.value='0';step.dispatchEvent(new Event('input',{bubbles:true}));
      assert(step.value==='0','seek');
-     const play=q('[data-action="play"]');item.scrollIntoView({block:'center'});await wait(100);
+     const play=q('[data-action="play"]');center();await wait(100);
      play.click();await wait(420);assert(Number(step.value)>0,'playback '+kind);
      if(play.textContent==='暂停')play.click();
      q('[data-action="reset"]').click();assert(step.value===step.max,'reset '+kind);
