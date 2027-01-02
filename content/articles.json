@@ -4064,30 +4064,391 @@
           ]
         }
       ]
+    },
+    {
+      "id": "issue-2027-01-02",
+      "number": "013",
+      "title": "013 · 从度量空间证据到自主仿真实验",
+      "date": "2027-01-02",
+      "kind": "update",
+      "status": "pending_verification",
+      "published_at": null,
+      "description": "四篇2026年12月27–31日首次提交的预印本；以提交日期标注，未声称公告日或实机独立复现。",
+      "focus_title": "从空间证据走向可验证的物理执行",
+      "focus_summary": "Vernier3D 解耦几何测量和视觉核验，空地协同研究让点云同时服务配准与规划；FARVLA 对齐接触反馈，Motphys 通过仿真反例修订控制程序。",
+      "item_ids": [
+        "arxiv-2612-49850",
+        "arxiv-2612-48133",
+        "arxiv-2612-45964",
+        "arxiv-2612-43532"
+      ],
+      "snapshots": [
+        {
+          "id": "arxiv-2612-49850",
+          "topic": "simulation",
+          "name": "Motphys 自主仿真实验",
+          "title": "自主仿真实验：从积木倒塌反例到可部署控制程序",
+          "event_date": "2026-12-31",
+          "summary": "Motphys 让智能体在经真实动作校准的仿真器中自主寻找积木搭建反例，分析中间结构失稳并修订传统控制程序。冻结程序无需在线大模型即可部署，作者在 PiPER 实机高风险结构中报告七次成功，揭示仿真作为算法研发试验场的价值。",
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交",
+          "order": 1,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2027-01-02",
+          "checked_on": "2027-01-02",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2027-01-02"
+          ],
+          "changes": [
+            {
+              "date": "2027-01-02",
+              "kind": "new_paper",
+              "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+            }
+          ],
+          "tags": [
+            "Agentic Real2Sim2Real",
+            "自主难例生成",
+            "静力平衡",
+            "程序策略"
+          ],
+          "facts": [
+            {
+              "text": "作者以 PiPER 常规塔形搭建日志校准 MotrixSim；留出末端位置回放 RMSE 从 4.045 降至 3.485 mm。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "自主组提出的48个目标中13个没有可行的严格逐层放置顺序；冻结程序在高风险留出任务中完成15/24，其他程序为0/28。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "实机试验两个修订程序完成7/12个高风险搭建，原始程序0/6；六次常规对照均成功。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "先让仿真暴露算法结构性反例，再由可检查的程序修订与独立裁决验证能力扩展；与直接扩大随机化或策略训练不同。",
+          "limitations": "作者报告；单工位同类刚性积木；真实试验仅两个选定程序与两种高风险结构，完整代码与数据未核实。",
+          "experiment": "固定免费本地引擎和静力裁决，比较预设、随机及临界稳定性搜索任务；冻结控制程序后评估留出结构的完成率和失败阶段。",
+          "watch": "任务生成和控制程序开源、跨物体和工位泛化、研发算力成本。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?",
+              "url": "https://arxiv.org/abs/2612.49850",
+              "scope": "arXiv v1 首次提交日期及作者",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-31"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.49850v1",
+              "scope": "作者方法、实验协议与表格；非独立复现",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-48133",
+          "topic": "navigation",
+          "name": "Air-Ground Cooperative Perception",
+          "title": "空地协同感知：复用语义点云完成相对配准与地形规划",
+          "event_date": "2026-12-30",
+          "summary": "该研究让地面机器人从空中端传输的语义点云直接估计共同表面，修正跨时刻旋转和有界相对位移误差，再融合地形语义与高度建立通行代价。作者在两处模拟林地六条路线报告协同完成三十六次，代码已公开，尚缺真实空地链路验证。",
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交",
+          "order": 2,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2027-01-02",
+          "checked_on": "2027-01-02",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2027-01-02"
+          ],
+          "changes": [
+            {
+              "date": "2027-01-02",
+              "kind": "new_paper",
+              "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+            }
+          ],
+          "tags": [
+            "空地协同",
+            "语义地图",
+            "点云配准",
+            "可通行性"
+          ],
+          "facts": [
+            {
+              "text": "空中点保留三个浮点坐标，24类语义概率由32位量化为8位，单点108字节降至36字节（压缩前）。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者在2 MB/s共享链路和有界相对位移误差下，地面独立完成31/36，协同36/36；失败按240秒计。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "公开仓库标注MIT许可，提供代码和仿真设置；仿真依赖模拟局部运动及相对位移输入。",
+              "source_ids": [
+                "code"
+              ]
+            }
+          ],
+          "judgment": "通信受限时，同一语义点云可同时服务配准与规划；先验误差界和时序一致性应进入地图验收。",
+          "limitations": "仅仿真；没有独立相对定位系统或实际无线链路验证；第三方场景资产许可与成本未核实。",
+          "experiment": "使用免费自建地形生成两视角点云，注入角度和平移误差，比较仅里程计、表面旋转和联合修正，测地形误判、配准失败率与传输量。",
+          "watch": "低重叠、真实时间同步及相对位置测量、通信失效恢复。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps",
+              "url": "https://arxiv.org/abs/2612.48133",
+              "scope": "arXiv v1 首次提交日期及作者",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-30"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.48133v1",
+              "scope": "作者方法、实验协议与表格；非独立复现",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-30"
+            },
+            {
+              "id": "code",
+              "url": "https://github.com/yaxley233/Air-Ground-Cooperative-Perception",
+              "title": "yaxley233/Air-Ground-Cooperative-Perception",
+              "label": "作者仓库",
+              "scope": "公开源码及仿真说明，MIT许可；未运行",
+              "checked_on": "2027-01-02"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-45964",
+          "topic": "reconstruction",
+          "name": "Vernier3D",
+          "title": "Vernier3D：面向智能体的三维测量基准与视觉核验",
+          "event_date": "2026-12-29",
+          "summary": "Vernier3D 将点云和高斯场景转换为裁剪后的局部测量基准，提供间隙、尺寸、净空扫掠等解析工具，并以互补视角核验测量锚点。作者在局部几何和真实分割结果上展示收益，但尺度、漏检和通行误判仍限制直接应用。",
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交",
+          "order": 3,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2027-01-02",
+          "checked_on": "2027-01-02",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2027-01-02"
+          ],
+          "changes": [
+            {
+              "date": "2027-01-02",
+              "kind": "new_paper",
+              "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+            }
+          ],
+          "tags": [
+            "3DGS",
+            "三维测量",
+            "净空检测",
+            "VLM"
+          ],
+          "facts": [
+            {
+              "text": "ASDD 以体素邻域、局部表面、连通域和自适应尾部裁剪构建测量基准；PVMI 输出数值、区间和锚点。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "论文表5：2%浮点扰动下椅座高度MAE，整物体OBB为60.85 cm，有掩码RANSAC为4.44 cm，Vernier3D加细化为1.52 cm。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "60个通道案例中净空平衡准确率83.3%，仍有误判通行；真实3DGS分割评估覆盖11场景5个分割器。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "将语义感知与度量几何、独立视觉核验拆分，优先验证几何量而非将分割 mIoU 当作测量可靠性。",
+          "limitations": "作者离线评估；度量尺度需外部参照，稀疏薄结构可能被滤掉，动态场景未验证；完整软件未核实。",
+          "experiment": "以已知桌椅门洞尺寸的点云为输入，对比包围盒、去噪、多平面和核心点测量，在离群点与遮挡扰动下记录误差和误判通行。",
+          "watch": "实现许可、区间跨域校准、薄结构保留及局部模型核验。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+              "url": "https://arxiv.org/abs/2612.45964",
+              "scope": "arXiv v1 首次提交日期及作者",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-29"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.45964v1",
+              "scope": "作者方法、实验协议与表格；非独立复现",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-29"
+            },
+            {
+              "id": "project",
+              "url": "https://w27sun.github.io/Vernier3D/",
+              "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+              "label": "作者项目页",
+              "scope": "作者方法与结果展示；未核实完整软件",
+              "checked_on": "2027-01-02"
+            }
+          ]
+        },
+        {
+          "id": "arxiv-2612-43532",
+          "topic": "simulation",
+          "name": "FARVLA",
+          "title": "FARVLA：跨域力反馈对齐与门控残差强化学习",
+          "event_date": "2026-12-27",
+          "summary": "FARVLA 重放真实示范建立仿真配对轨迹，以双时间尺度力编码预测真实接触反馈，再用混合示范适配名义策略和仿真残差强化学习。作者在四项接触任务中报告实机平均成功率百分之七十二，说明反馈对齐值得独立研究。",
+          "change_kind": "new_paper",
+          "date_label": "arXiv v1 提交",
+          "order": 4,
+          "event_date_precision": "day",
+          "action": "技术解析与最小验证",
+          "first_added": "2027-01-02",
+          "checked_on": "2027-01-02",
+          "revision": 1,
+          "detail_version": 2,
+          "evidence": "public_material_checked",
+          "owner_reviewed": false,
+          "independently_tested": false,
+          "publish_approved": true,
+          "issue_ids": [
+            "issue-2027-01-02"
+          ],
+          "changes": [
+            {
+              "date": "2027-01-02",
+              "kind": "new_paper",
+              "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+            }
+          ],
+          "tags": [
+            "Real2Sim2Real",
+            "力反馈",
+            "残差强化学习",
+            "VLA"
+          ],
+          "facts": [
+            {
+              "text": "150条真实示范重放为150条模拟轨迹，其中145条通过验证用于适配。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "作者采用双时间尺度32维力表示、混合示范适配名义VLA、特权教师初始化和PPO门控残差策略。",
+              "source_ids": [
+                "fulltext"
+              ]
+            },
+            {
+              "text": "四任务每域每方法200次试验，TA-VLA与FARVLA实机平均成功率66%与72%，仿真63.5%与86%。",
+              "source_ids": [
+                "fulltext"
+              ]
+            }
+          ],
+          "judgment": "把传感器反馈的跨域表达与局部策略优化作为独立工程模块，比单纯增加仿真视觉多样性更针对接触任务。",
+          "limitations": "作者结果；需要真实示范、任务教师和力反馈；未核实代码权重，不能将作者成功率外推其他控制器或机器人。",
+          "experiment": "固定工位及名义控制器，先对齐留出配对力序列，再比较无残差、固定权重与门控修正，报告峰值力、成功和失败原因。",
+          "watch": "完整实现及权重、力估计依赖、不同接触任务的教师泛化。",
+          "sources": [
+            {
+              "id": "paper",
+              "label": "原始论文",
+              "title": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models",
+              "url": "https://arxiv.org/abs/2612.43532",
+              "scope": "arXiv v1 首次提交日期及作者",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-27"
+            },
+            {
+              "id": "fulltext",
+              "label": "论文 HTML 原文",
+              "title": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models（v1 HTML）",
+              "url": "https://arxiv.org/html/2612.43532v1",
+              "scope": "作者方法、实验协议与表格；非独立复现",
+              "checked_on": "2027-01-02",
+              "published_on": "2026-12-27"
+            }
+          ]
+        }
+      ],
+      "detail_version": 2
     }
   ],
   "topic_state": {
     "slam": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-26",
+      "last_successful_scan": "2027-01-02",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "reconstruction": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-26",
+      "last_successful_scan": "2027-01-02",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "navigation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-26",
+      "last_successful_scan": "2027-01-02",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     },
     "simulation": {
       "baseline_established_on": "2026-10-11",
-      "last_successful_scan": "2026-12-26",
+      "last_successful_scan": "2027-01-02",
       "last_successful_publish": "2026-11-21",
       "coverage": "selected_sources_only"
     }
@@ -7859,6 +8220,346 @@
           "checked_on": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "arxiv-2612-49850",
+      "topic": "simulation",
+      "name": "Motphys 自主仿真实验",
+      "title": "自主仿真实验：从积木倒塌反例到可部署控制程序",
+      "event_date": "2026-12-31",
+      "summary": "Motphys 让智能体在经真实动作校准的仿真器中自主寻找积木搭建反例，分析中间结构失稳并修订传统控制程序。冻结程序无需在线大模型即可部署，作者在 PiPER 实机高风险结构中报告七次成功，揭示仿真作为算法研发试验场的价值。",
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交",
+      "order": 1,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2027-01-02"
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "kind": "new_paper",
+          "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+        }
+      ],
+      "tags": [
+        "Agentic Real2Sim2Real",
+        "自主难例生成",
+        "静力平衡",
+        "程序策略"
+      ],
+      "facts": [
+        {
+          "text": "作者以 PiPER 常规塔形搭建日志校准 MotrixSim；留出末端位置回放 RMSE 从 4.045 降至 3.485 mm。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "自主组提出的48个目标中13个没有可行的严格逐层放置顺序；冻结程序在高风险留出任务中完成15/24，其他程序为0/28。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "实机试验两个修订程序完成7/12个高风险搭建，原始程序0/6；六次常规对照均成功。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "先让仿真暴露算法结构性反例，再由可检查的程序修订与独立裁决验证能力扩展；与直接扩大随机化或策略训练不同。",
+      "limitations": "作者报告；单工位同类刚性积木；真实试验仅两个选定程序与两种高风险结构，完整代码与数据未核实。",
+      "experiment": "固定免费本地引擎和静力裁决，比较预设、随机及临界稳定性搜索任务；冻结控制程序后评估留出结构的完成率和失败阶段。",
+      "watch": "任务生成和控制程序开源、跨物体和工位泛化、研发算力成本。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?",
+          "url": "https://arxiv.org/abs/2612.49850",
+          "scope": "arXiv v1 首次提交日期及作者",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-31"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.49850v1",
+          "scope": "作者方法、实验协议与表格；非独立复现",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-48133",
+      "topic": "navigation",
+      "name": "Air-Ground Cooperative Perception",
+      "title": "空地协同感知：复用语义点云完成相对配准与地形规划",
+      "event_date": "2026-12-30",
+      "summary": "该研究让地面机器人从空中端传输的语义点云直接估计共同表面，修正跨时刻旋转和有界相对位移误差，再融合地形语义与高度建立通行代价。作者在两处模拟林地六条路线报告协同完成三十六次，代码已公开，尚缺真实空地链路验证。",
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交",
+      "order": 2,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2027-01-02"
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "kind": "new_paper",
+          "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+        }
+      ],
+      "tags": [
+        "空地协同",
+        "语义地图",
+        "点云配准",
+        "可通行性"
+      ],
+      "facts": [
+        {
+          "text": "空中点保留三个浮点坐标，24类语义概率由32位量化为8位，单点108字节降至36字节（压缩前）。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者在2 MB/s共享链路和有界相对位移误差下，地面独立完成31/36，协同36/36；失败按240秒计。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "公开仓库标注MIT许可，提供代码和仿真设置；仿真依赖模拟局部运动及相对位移输入。",
+          "source_ids": [
+            "code"
+          ]
+        }
+      ],
+      "judgment": "通信受限时，同一语义点云可同时服务配准与规划；先验误差界和时序一致性应进入地图验收。",
+      "limitations": "仅仿真；没有独立相对定位系统或实际无线链路验证；第三方场景资产许可与成本未核实。",
+      "experiment": "使用免费自建地形生成两视角点云，注入角度和平移误差，比较仅里程计、表面旋转和联合修正，测地形误判、配准失败率与传输量。",
+      "watch": "低重叠、真实时间同步及相对位置测量、通信失效恢复。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps",
+          "url": "https://arxiv.org/abs/2612.48133",
+          "scope": "arXiv v1 首次提交日期及作者",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-30"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.48133v1",
+          "scope": "作者方法、实验协议与表格；非独立复现",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-30"
+        },
+        {
+          "id": "code",
+          "url": "https://github.com/yaxley233/Air-Ground-Cooperative-Perception",
+          "title": "yaxley233/Air-Ground-Cooperative-Perception",
+          "label": "作者仓库",
+          "scope": "公开源码及仿真说明，MIT许可；未运行",
+          "checked_on": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-45964",
+      "topic": "reconstruction",
+      "name": "Vernier3D",
+      "title": "Vernier3D：面向智能体的三维测量基准与视觉核验",
+      "event_date": "2026-12-29",
+      "summary": "Vernier3D 将点云和高斯场景转换为裁剪后的局部测量基准，提供间隙、尺寸、净空扫掠等解析工具，并以互补视角核验测量锚点。作者在局部几何和真实分割结果上展示收益，但尺度、漏检和通行误判仍限制直接应用。",
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交",
+      "order": 3,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2027-01-02"
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "kind": "new_paper",
+          "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+        }
+      ],
+      "tags": [
+        "3DGS",
+        "三维测量",
+        "净空检测",
+        "VLM"
+      ],
+      "facts": [
+        {
+          "text": "ASDD 以体素邻域、局部表面、连通域和自适应尾部裁剪构建测量基准；PVMI 输出数值、区间和锚点。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "论文表5：2%浮点扰动下椅座高度MAE，整物体OBB为60.85 cm，有掩码RANSAC为4.44 cm，Vernier3D加细化为1.52 cm。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "60个通道案例中净空平衡准确率83.3%，仍有误判通行；真实3DGS分割评估覆盖11场景5个分割器。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "将语义感知与度量几何、独立视觉核验拆分，优先验证几何量而非将分割 mIoU 当作测量可靠性。",
+      "limitations": "作者离线评估；度量尺度需外部参照，稀疏薄结构可能被滤掉，动态场景未验证；完整软件未核实。",
+      "experiment": "以已知桌椅门洞尺寸的点云为输入，对比包围盒、去噪、多平面和核心点测量，在离群点与遮挡扰动下记录误差和误判通行。",
+      "watch": "实现许可、区间跨域校准、薄结构保留及局部模型核验。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+          "url": "https://arxiv.org/abs/2612.45964",
+          "scope": "arXiv v1 首次提交日期及作者",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-29"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.45964v1",
+          "scope": "作者方法、实验协议与表格；非独立复现",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-29"
+        },
+        {
+          "id": "project",
+          "url": "https://w27sun.github.io/Vernier3D/",
+          "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+          "label": "作者项目页",
+          "scope": "作者方法与结果展示；未核实完整软件",
+          "checked_on": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-43532",
+      "topic": "simulation",
+      "name": "FARVLA",
+      "title": "FARVLA：跨域力反馈对齐与门控残差强化学习",
+      "event_date": "2026-12-27",
+      "summary": "FARVLA 重放真实示范建立仿真配对轨迹，以双时间尺度力编码预测真实接触反馈，再用混合示范适配名义策略和仿真残差强化学习。作者在四项接触任务中报告实机平均成功率百分之七十二，说明反馈对齐值得独立研究。",
+      "change_kind": "new_paper",
+      "date_label": "arXiv v1 提交",
+      "order": 4,
+      "event_date_precision": "day",
+      "action": "技术解析与最小验证",
+      "first_added": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "revision": 1,
+      "detail_version": 2,
+      "evidence": "public_material_checked",
+      "owner_reviewed": false,
+      "independently_tested": false,
+      "publish_approved": true,
+      "issue_ids": [
+        "issue-2027-01-02"
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "kind": "new_paper",
+          "note": "核查 arXiv v1 提交与作者全文；未独立实测；代码状态见边界。"
+        }
+      ],
+      "tags": [
+        "Real2Sim2Real",
+        "力反馈",
+        "残差强化学习",
+        "VLA"
+      ],
+      "facts": [
+        {
+          "text": "150条真实示范重放为150条模拟轨迹，其中145条通过验证用于适配。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "作者采用双时间尺度32维力表示、混合示范适配名义VLA、特权教师初始化和PPO门控残差策略。",
+          "source_ids": [
+            "fulltext"
+          ]
+        },
+        {
+          "text": "四任务每域每方法200次试验，TA-VLA与FARVLA实机平均成功率66%与72%，仿真63.5%与86%。",
+          "source_ids": [
+            "fulltext"
+          ]
+        }
+      ],
+      "judgment": "把传感器反馈的跨域表达与局部策略优化作为独立工程模块，比单纯增加仿真视觉多样性更针对接触任务。",
+      "limitations": "作者结果；需要真实示范、任务教师和力反馈；未核实代码权重，不能将作者成功率外推其他控制器或机器人。",
+      "experiment": "固定工位及名义控制器，先对齐留出配对力序列，再比较无残差、固定权重与门控修正，报告峰值力、成功和失败原因。",
+      "watch": "完整实现及权重、力估计依赖、不同接触任务的教师泛化。",
+      "sources": [
+        {
+          "id": "paper",
+          "label": "原始论文",
+          "title": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models",
+          "url": "https://arxiv.org/abs/2612.43532",
+          "scope": "arXiv v1 首次提交日期及作者",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-27"
+        },
+        {
+          "id": "fulltext",
+          "label": "论文 HTML 原文",
+          "title": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models（v1 HTML）",
+          "url": "https://arxiv.org/html/2612.43532v1",
+          "scope": "作者方法、实验协议与表格；非独立复现",
+          "checked_on": "2027-01-02",
+          "published_on": "2026-12-27"
+        }
+      ]
     }
   ],
   "update_log": [
@@ -7951,6 +8652,19 @@
       ],
       "source_checked_on": "2026-12-27",
       "notes": "用户确认新增独立 Real2Sim2Real 专题；保持此前48条内容、11期历史及第012期原四篇，追加本周代码更新与前期论文补录。引用原论文与官方资源，作者结果与拟议最小实验区分，未复现。部署以公开构建标记与自动验收为准。"
+    },
+    {
+      "date": "2027-01-02",
+      "issue_id": "issue-2027-01-02",
+      "kind": "content_prepared",
+      "added_item_ids": [
+        "arxiv-2612-49850",
+        "arxiv-2612-48133",
+        "arxiv-2612-45964",
+        "arxiv-2612-43532"
+      ],
+      "source_checked_on": "2027-01-02",
+      "notes": "基于 main 的50条/12期严格按稳定ID去重；选择性检索12月20日至1月2日，新增4篇12月27–31日首次提交的论文。五个存量基线入口均读取，部分release页面不可访问；另查看RoboRAS、Narcissus、Real2Worlds2Real、InSpatio-R2S2R、Metamorphysics，SplatSlopes原始入口不可访问。未确认足以单独发布的新版本。独立SLAM未选入，空地协同涉及相对配准和语义地图但不是完整SLAM。全部作者结果，未独立运行。发布待验收。"
     }
   ]
 }

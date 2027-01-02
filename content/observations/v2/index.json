@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edited_on": "2026-12-27",
+  "edited_on": "2027-01-02",
   "scope": "新版独立技术观察；历史详情保留原有扩充层。原创示意图及作者结果重绘。",
   "items": {
     "arxiv-2612-05911": {
@@ -3454,6 +3454,806 @@
         ],
         "caption": "论文表5：同一 YAM 输入的两次 fresh session 成对对照，较低值更好。不是跨工作站均值、抓取成功率或独立实测。",
         "alt": "裸智能体 4.5 像素；配备 Narcissus Harness 的智能体 3.0 像素；手臂轮廓对齐误差。"
+      }
+    },
+    "arxiv-2612-49850": {
+      "paper_title": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?",
+      "related": [
+        "real2sim2real-digital-twin",
+        "agentic-problem-solving",
+        "mobile-manipulation"
+      ],
+      "diagram": {
+        "title": "图 1 · Motphys 自主仿真实验 技术机制",
+        "alt": "真实塔形记录：校准仿真；任务契约：生成挑战；仿真探测：诊断失败；程序修订：稳定性与次序；冻结程序：留出评测；真实工位：独立执行",
+        "caption": "原创流程示意，据论文方法整理；非作者原图、仿真截图或运行结果。",
+        "height": 240,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实塔形记录",
+              "校准仿真"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "任务契约",
+              "生成挑战"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "仿真探测",
+              "诊断失败"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "程序修订",
+              "稳定性与次序"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "冻结程序",
+              "留出评测"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实工位",
+              "独立执行"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 高风险实机搭建完成率",
+        "axis": "100%",
+        "max": 100,
+        "rows": [
+          {
+            "label": "原始控制器",
+            "value": 0,
+            "display": "0/6",
+            "highlight": false
+          },
+          {
+            "label": "两个修订程序",
+            "value": 58.333333333333336,
+            "display": "7/12",
+            "highlight": true
+          }
+        ],
+        "caption": "论文表4；两个高风险结构，原始程序6次、两个修订程序12次。分母不同，均非本站实测。",
+        "alt": "原始控制器 0/6；两个修订程序 7/12"
+      }
+    },
+    "arxiv-2612-48133": {
+      "paper_title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps",
+      "related": [
+        "dynamic-map-updates",
+        "active-perception-exploration",
+        "mobile-manipulation"
+      ],
+      "diagram": {
+        "title": "图 1 · Air-Ground Cooperative Perception 技术机制",
+        "alt": "地面扫描：保存曝光位姿；空中点云：语义概率量化；共享链路：扫描标识；表面配准：旋转与位移；融合地形：高度及代价；局部规划：时效与停止",
+        "caption": "原创流程示意，据论文方法整理；非作者原图、仿真截图或运行结果。",
+        "height": 240,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "地面扫描",
+              "保存曝光位姿"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "空中点云",
+              "语义概率量化"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "共享链路",
+              "扫描标识"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "表面配准",
+              "旋转与位移"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "融合地形",
+              "高度及代价"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "局部规划",
+              "时效与停止"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · Rural Australia 计分用时",
+        "axis": "150 s",
+        "max": 150,
+        "rows": [
+          {
+            "label": "仅地面",
+            "value": 134.13,
+            "display": "134.13 s",
+            "highlight": false
+          },
+          {
+            "label": "空地协同",
+            "value": 69.01,
+            "display": "69.01 s",
+            "highlight": true
+          }
+        ],
+        "caption": "论文表II，每组18次；未完成按240秒计，完成分别16/18及18/18；仿真、非成功回合速度。",
+        "alt": "仅地面 134.13 s；空地协同 69.01 s"
+      }
+    },
+    "arxiv-2612-45964": {
+      "paper_title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+      "related": [
+        "scene-representation-semantic-memory",
+        "3d-algorithm-agent",
+        "real-to-sim-scene-construction"
+      ],
+      "diagram": {
+        "title": "图 1 · Vernier3D 技术机制",
+        "alt": "度量表面元：法线与置信度；邻域筛选：剔除浮点；表面分解：裁剪与拓扑；解析测量：数值区间锚点；视角核验：投影测量端点；局部细化：重测或拒绝",
+        "caption": "原创流程示意，据论文方法整理；非作者原图、仿真截图或运行结果。",
+        "height": 240,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "度量表面元",
+              "法线与置信度"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "邻域筛选",
+              "剔除浮点"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "表面分解",
+              "裁剪与拓扑"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "解析测量",
+              "数值区间锚点"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "视角核验",
+              "投影测量端点"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "局部细化",
+              "重测或拒绝"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · ScanNet 椅座高度 MAE",
+        "axis": "65 cm",
+        "max": 65,
+        "rows": [
+          {
+            "label": "整物体 OBB",
+            "value": 60.85,
+            "display": "60.85 cm",
+            "highlight": false
+          },
+          {
+            "label": "SOR + Q-OBB",
+            "value": 37.83,
+            "display": "37.83 cm",
+            "highlight": false
+          },
+          {
+            "label": "有掩码 RANSAC",
+            "value": 4.44,
+            "display": "4.44 cm",
+            "highlight": false
+          },
+          {
+            "label": "Vernier3D 独立",
+            "value": 8.88,
+            "display": "8.88 cm",
+            "highlight": false
+          },
+          {
+            "label": "加局部细化",
+            "value": 1.52,
+            "display": "1.52 cm",
+            "highlight": true
+          }
+        ],
+        "caption": "论文表5，2%浮点扰动；输入掩码条件不同，不是完全同条件纯算法排名；越低越好。",
+        "alt": "整物体 OBB 60.85 cm；SOR + Q-OBB 37.83 cm；有掩码 RANSAC 4.44 cm；Vernier3D 独立 8.88 cm；加局部细化 1.52 cm"
+      }
+    },
+    "arxiv-2612-43532": {
+      "paper_title": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models",
+      "related": [
+        "real2sim2real-digital-twin",
+        "mobile-manipulation",
+        "robot-use-agent"
+      ],
+      "diagram": {
+        "title": "图 1 · FARVLA 技术机制",
+        "alt": "真实示范：仿真逐条重放；双域力历史：因果时序编码；共同预测：趋势对齐；名义 VLA：混合示范冻结；仿真残差：教师与 PPO；真实执行：门控与运动检查",
+        "caption": "原创流程示意，据论文方法整理；非作者原图、仿真截图或运行结果。",
+        "height": 240,
+        "nodes": [
+          {
+            "id": "n0",
+            "x": 18,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实示范",
+              "仿真逐条重放"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n1",
+            "x": 256,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "双域力历史",
+              "因果时序编码"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n2",
+            "x": 494,
+            "y": 18,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "共同预测",
+              "趋势对齐"
+            ],
+            "accent": true
+          },
+          {
+            "id": "n3",
+            "x": 18,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "名义 VLA",
+              "混合示范冻结"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n4",
+            "x": 256,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "仿真残差",
+              "教师与 PPO"
+            ],
+            "accent": false
+          },
+          {
+            "id": "n5",
+            "x": 494,
+            "y": 145,
+            "w": 208,
+            "h": 70,
+            "lines": [
+              "真实执行",
+              "门控与运动检查"
+            ],
+            "accent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "points": [
+              [
+                226,
+                53
+              ],
+              [
+                256,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "points": [
+              [
+                464,
+                53
+              ],
+              [
+                494,
+                53
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "points": [
+              [
+                598,
+                88
+              ],
+              [
+                598,
+                115
+              ],
+              [
+                122,
+                115
+              ],
+              [
+                122,
+                145
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "points": [
+              [
+                226,
+                180
+              ],
+              [
+                256,
+                180
+              ]
+            ],
+            "dashed": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "points": [
+              [
+                464,
+                180
+              ],
+              [
+                494,
+                180
+              ]
+            ],
+            "dashed": false
+          }
+        ]
+      },
+      "chart": {
+        "title": "图 2 · 四任务实机平均成功率",
+        "axis": "100%",
+        "max": 100,
+        "rows": [
+          {
+            "label": "ForceVLA",
+            "value": 60.5,
+            "display": "60.5%",
+            "highlight": false
+          },
+          {
+            "label": "TA-VLA",
+            "value": 66,
+            "display": "66.0%",
+            "highlight": false
+          },
+          {
+            "label": "FARVLA",
+            "value": 72,
+            "display": "72.0%",
+            "highlight": true
+          }
+        ],
+        "caption": "论文表1：Franka Research 3，四项任务每项50次、等权平均；非独立复现。",
+        "alt": "ForceVLA 60.5%；TA-VLA 66.0%；FARVLA 72.0%"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title_checked_on": "2026-12-27",
+  "title_checked_on": "2027-01-02",
   "scope": "仅核对资料标题与项目名称，不改变历史研究内容、事件日期或实测状态。论文原题依据 arXiv 元数据；仓库使用明确的 owner/repository 标识。",
   "papers": {
     "2611.16205": "QVS-LIVO RiskMap: Health- and Information-Aware View Selection for Multi-Camera LIVO and Off-Road Risk Mapping",
@@ -47,7 +47,11 @@
     "2612.39195": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
     "2612.41437": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
     "2612.12589": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
-    "2612.26114": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution"
+    "2612.26114": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+    "2612.49850": "What Can a Robot Teach Itself in Simulation Between Real-World Trials?",
+    "2612.48133": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps",
+    "2612.45964": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+    "2612.43532": "FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models"
   },
   "pages": {
     "https://github.com/zihanPan-HIT/QVS-LIVO": {
@@ -171,6 +175,16 @@
       "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
       "kind": "作者项目页",
       "status_note": "论文方法与作者实机演示；非独立验证。"
+    },
+    "https://github.com/yaxley233/Air-Ground-Cooperative-Perception": {
+      "title": "yaxley233/Air-Ground-Cooperative-Perception",
+      "kind": "GitHub",
+      "status_note": "公开源码及仿真说明，MIT许可；未运行"
+    },
+    "https://w27sun.github.io/Vernier3D": {
+      "title": "Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology",
+      "kind": "作者项目页",
+      "status_note": "作者方法与结果展示；未核实完整软件"
     }
   }
 }
